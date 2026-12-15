@@ -1,0 +1,32 @@
+pnpm-lock.yaml
+uv.lock
+.venv
+**/.next
+**/node_modules
+**/coverage
+**/playwright-report
+**/test-results
+apps/web/src/lib/api/schema.d.ts
+apps/api/openapi.json
+docs/media
+*.md
+deploy/helm/**/templates/**
+contracts/events
+.import_linter_cache
+**/.lighthouseci
+apps/web/lighthouse
+# The Core guide generators own the public reader, architecture and manuals.
+/docs/explore.html
+/docs/architecture/explore.html
+/docs/architecture/system.json
+/apps/web/public/reference/
+/apps/web/src/components/feature-chapters.ts
+
+# agent_actions.py generates the tool catalogue in the product manifest.
+/deploy/resana/product.yaml
+
+# Vendored and checked against packages/ui/VENDOR.json.
+/packages/ui/
+
+# the Resana Hire Stack bundle, identical in all six repositories and formatted in its source
+ecosystem
