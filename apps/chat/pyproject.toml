@@ -1,0 +1,20 @@
+[project]
+name = "niroo-chat"
+version = "0.1.0"
+description = "Niroo chat gateway: Bale, Telegram and web conversations, voice to text"
+requires-python = ">=3.14"
+dependencies = [
+  "fastapi[standard]>=0.142",
+  "python-multipart>=0.0.20",
+  "websockets>=15",
+  "niroo-common",
+  "niroo-domain",
+]
+
+[tool.uv.sources]
+niroo-common = { workspace = true }
+niroo-domain = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
