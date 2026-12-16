@@ -1,0 +1,129 @@
+
+[tool.uv.workspace]
+members = ["apps/api", "apps/agent", "apps/chat", "apps/sourcing", "apps/identity", "packages/py-*"]
+
+[tool.uv]
+required-version = ">=0.11"
+
+[tool.uv.sources]
+niroo-testkit = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "ruff>=0.16",
+  "mypy>=2.4",
+  "pytest>=9.1",
+  "pytest-cov>=7.1",
+  "anyio>=4.15",
+  "hypothesis>=6.168",
+  "respx>=0.23",
+  "testcontainers[postgres,redis,kafka,minio]>=4.15",
+  "schemathesis>=4.29",
+  "import-linter>=2",
+  "asgi-lifespan>=2.1",
+  "types-redis>=4.6",
+  "types-PyYAML>=6",
+  "types-aioboto3[s3]>=15",
+  "types-jsonschema>=4.26",
+  "niroo-testkit",
+]
+docs = ["diagrams>=0.25"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+extend-exclude = ["apps/web", "packages/ui", "packages/ts-config", "node_modules", ".cache"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "S", "ASYNC", "PT", "SIM", "PERF", "RUF", "DTZ", "TRY", "FAST"]
+ignore = [
+  "RUF001", "RUF002", "RUF003",
+  "TRY003",
+  "E501",
+  "N818",
+  "S104",
+  "ASYNC109",
+  "RUF012",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106", "S311", "DTZ001", "DTZ005", "PT011", "RUF005"]
+"**/settings.py" = ["S105"]
+"packages/py-testkit/**" = ["S105", "S106", "S107", "S608"]
+"**/migrations/**" = ["E501"]
+"prompts/**" = ["S101", "T201"]
+"docs/diagrams/**" = ["S310"]
+"deploy/docker/speech/**" = ["S310"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["niroo_common", "niroo_domain", "niroo_testkit", "niroo_api", "niroo_agent", "niroo_chat", "niroo_sourcing", "niroo_identity"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+exclude = ["/migrations/", "/tests/"]
+
+[[tool.mypy.overrides]]
+module = ["aiokafka.*", "segno.*", "weasyprint.*", "testcontainers.*", "diagrams.*", "jdatetime.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["niroo_sourcing.documents"]
+disallow_subclassing_any = false
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --strict-config --import-mode=importlib"
+testpaths = ["packages/py-domain/tests", "packages/py-common/tests", "apps/api/tests", "apps/agent/tests", "apps/chat/tests", "apps/sourcing/tests", "apps/identity/tests", "tests/system", "tests/config", "prompts"]
+markers = [
+  "integration: needs Docker (Testcontainers)",
+  "contract: OpenAPI and Platform API contract tests",
+  "eval: golden-set evaluations of prompts/ (CI gate)",
+  "live: runs against the running compose stack",
+  "llm: calls OpenRouter free models (needs OPENROUTER_API_KEY)",
+  "system: all Niroo services wired together in-process",
+]
+filterwarnings = [
+  "error",
+  "ignore::DeprecationWarning:testcontainers.*",
+  "ignore::DeprecationWarning:docker.*",
+  "ignore:.*wait_for_logs.*:DeprecationWarning",
+  "ignore::pytest.PytestUnraisableExceptionWarning",
+  "ignore::ResourceWarning",
+  "ignore:HarfBuzz-Subset:DeprecationWarning",
+  # FastAPI itself still imports the old name; remove this line once it no longer does
+  "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning",
+]
+
+[tool.coverage.run]
+branch = true
+concurrency = ["greenlet", "thread"]
+source = ["apps", "packages"]
+omit = ["*/migrations/*", "*/tests/*", "apps/web/*", "packages/ui/*"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "@overload"]
+
+[tool.importlinter]
+root_packages = ["niroo_domain", "niroo_common", "niroo_api", "niroo_agent", "niroo_chat", "niroo_sourcing", "niroo_identity"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "The domain is pure: no web framework, ORM, network or service code"
+type = "forbidden"
+source_modules = ["niroo_domain"]
+forbidden_modules = ["fastapi", "starlette", "sqlalchemy", "httpx", "redis", "aiokafka", "niroo_common", "niroo_api", "niroo_agent", "niroo_chat", "niroo_sourcing", "niroo_identity"]
+
+[[tool.importlinter.contracts]]
+name = "Services never import each other; they talk over HTTP and events"
+type = "independence"
+modules = ["niroo_api", "niroo_agent", "niroo_chat", "niroo_sourcing", "niroo_identity"]
+
+[[tool.importlinter.contracts]]
+name = "API layers: routers -> services -> models"
+type = "layers"
+layers = ["niroo_api.api", "niroo_api.services", "niroo_api.models"]
