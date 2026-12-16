@@ -1,0 +1,105 @@
+{
+  "$defs": {},
+  "$id": "https://github.com/dwin-gharibi/niroo-temp/blob/main/contracts/events/niroo.hire.completed.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "CloudEvents 1.0 envelope for niroo.hire.completed",
+  "properties": {
+    "data": {
+      "additionalProperties": false,
+      "properties": {
+        "business_id": {
+          "title": "Business Id",
+          "type": "string"
+        },
+        "hire_id": {
+          "title": "Hire Id",
+          "type": "string"
+        },
+        "hired_count": {
+          "minimum": 0,
+          "title": "Hired Count",
+          "type": "integer"
+        },
+        "outcome": {
+          "enum": [
+            "hired",
+            "closed_unfilled",
+            "cancelled"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "time_to_hire_d": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Time To Hire D"
+        },
+        "time_to_shortlist_h": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Time To Shortlist H"
+        }
+      },
+      "required": [
+        "hire_id",
+        "business_id",
+        "outcome",
+        "hired_count",
+        "time_to_shortlist_h",
+        "time_to_hire_d"
+      ],
+      "title": "HireCompleted",
+      "type": "object"
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "id": {
+      "pattern": "^evt_",
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "specversion": {
+      "const": "1.0"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "tenantid": {
+      "type": "string"
+    },
+    "time": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "type": {
+      "const": "niroo.hire.completed"
+    }
+  },
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "subject",
+    "time",
+    "data"
+  ],
+  "title": "niroo.hire.completed",
+  "type": "object"
+}

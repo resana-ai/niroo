@@ -1,0 +1,112 @@
+{
+  "$defs": {},
+  "$id": "https://github.com/dwin-gharibi/niroo-temp/blob/main/contracts/events/niroo.hire.started.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "CloudEvents 1.0 envelope for niroo.hire.started",
+  "properties": {
+    "data": {
+      "additionalProperties": false,
+      "properties": {
+        "autonomy_profile": {
+          "const": "act_with_approval",
+          "title": "Autonomy Profile",
+          "type": "string"
+        },
+        "business_id": {
+          "title": "Business Id",
+          "type": "string"
+        },
+        "channel_origin": {
+          "enum": [
+            "web",
+            "bale",
+            "telegram",
+            "mcp"
+          ],
+          "title": "Channel Origin",
+          "type": "string"
+        },
+        "city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "City"
+        },
+        "hire_id": {
+          "title": "Hire Id",
+          "type": "string"
+        },
+        "role_title": {
+          "title": "Role Title",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started At"
+        }
+      },
+      "required": [
+        "hire_id",
+        "business_id",
+        "role_title",
+        "city",
+        "channel_origin",
+        "autonomy_profile",
+        "started_at"
+      ],
+      "title": "HireStarted",
+      "type": "object"
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "id": {
+      "pattern": "^evt_",
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "specversion": {
+      "const": "1.0"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "tenantid": {
+      "type": "string"
+    },
+    "time": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "type": {
+      "const": "niroo.hire.started"
+    }
+  },
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "subject",
+    "time",
+    "data"
+  ],
+  "title": "niroo.hire.started",
+  "type": "object"
+}

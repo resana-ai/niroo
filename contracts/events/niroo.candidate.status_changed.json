@@ -1,0 +1,146 @@
+{
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "title": "Actor",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/dwin-gharibi/niroo-temp/blob/main/contracts/events/niroo.candidate.status_changed.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "CloudEvents 1.0 envelope for niroo.candidate.status_changed",
+  "properties": {
+    "data": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/Actor"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "core_status": {
+          "enum": [
+            "submitted",
+            "in_review",
+            "interview",
+            "hired",
+            "rejected",
+            "withdrawn"
+          ],
+          "title": "Core Status",
+          "type": "string"
+        },
+        "from": {
+          "enum": [
+            "new",
+            "screening",
+            "screened",
+            "shortlisted",
+            "interview_scheduled",
+            "interviewed",
+            "hired",
+            "rejected",
+            "withdrawn"
+          ],
+          "title": "From",
+          "type": "string"
+        },
+        "hire_id": {
+          "title": "Hire Id",
+          "type": "string"
+        },
+        "resana_application_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resana Application Id"
+        },
+        "to": {
+          "enum": [
+            "new",
+            "screening",
+            "screened",
+            "shortlisted",
+            "interview_scheduled",
+            "interviewed",
+            "hired",
+            "rejected",
+            "withdrawn"
+          ],
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hire_id",
+        "candidate_id",
+        "from",
+        "to",
+        "core_status",
+        "resana_application_id",
+        "actor"
+      ],
+      "title": "CandidateStatusChanged",
+      "type": "object"
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "id": {
+      "pattern": "^evt_",
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "specversion": {
+      "const": "1.0"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "tenantid": {
+      "type": "string"
+    },
+    "time": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "type": {
+      "const": "niroo.candidate.status_changed"
+    }
+  },
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "subject",
+    "time",
+    "data"
+  ],
+  "title": "niroo.candidate.status_changed",
+  "type": "object"
+}
