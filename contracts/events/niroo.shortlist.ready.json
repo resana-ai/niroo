@@ -1,0 +1,94 @@
+{
+  "$defs": {},
+  "$id": "https://github.com/dwin-gharibi/niroo-temp/blob/main/contracts/events/niroo.shortlist.ready.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "CloudEvents 1.0 envelope for niroo.shortlist.ready",
+  "properties": {
+    "data": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Approval Request Id"
+        },
+        "hire_id": {
+          "title": "Hire Id",
+          "type": "string"
+        },
+        "incremental": {
+          "title": "Incremental",
+          "type": "boolean"
+        },
+        "items_count": {
+          "minimum": 0,
+          "title": "Items Count",
+          "type": "integer"
+        },
+        "screened_count": {
+          "minimum": 0,
+          "title": "Screened Count",
+          "type": "integer"
+        },
+        "shortlist_id": {
+          "title": "Shortlist Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hire_id",
+        "shortlist_id",
+        "screened_count",
+        "items_count",
+        "approval_request_id",
+        "incremental"
+      ],
+      "title": "ShortlistReady",
+      "type": "object"
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "id": {
+      "pattern": "^evt_",
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "specversion": {
+      "const": "1.0"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "tenantid": {
+      "type": "string"
+    },
+    "time": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "type": {
+      "const": "niroo.shortlist.ready"
+    }
+  },
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "subject",
+    "time",
+    "data"
+  ],
+  "title": "niroo.shortlist.ready",
+  "type": "object"
+}

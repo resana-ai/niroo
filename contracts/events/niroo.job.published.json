@@ -1,0 +1,263 @@
+{
+  "$defs": {
+    "Location": {
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Area"
+        },
+        "city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "City"
+        }
+      },
+      "required": [
+        "city",
+        "area"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "title": "Channel",
+          "type": "string"
+        },
+        "mode": {
+          "title": "Mode",
+          "type": "string"
+        },
+        "publication_id": {
+          "title": "Publication Id",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "channel",
+        "mode",
+        "url",
+        "publication_id"
+      ],
+      "title": "Placement",
+      "type": "object"
+    },
+    "Salary": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "const": "IRR",
+          "title": "Currency",
+          "type": "string"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min"
+        },
+        "period": {
+          "const": "monthly",
+          "title": "Period",
+          "type": "string"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "currency",
+        "period"
+      ],
+      "title": "Salary",
+      "type": "object"
+    },
+    "Variant": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "channel": {
+          "title": "Channel",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "title",
+        "body"
+      ],
+      "title": "Variant",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/dwin-gharibi/niroo-temp/blob/main/contracts/events/niroo.job.published.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "CloudEvents 1.0 envelope for niroo.job.published",
+  "properties": {
+    "data": {
+      "additionalProperties": false,
+      "properties": {
+        "apply_link": {
+          "title": "Apply Link",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "business_id": {
+          "title": "Business Id",
+          "type": "string"
+        },
+        "channels": {
+          "items": {
+            "$ref": "#/$defs/Placement"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "employment_type": {
+          "title": "Employment Type",
+          "type": "string"
+        },
+        "hire_id": {
+          "title": "Hire Id",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/Location"
+        },
+        "published_at": {
+          "format": "date-time",
+          "title": "Published At",
+          "type": "string"
+        },
+        "salary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Salary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "variants": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Variant"
+          },
+          "title": "Variants",
+          "type": "object"
+        }
+      },
+      "required": [
+        "hire_id",
+        "business_id",
+        "title",
+        "body",
+        "location",
+        "salary",
+        "employment_type",
+        "channels",
+        "apply_link",
+        "variants",
+        "published_at"
+      ],
+      "title": "JobPublished",
+      "type": "object"
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "id": {
+      "pattern": "^evt_",
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "specversion": {
+      "const": "1.0"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "tenantid": {
+      "type": "string"
+    },
+    "time": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "type": {
+      "const": "niroo.job.published"
+    }
+  },
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "subject",
+    "time",
+    "data"
+  ],
+  "title": "niroo.job.published",
+  "type": "object"
+}
