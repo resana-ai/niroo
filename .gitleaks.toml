@@ -1,0 +1,15 @@
+# gitleaks (the security workflow): the default rules, plus the fictional development values of
+# the vendored Resana Hire Stack bundle (ecosystem/README.md). Exact false positives elsewhere are
+# listed by fingerprint in .gitleaksignore.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fictional development values of the Resana Hire Stack bundle"
+paths = [
+  '''^ecosystem/(compose|tests/e2e)/''',
+  '''^ecosystem/\.env\.example$''',
+  '''^ecosystem/config/keycloak/realm-resana\.json$''',
+  '''^ecosystem/helm/resana-hire/(values\.yaml|files/realm-resana\.json)$''',
+  '''^ecosystem/scripts/gen_(core_env|realm)\.py$''',
+]
