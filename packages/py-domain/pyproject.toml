@@ -1,0 +1,10 @@
+[project]
+name = "niroo-domain"
+version = "0.1.0"
+description = "Niroo hiring rules: pure Python, no I/O — the core of every unit test"
+requires-python = ">=3.14"
+dependencies = ["tzdata>=2026.1"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
