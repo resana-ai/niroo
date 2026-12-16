@@ -1,0 +1,22 @@
+[project]
+name = "niroo-sourcing"
+version = "0.1.0"
+description = "Niroo sourcing: publishing to channels, tracking links, posters with QR and candidate files"
+requires-python = ">=3.14"
+dependencies = [
+  "fastapi[standard]>=0.142",
+  "python-multipart>=0.0.20",
+  "aioboto3>=15",
+  "segno>=1.6",
+  "weasyprint>=66",
+  "niroo-common",
+  "niroo-domain",
+]
+
+[tool.uv.sources]
+niroo-common = { workspace = true }
+niroo-domain = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
