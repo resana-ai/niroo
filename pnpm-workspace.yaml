@@ -1,0 +1,8 @@
+packages:
+  - apps/web
+  - packages/ui
+  - packages/ts-config
+onlyBuiltDependencies:
+  - sharp
+  - esbuild
+  - unrs-resolver
