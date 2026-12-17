@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["intent", "name", "hours_text", "language"],
+  "properties": {
+    "intent": {
+      "type": "string",
+      "enum": [
+        "new_hire",
+        "answer",
+        "status",
+        "projects",
+        "shortlist",
+        "approvals",
+        "hours",
+        "pause",
+        "resume",
+        "stop_collecting",
+        "cancel",
+        "hire",
+        "yes",
+        "no",
+        "help",
+        "settings",
+        "unknown"
+      ]
+    },
+    "name": { "type": ["string", "null"] },
+    "hours_text": { "type": ["string", "null"] },
+    "language": { "type": "string", "enum": ["fa", "en"] }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["headline", "points", "label", "actions", "draft"],
+  "properties": {
+    "headline": { "type": "string" },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "tone"],
+        "properties": {
+          "text": { "type": "string" },
+          "tone": { "type": "string", "enum": ["neutral", "good", "warn", "risk"] }
+        }
+      }
+    },
+    "label": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["value", "confidence", "rationale"],
+      "properties": {
+        "value": { "type": "string" },
+        "confidence": { "type": "number" },
+        "rationale": { "type": "string" }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "prompt"],
+        "properties": {
+          "label": { "type": "string" },
+          "prompt": { "type": "string" }
+        }
+      }
+    },
+    "draft": { "type": ["string", "null"] }
+  }
+}

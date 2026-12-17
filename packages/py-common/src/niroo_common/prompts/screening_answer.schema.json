@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "value_bool",
+    "value_number",
+    "value_choice",
+    "value_text",
+    "confident",
+    "is_question",
+    "display"
+  ],
+  "properties": {
+    "value_bool": { "type": ["boolean", "null"] },
+    "value_number": { "type": ["number", "null"] },
+    "value_choice": { "type": ["string", "null"] },
+    "value_text": { "type": ["string", "null"] },
+    "confident": { "type": "boolean" },
+    "is_question": { "type": "boolean" },
+    "display": { "type": "string" }
+  }
+}
