@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "role_title",
+    "headcount",
+    "city",
+    "area",
+    "days",
+    "start_time",
+    "end_time",
+    "shift",
+    "employment",
+    "salary_min_toman",
+    "salary_max_toman",
+    "salary_negotiable",
+    "accepts_suggestion",
+    "insurance",
+    "experience_min_years",
+    "start",
+    "must_have",
+    "nice_to_have",
+    "sensitive_requests",
+    "language"
+  ],
+  "properties": {
+    "role_title": { "type": ["string", "null"] },
+    "headcount": { "type": ["integer", "null"] },
+    "city": { "type": ["string", "null"] },
+    "area": { "type": ["string", "null"] },
+    "days": { "type": "array", "items": { "type": "integer" } },
+    "start_time": { "type": ["string", "null"] },
+    "end_time": { "type": ["string", "null"] },
+    "shift": { "type": ["string", "null"], "enum": ["morning", "evening", "night", null] },
+    "employment": { "type": ["string", "null"], "enum": ["full_time", "part_time", null] },
+    "salary_min_toman": { "type": ["integer", "null"] },
+    "salary_max_toman": { "type": ["integer", "null"] },
+    "salary_negotiable": { "type": ["boolean", "null"] },
+    "accepts_suggestion": { "type": "boolean" },
+    "insurance": { "type": ["boolean", "null"] },
+    "experience_min_years": { "type": ["number", "null"] },
+    "start": { "type": ["string", "null"] },
+    "must_have": { "type": "array", "items": { "type": "string" } },
+    "nice_to_have": { "type": "array", "items": { "type": "string" } },
+    "sensitive_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attribute", "span"],
+        "properties": {
+          "attribute": {
+            "type": "string",
+            "enum": [
+              "gender",
+              "age",
+              "marital",
+              "ethnicity",
+              "religion",
+              "appearance",
+              "disability"
+            ]
+          },
+          "span": { "type": "string" }
+        }
+      }
+    },
+    "language": { "type": "string", "enum": ["fa", "en"] }
+  }
+}

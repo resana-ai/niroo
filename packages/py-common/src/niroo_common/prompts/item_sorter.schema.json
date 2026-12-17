@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "label", "confidence", "rationale"],
+        "properties": {
+          "n": { "type": "integer" },
+          "label": { "type": ["string", "null"] },
+          "confidence": { "type": "number" },
+          "rationale": { "type": "string" }
+        }
+      }
+    }
+  }
+}
