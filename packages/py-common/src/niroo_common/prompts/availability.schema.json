@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["weekly_slots", "exceptions"],
+  "properties": {
+    "weekly_slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["weekday", "start", "end"],
+        "properties": {
+          "weekday": { "type": "integer" },
+          "start": { "type": "string" },
+          "end": { "type": "string" }
+        }
+      }
+    },
+    "exceptions": { "type": "array", "items": { "type": "string" } }
+  }
+}
