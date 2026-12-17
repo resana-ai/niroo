@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["last_role", "years_experience", "skills", "education", "languages", "summary"],
+  "properties": {
+    "last_role": { "type": ["string", "null"] },
+    "years_experience": { "type": ["number", "null"] },
+    "skills": { "type": "array", "items": { "type": "string" } },
+    "education": { "type": ["string", "null"] },
+    "languages": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string" }
+  }
+}

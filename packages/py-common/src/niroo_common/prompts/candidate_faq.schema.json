@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answerable", "answer"],
+  "properties": {
+    "answerable": { "type": "boolean" },
+    "answer": { "type": "string" }
+  }
+}
