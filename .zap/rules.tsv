@@ -1,0 +1,5 @@
+10019	IGNORE	Content-Type header missing on bodiless redirects
+10031	IGNORE	Locale value matched against the html lang attribute, not reflected input
+10109	IGNORE	Modern web application
+10112	IGNORE	Session management response identified
+10049	IGNORE	Pages carry a per-request CSP nonce and personal data, so shared caches must not store them
