@@ -1,0 +1,20 @@
+{"text": "Saturday and Sunday 4 to 7 pm", "slots": [[0, "16:00", "19:00"], [1, "16:00", "19:00"]], "exceptions": []}
+{"text": "Monday to Wednesday from 10 am to 12 pm", "slots": [[2, "10:00", "12:00"], [3, "10:00", "12:00"], [4, "10:00", "12:00"]], "exceptions": []}
+{"text": "Tuesdays 5 to 8 pm", "slots": [[3, "17:00", "20:00"]], "exceptions": []}
+{"text": "Saturday to Wednesday, 9 to 11 in the morning", "slots": [[0, "09:00", "11:00"], [1, "09:00", "11:00"], [2, "09:00", "11:00"], [3, "09:00", "11:00"], [4, "09:00", "11:00"]], "exceptions": []}
+{"text": "Sunday 2 pm to 4 pm and Monday 10 am to noon", "slots": [[1, "14:00", "16:00"], [2, "10:00", "12:00"]], "exceptions": []}
+{"text": "Thursday mornings 9 to 12", "slots": [[5, "09:00", "12:00"]], "exceptions": []}
+{"text": "Saturday and Monday 4 to 7 pm, but not this Monday", "slots": [[0, "16:00", "19:00"], [2, "16:00", "19:00"]], "exceptions": ["2026-10-12"]}
+{"text": "Sunday 16:00 to 18:00", "slots": [[1, "16:00", "18:00"]], "exceptions": []}
+{"text": "Wednesday evenings 6 to 9", "slots": [[4, "18:00", "21:00"]], "exceptions": []}
+{"text": "I can do interviews on Saturday between 3 and 5 pm", "slots": [[0, "15:00", "17:00"]], "exceptions": []}
+{"text": "Mon and Tue 11 am to 1 pm", "slots": [[2, "11:00", "13:00"], [3, "11:00", "13:00"]], "exceptions": []}
+{"text": "Sunday to Tuesday 8:30 to 10 am", "slots": [[1, "08:30", "10:00"], [2, "08:30", "10:00"], [3, "08:30", "10:00"]], "exceptions": []}
+{"text": "every Thursday from 2 to 5 pm", "slots": [[5, "14:00", "17:00"]], "exceptions": []}
+{"text": "Saturday to Thursday, 9 am to 9 pm", "slots": [[0, "09:00", "21:00"], [1, "09:00", "21:00"], [2, "09:00", "21:00"], [3, "09:00", "21:00"], [4, "09:00", "21:00"], [5, "09:00", "21:00"]], "exceptions": []}
+{"text": "Sunday and Tuesday 4 to 6 in the afternoon", "slots": [[1, "16:00", "18:00"], [3, "16:00", "18:00"]], "exceptions": []}
+{"text": "Fridays are off, but Saturday 10 am to 2 pm works", "slots": [[0, "10:00", "14:00"]], "exceptions": []}
+{"text": "Monday 9 to 10 am", "slots": [[2, "09:00", "10:00"]], "exceptions": []}
+{"text": "شنبه و یکشنبه ۴ تا ۷ عصر", "slots": [[0, "16:00", "19:00"], [1, "16:00", "19:00"]], "exceptions": []}
+{"text": "دوشنبه‌ها ۱۰ تا ۱۲ صبح", "slots": [[2, "10:00", "12:00"]], "exceptions": []}
+{"text": "سه‌شنبه و چهارشنبه از ساعت ۹ تا ۱۱ صبح", "slots": [[3, "09:00", "11:00"], [4, "09:00", "11:00"]], "exceptions": []}
