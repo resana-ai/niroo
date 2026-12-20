@@ -1,0 +1,14 @@
+{"text": "I need an experienced barista for the evening shift in Shiraz, Zand Street", "expected": {"role_title": "Barista", "headcount": 1, "city": "Shiraz", "area": "Zand Street"}}
+{"text": "We need two cashiers in Tehran for the morning shift, 12 million toman a month, no experience needed", "expected": {"role_title": "Cashier", "headcount": 2, "city": "Tehran", "salary_min": 12000000, "experience": 0}}
+{"text": "Looking for a cook, Saturday to Wednesday 8 am to 4 pm, 20 to 25 million with insurance, at least 3 years", "expected": {"role_title": "Cook", "days": [0, 1, 2, 3, 4], "start": "08:00", "end": "16:00", "salary_min": 20000000, "salary_max": 25000000, "insurance": true, "experience": 3}}
+{"text": "Hiring a receptionist for our clinic in Isfahan, part-time, afternoons", "expected": {"role_title": "Receptionist", "city": "Isfahan", "employment": "part_time"}}
+{"text": "I want three waiters for weekends, Friday and Thursday 6 pm to midnight", "expected": {"role_title": "Waiter", "headcount": 3, "days": [5, 6], "start": "18:00", "end": "00:00"}}
+{"text": "Need a delivery courier with his own motorbike in Mashhad", "expected": {"role_title": "Courier", "city": "Mashhad"}}
+{"text": "We're looking for a sales associate for a clothes shop, 15 million plus commission", "expected": {"role_title": "Sales associate", "salary_min": 15000000}}
+{"text": "A kitchen assistant, every day except Friday, 10 to 6, about 14 million toman", "expected": {"role_title": "Kitchen assistant", "days": [0, 1, 2, 3, 4, 5], "start": "10:00", "end": "18:00", "salary_min": 14000000}}
+{"text": "I need a pastry chef with 5 years of experience in Tabriz", "expected": {"role_title": "Pastry chef", "city": "Tabriz", "experience": 5}}
+{"text": "Two security guards for the night shift, 10 pm to 6 am, Sunday to Thursday", "expected": {"role_title": "Security guard", "headcount": 2, "days": [1, 2, 3, 4, 5], "start": "22:00", "end": "06:00"}}
+{"text": "یه باریستای باتجربه برای شیفت عصر می‌خوام، شیراز، خیابان زند", "expected": {"role_title": "Barista", "city": "Shiraz", "area": "Zand Street"}}
+{"text": "دو تا صندوقدار برای فروشگاه در تهران، حقوق ۱۲ میلیون", "expected": {"role_title": "Cashier", "headcount": 2, "city": "Tehran", "salary_min": 12000000}}
+{"text": "یه آشپز برای شنبه تا چهارشنبه ۸ صبح تا ۴ عصر با بیمه", "expected": {"role_title": "Cook", "days": [0, 1, 2, 3, 4], "start": "08:00", "end": "16:00", "insurance": true}}
+{"text": "Our bakery in Karaj needs someone to help at the counter in the mornings", "expected": {"city": "Karaj"}}
