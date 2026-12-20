@@ -1,0 +1,40 @@
+{"text": "I need another cashier for the morning shift", "intent": "new_hire"}
+{"text": "We're hiring a waiter", "intent": "new_hire"}
+{"text": "Looking for two cooks for the weekend", "intent": "new_hire"}
+{"text": "یه صندوقدار دیگه هم می‌خوام", "intent": "new_hire"}
+{"text": "How's the barista hire going?", "intent": "status"}
+{"text": "Any news on the cashier search?", "intent": "status"}
+{"text": "how many people applied so far", "intent": "status"}
+{"text": "وضعیت باریستا چی شد؟", "intent": "status"}
+{"text": "Show me the shortlist", "intent": "shortlist"}
+{"text": "who are the best candidates so far?", "intent": "shortlist"}
+{"text": "الان شورت لیست بده", "intent": "shortlist"}
+{"text": "my projects", "intent": "projects"}
+{"text": "list all my hires", "intent": "projects"}
+{"text": "what needs my approval?", "intent": "approvals"}
+{"text": "anything waiting for me to approve", "intent": "approvals"}
+{"text": "I'm free for interviews Saturday and Sunday 4 to 7 pm", "intent": "hours"}
+{"text": "Interviews can be Monday to Wednesday from 10 am to noon", "intent": "hours"}
+{"text": "شنبه و یکشنبه ۴ تا ۷ وقت مصاحبه دارم", "intent": "hours"}
+{"text": "pause", "intent": "pause"}
+{"text": "put the barista ad on hold for a few days", "intent": "pause"}
+{"text": "continue", "intent": "resume"}
+{"text": "resume the hire", "intent": "resume"}
+{"text": "let's start the barista search again", "intent": "resume"}
+{"text": "No more candidates", "intent": "stop_collecting"}
+{"text": "we have enough applicants, close the ad", "intent": "stop_collecting"}
+{"text": "Cancel the hire", "intent": "cancel"}
+{"text": "I don't need anyone anymore", "intent": "cancel"}
+{"text": "پروژه رو لغو کن", "intent": "cancel"}
+{"text": "I hired Sara", "intent": "hire", "name": "Sara"}
+{"text": "We went with Ali", "intent": "hire", "name": "Ali"}
+{"text": "Mina got the job, we're taking her on", "intent": "hire", "name": "Mina"}
+{"text": "سارا رو گرفتم", "intent": "hire", "name": "سارا"}
+{"text": "yes", "intent": "yes"}
+{"text": "sure, go ahead", "intent": "yes"}
+{"text": "no", "intent": "no"}
+{"text": "help", "intent": "help"}
+{"text": "what can you do?", "intent": "help"}
+{"text": "where do I change the message templates?", "intent": "settings"}
+{"text": "15 million", "intent": "answer"}
+{"text": "Saturday to Wednesday", "intent": "answer"}
