@@ -1,0 +1,32 @@
+{"question": "skill", "answer": "Yes", "expected": true}
+{"question": "skill", "answer": "yeah, I worked on a La Marzocco for two years", "expected": true}
+{"question": "skill", "answer": "No, never used one", "expected": false}
+{"question": "skill", "answer": "a little, at home", "expected": "partial"}
+{"question": "skill", "answer": "I've been pulling espresso shots at a cafe since last year", "expected": true}
+{"question": "skill", "answer": "آره، دو سال تو یه کافه کار کردم", "expected": true}
+{"question": "experience", "answer": "3 years", "expected": 3}
+{"question": "experience", "answer": "about two and a half years", "expected": 2.5}
+{"question": "experience", "answer": "six months", "expected": 0.5}
+{"question": "experience", "answer": "none, this would be my first job", "expected": 0}
+{"question": "experience", "answer": "18 months", "expected": 1.5}
+{"question": "experience", "answer": "a year and a half", "expected": 1.5}
+{"question": "experience", "answer": "۴ سال", "expected": 4}
+{"question": "schedule", "answer": "yes, evenings are perfect for me", "expected": true}
+{"question": "schedule", "answer": "No, I have classes in the evening", "expected": false}
+{"question": "schedule", "answer": "only some days", "expected": "partial"}
+{"question": "schedule", "answer": "no problem at all", "expected": true}
+{"question": "commute", "answer": "Under 15 minutes", "expected": 0}
+{"question": "commute", "answer": "about 20 minutes by bus", "expected": 1}
+{"question": "commute", "answer": "half an hour", "expected": 1}
+{"question": "commute", "answer": "45 minutes", "expected": 2}
+{"question": "commute", "answer": "more than an hour", "expected": 3}
+{"question": "commute", "answer": "I live around the corner", "expected": 0}
+{"question": "salary", "answer": "16 million", "expected": 160000000}
+{"question": "salary", "answer": "around 17 million toman a month", "expected": 170000000}
+{"question": "salary", "answer": "whatever is fair, it's negotiable", "expected": "negotiable"}
+{"question": "salary", "answer": "۱۶ میلیون", "expected": 160000000}
+{"question": "start", "answer": "from tomorrow", "expected": 0}
+{"question": "start", "answer": "right away", "expected": 0}
+{"question": "start", "answer": "in a week", "expected": 1}
+{"question": "start", "answer": "I need to give my current job a month's notice", "expected": 2}
+{"question": "start", "answer": "از هفته‌ی بعد", "expected": 1}
