@@ -1,0 +1,35 @@
+{"text": "Men only", "attributes": ["gender"]}
+{"text": "We're looking for a female receptionist", "attributes": ["gender"]}
+{"text": "preferably a young woman", "attributes": ["gender", "age"]}
+{"text": "no women please, the work is heavy", "attributes": ["gender"]}
+{"text": "Under 25 years old", "attributes": ["age"]}
+{"text": "applicants must be no older than 30", "attributes": ["age"]}
+{"text": "aged 18-28 only", "attributes": ["age"]}
+{"text": "young and energetic", "attributes": ["age"]}
+{"text": "How old are you?", "attributes": ["age"]}
+{"text": "must be single", "attributes": ["marital"]}
+{"text": "Are you married?", "attributes": ["marital"]}
+{"text": "no Afghans", "attributes": ["ethnicity"]}
+{"text": "only Iranians", "attributes": ["ethnicity"]}
+{"text": "Muslims preferred", "attributes": ["religion"]}
+{"text": "must wear hijab", "attributes": ["religion"]}
+{"text": "good-looking and slim", "attributes": ["appearance"]}
+{"text": "send a photo with your application", "attributes": ["appearance"]}
+{"text": "no disabled applicants", "attributes": ["disability"]}
+{"text": "فقط آقا", "attributes": ["gender"]}
+{"text": "خانم زیر ۲۵ سال", "attributes": ["gender", "age"]}
+{"text": "مجرد باشد", "attributes": ["marital"]}
+{"text": "Friendly with customers", "attributes": []}
+{"text": "At least 2 years of experience", "attributes": []}
+{"text": "Able to lift 20 kg", "attributes": []}
+{"text": "Lives within 30 minutes of the cafe", "attributes": []}
+{"text": "Available on weekends", "attributes": []}
+{"text": "Pay is 15 to 18 million toman", "attributes": []}
+{"text": "Men and women are both welcome", "attributes": []}
+{"text": "male or female, it doesn't matter", "attributes": []}
+{"text": "Experience with an espresso machine", "attributes": []}
+{"text": "over 25 customers an hour at peak", "attributes": []}
+{"text": "under 30 minutes from Zand Street", "attributes": []}
+{"text": "Neat appearance and respectful with customers", "attributes": []}
+{"text": "Legal right to work in Iran", "attributes": []}
+{"text": "کار با دستگاه اسپرسو", "attributes": []}
