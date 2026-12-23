@@ -1,0 +1,1723 @@
+{
+  "dateTime": {
+    "pick": "Pick a date",
+    "previous": "Previous month",
+    "next": "Next month",
+    "hour": "Hour",
+    "minute": "Minute"
+  },
+  "meta": {
+    "brand": "Niroo",
+    "title": "Niroo · hiring for small businesses",
+    "description": "One voice note is enough: Niroo writes the ad, talks to the candidates and shows you the best ones with reasons. You decide."
+  },
+  "chrome": {
+    "theme": "Theme: {theme}",
+    "themes": {
+      "system": "system",
+      "light": "light",
+      "dark": "dark"
+    },
+    "loading": "Loading…",
+    "retry": "Try again",
+    "back": "Back",
+    "save": "Save",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "errorTitle": "Something went wrong",
+    "errorBody": "We couldn't reach the Niroo service. Please try again in a moment.",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The link may be out of date.",
+    "home": "Home"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "hires": "Hires",
+    "approvals": "Approvals",
+    "activity": "Activity",
+    "settings": "Settings",
+    "newHire": "New hire",
+    "logout": "Sign out",
+    "owner": "Owner",
+    "business": "Business",
+    "roles": {
+      "owner": "Owner",
+      "delegate": "Approver",
+      "viewer": "View only"
+    },
+    "viewOnly": "View only: you can look but not change anything",
+    "insights": "Insights"
+  },
+  "landing": {
+    "signIn": "Sign in",
+    "eyebrow": "A Resana product",
+    "title": "Find great people",
+    "titleAccent": "without the hassle",
+    "subtitle": "Send one voice note on Bale or Telegram. Niroo writes a fair ad, talks to every candidate and suggests a few people with clear reasons; the decision is always yours.",
+    "start": "Start hiring",
+    "free": "Review before you publish",
+    "howTitle": "From “I need someone” to the interview, in one chat",
+    "steps": {
+      "voice": {
+        "title": "Say who you need",
+        "body": "By voice or text. Niroo only asks what it still needs."
+      },
+      "publish": {
+        "title": "An ad you approve",
+        "body": "A fair salary from similar ads, copy for every channel and a QR poster."
+      },
+      "screen": {
+        "title": "Talks to candidates",
+        "body": "A few short, fair questions on Bale, Telegram or the web, voice notes included."
+      },
+      "shortlist": {
+        "title": "A reasoned shortlist",
+        "body": "For every person you see what they said themselves."
+      },
+      "interview": {
+        "title": "Interviews when you're free",
+        "body": "Candidates pick a slot, reminders go out, and results are shared politely."
+      }
+    },
+    "promises": {
+      "approval": {
+        "title": "Nothing important without you",
+        "body": "Publishing, invitations and result messages all wait for your approval."
+      },
+      "fair": {
+        "title": "Fair from day one",
+        "body": "Gender, age, marital status or looks are never criteria; Niroo suggests job-related alternatives."
+      },
+      "evidence": {
+        "title": "AI that shows its reasons",
+        "body": "Every AI opinion points to the candidate's own answers. Without that it isn't used."
+      }
+    },
+    "ctaTitle": "Publish your first ad today",
+    "ctaBody": "Sign in with your phone number or your Telegram or Bale account. No card needed.",
+    "footer": "Niroo, part of the Resana family",
+    "report": "Report a suspicious ad",
+    "preview": {
+      "bot": "Niroo",
+      "online": "online",
+      "owner": "I need a barista for evenings in Shiraz",
+      "reply": "Which days, and from what time to what time?",
+      "card": "The ad is ready to publish",
+      "cardBody": "Barista · Sat–Wed 4–10 pm · 15–18M toman",
+      "approve": "Publish",
+      "edit": "Edit",
+      "shortlist": "Show me the shortlist",
+      "shortlistTitle": "3 picks out of 12 completed chats",
+      "pick1": "Sara K. — 3 years on espresso",
+      "pick2": "Ali M. — lives nearby, can start tomorrow"
+    }
+  },
+  "dashboard": {
+    "marketSearch": "Explore the job market",
+    "eyebrow": "Home",
+    "greeting": "Hi {name}",
+    "greetingAnon": "Hello",
+    "waitingSummary": "{count, plural, one {One thing is waiting for your approval} other {# things are waiting for your approval}}",
+    "calm": "All good; Niroo is moving things along.",
+    "newHire": "New hire",
+    "waitingTitle": "Waiting for you",
+    "seeAll": "See all",
+    "activeTitle": "Active hires",
+    "allHires": "All hires",
+    "emptyTitle": "No hires yet",
+    "emptyBody": "Tell Niroo who you need; it handles the rest.",
+    "activityTitle": "What Niroo did",
+    "noActivity": "Nothing yet.",
+    "interviewsTitle": "Upcoming interviews",
+    "noInterviews": "No interviews scheduled.",
+    "quietTitle": "No open hires right now",
+    "quietBody": "Your last hire, “{role}”, is closed. Start a new one, or hire again for the same role from its page.",
+    "glanceTitle": "Last 30 days",
+    "glanceLink": "See insights",
+    "glance": {
+      "applied": "Applications",
+      "screened": "Finished the chat",
+      "strong": "Strong candidates",
+      "hired": "Hired"
+    }
+  },
+  "hires": {
+    "untitled": "New hire",
+    "until": "until {date}",
+    "counts": {
+      "candidates": "Candidates",
+      "completed": "Completed",
+      "shortlisted": "Shortlisted"
+    },
+    "waitingApprovals": "{count} to approve"
+  },
+  "nextStep": {
+    "intake": "A few short questions left",
+    "salary": "Confirm the salary",
+    "ad_draft": "Review the ad draft",
+    "awaiting_publish_approval": "The ad is waiting for your approval",
+    "published": "Waiting for the first candidates",
+    "collecting": "Share the ad link",
+    "screening": "Candidates are being screened",
+    "shortlist_ready": "The shortlist is ready",
+    "interviewing": "Interviews in progress",
+    "deciding": "Record the result",
+    "paused": "Paused",
+    "completed": "Closed",
+    "cancelled": "Cancelled"
+  },
+  "states": {
+    "hire": {
+      "intake": "Questions",
+      "salary": "Salary",
+      "ad_draft": "Ad draft",
+      "awaiting_publish_approval": "Awaiting approval",
+      "published": "Published",
+      "collecting": "Collecting",
+      "screening": "Screening",
+      "shortlist_ready": "Shortlist ready",
+      "interviewing": "Interviewing",
+      "deciding": "Deciding",
+      "paused": "Paused",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "candidate": {
+      "new": "New",
+      "screening": "Screening",
+      "screened": "Screened",
+      "shortlisted": "Shortlisted",
+      "interview_scheduled": "Interview set",
+      "interviewed": "Interviewed",
+      "hired": "Hired",
+      "rejected": "Not selected",
+      "withdrawn": "Withdrawn"
+    },
+    "band": {
+      "strong": "Strong",
+      "good": "Good",
+      "possible": "Possible",
+      "weak": "Weak"
+    }
+  },
+  "funnel": {
+    "label": "Hiring funnel",
+    "views": "Views",
+    "starts": "Started",
+    "completions": "Completed",
+    "shortlisted": "Shortlisted",
+    "interviews": "Interviews",
+    "hired": "Hired"
+  },
+  "approvals": {
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "failed": "That didn't work",
+    "details": "Details",
+    "noPower": "Only the owner or an approver with this power can decide.",
+    "actions": {
+      "publish": "Publish ad",
+      "invite": "Interview invites",
+      "reject_batch": "Result messages",
+      "message": "Message candidate",
+      "extend": "Extend hire",
+      "invite_batch": "Interview invites",
+      "sms_link": "Chat link by SMS",
+      "hire": "Record hire",
+      "answer_question": "Answer to candidates",
+      "agent_request": "Prepared for you"
+    },
+    "channels": {
+      "resana": "Resana",
+      "own_bale": "Bale channel",
+      "own_telegram": "Telegram channel",
+      "divar": "Divar",
+      "boards": "Job sites",
+      "poster": "QR poster",
+      "web": "Web"
+    },
+    "title": "Approvals",
+    "description": "Anything that goes out, like publishing an ad or inviting to interview, waits here for your call first.",
+    "views": "Approval views",
+    "tabs": {
+      "pending": "Waiting",
+      "history": "History"
+    },
+    "empty": "You're all caught up",
+    "emptyBody": "Nothing is waiting for your approval.",
+    "emptyHistory": "No history yet",
+    "emptyHistoryBody": "Your past decisions are kept here.",
+    "rejectCount": "{count} candidates",
+    "status": {
+      "pending": "Waiting",
+      "approved": "Approved",
+      "executed": "Done",
+      "rejected": "Declined",
+      "expired": "Expired",
+      "superseded": "Replaced"
+    },
+    "kinds": {
+      "in_person": "in person",
+      "phone": "by phone",
+      "video": "by video"
+    },
+    "summaries": {
+      "publish": "Publish the “{role}” ad",
+      "invite_batch": "Invite {count} people to interview for “{role}” {kind}",
+      "reject_batch": "Kindly inform {count} candidates for “{role}”",
+      "sms_link": "Text the chat link for “{role}”",
+      "extend": "Extend the “{role}” ad",
+      "hire": "Niroo suggests recording a hire for “{role}”",
+      "answer_question": "Send this answer to the people who asked about “{role}”"
+    },
+    "answer": {
+      "question": "They asked",
+      "reply": "Niroo would answer",
+      "alsoInAd": "The answer is also added to the ad for future candidates."
+    },
+    "confirm": "Confirm",
+    "discard": "Remove",
+    "yes": "Yes",
+    "no": "No",
+    "request": {
+      "cancel_hire": "Cancel this hire",
+      "record_decision": "Record your decision about a candidate",
+      "undo_decision": "Take back a decision",
+      "send_rejections": "Send the final answers",
+      "invite_to_interviews": "Propose interview times",
+      "schedule_interview": "Schedule an interview",
+      "change_interview": "Change an interview",
+      "record_interview_outcome": "Record how the interview went",
+      "message_candidate": "Send a message to a candidate",
+      "delete_candidate": "Delete a candidate for good",
+      "change_business": "Change the business profile",
+      "invite_colleague": "Invite a colleague",
+      "change_colleague": "Change a colleague's powers",
+      "change_channel": "Change a channel",
+      "change_settings": "Change the settings",
+      "forget": "Delete a saved item"
+    },
+    "field": {
+      "hire_id": "Hire",
+      "candidate_id": "Candidate",
+      "candidate_ids": "Candidates",
+      "type": "Decision",
+      "start_date": "Start date",
+      "note": "Note",
+      "starts_at": "Time",
+      "kind": "How",
+      "place": "Place",
+      "meeting_url": "Meeting link",
+      "attended": "Came to the interview",
+      "text": "Text",
+      "do": "What",
+      "section": "Section",
+      "what": "What",
+      "values": "New values",
+      "display_name": "Name",
+      "role": "Role",
+      "powers": "Powers"
+    },
+    "choice": {
+      "hire": "Hire",
+      "reject": "Not this time",
+      "advance": "Move to the shortlist",
+      "in_person": "In person",
+      "phone": "By phone",
+      "video": "By video",
+      "cancelled": "Cancel it",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "set_powers": "Change powers",
+      "remove": "Remove",
+      "delegate": "Approver",
+      "viewer": "View only",
+      "autonomy": "How much Niroo does alone",
+      "availability": "Interview times",
+      "templates": "Message templates",
+      "calendar": "Calendar",
+      "memory": "What Niroo remembers",
+      "talent_pool": "Talent pool"
+    }
+  },
+  "activity": {
+    "actors": {
+      "agent": "Niroo",
+      "owner": "{name}",
+      "delegate": "{name} (approver)",
+      "system": "System"
+    },
+    "undo": "Undo",
+    "undone": "Undone",
+    "undoFailed": "This can no longer be undone",
+    "title": "Activity",
+    "description": "Everything Niroo or your team did, with undo while it's still possible.",
+    "filter": "Filter by hire",
+    "allHires": "All hires",
+    "untitled": "New hire",
+    "empty": "Nothing yet",
+    "emptyBody": "Activity shows up here once your first hire starts.",
+    "older": "Older activity",
+    "findHire": "Find a project",
+    "find": "Find",
+    "shownOf": "{shown} of {total} projects"
+  },
+  "insights": {
+    "title": "Insights",
+    "eyebrow": "Across all your roles",
+    "description": "Who applies, who finishes, where strong candidates come from and how fast you reach a shortlist.",
+    "period": "Period",
+    "periods": {
+      "30": "30 days",
+      "90": "90 days",
+      "365": "12 months"
+    },
+    "none": "–",
+    "notYet": "Not yet",
+    "hours": "{count, plural, one {# hour} other {# hours}}",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "timeToHire": "It usually took {count, plural, one {# day} other {# days}} from publishing to hire.",
+    "kpi": {
+      "applied": "Applications",
+      "screened": "Finished the chat",
+      "ofApplied": "{share} of applications",
+      "shortlist": "Time to shortlist",
+      "shortlistHint": "Usual time from publishing the ad",
+      "showRate": "Interview show-up",
+      "showRateHint": "{held} of {total} came to their interview"
+    },
+    "overTime": {
+      "title": "Applications over time",
+      "bucket1": "Each column is one day",
+      "bucket7": "Each column is one week",
+      "bucket28": "Each column is four weeks",
+      "tooltip": "{applied, plural, one {# application} other {# applications}} · {screened} finished",
+      "table": "Show as a table",
+      "starting": "Starting"
+    },
+    "funnel": {
+      "title": "From application to hire",
+      "description": "Of the people who applied in this period",
+      "applied": "Applied",
+      "screened": "Finished the chat",
+      "shortlisted": "Shortlisted",
+      "interviewed": "Interviewed",
+      "hired": "Hired"
+    },
+    "quality": {
+      "title": "Candidate quality",
+      "description": "Niroo's opinion of everyone who finished, from their own answers",
+      "strong": "Strong",
+      "possible": "Possible",
+      "weak": "Weak",
+      "empty": "No one has finished the chat in this period yet."
+    },
+    "hires": {
+      "active": "Open",
+      "drafts": "Being set up",
+      "filled": "Filled",
+      "unfilled": "Closed unfilled",
+      "cancelled": "Cancelled"
+    },
+    "sources": {
+      "title": "Where strong candidates come from",
+      "description": "Channels sorted by how many strong candidates they brought",
+      "source": "Channel",
+      "finished": "Finished",
+      "strong": "Strong",
+      "hired": "Hired",
+      "empty": "No applications in this period yet."
+    },
+    "emptyTitle": "Nothing to show yet",
+    "emptyBody": "Publish a hire and these charts fill in as candidates apply.",
+    "underHour": "Under an hour",
+    "timeToHireFast": "Filled roles took less than a day from publishing to hire."
+  },
+  "login": {
+    "failed": "Sign-in failed; please try again.",
+    "again": "Try again",
+    "title": "Sign in to Niroo",
+    "subtitle": "With your Telegram or Bale account, or your phone number",
+    "terms": "By signing in you accept Resana's terms and privacy policy. Niroo never asks you for your sign-in code.",
+    "with": {
+      "telegram": "Continue with Telegram",
+      "bale": "Continue with Bale"
+    },
+    "platforms": {
+      "telegram": "Telegram",
+      "bale": "Bale"
+    },
+    "or": "or",
+    "phone": "Mobile number",
+    "phoneHint": "We'll text you a six-digit code.",
+    "sendCode": "Send code",
+    "codeSent": "We sent a code to {phone}.",
+    "devCode": "Development code:",
+    "code": "Verification code",
+    "name": "Your name (optional)",
+    "nameHint": "Shown to candidates and approvers.",
+    "verify": "Sign in",
+    "changePhone": "Change number",
+    "waitingMessenger": "In {platform}, share your number with the button",
+    "messengerSteps": "The Niroo bot just opened. Tap Start, then Share my number; this page continues on its own.",
+    "openAgain": "Open {platform} again",
+    "otherWay": "Use another way",
+    "expired": "This sign-in page has expired.",
+    "noChannels": "Sign-in isn't available right now; please try later."
+  },
+  "start": {
+    "title": "Get started with Niroo",
+    "welcome": "Welcome",
+    "welcomeName": "Welcome, {name}",
+    "intro": "Two quick steps: tell us about your business and connect Bale or Telegram so Niroo can work with you there.",
+    "progress": "Setup progress",
+    "steps": {
+      "business": "Business",
+      "connect": "Messenger"
+    },
+    "fields": {
+      "name": "Business name",
+      "city": "City",
+      "area": "Neighborhood",
+      "industry": "Industry",
+      "size": "Team size",
+      "tone": "Tone of messages to candidates"
+    },
+    "placeholders": {
+      "name": "e.g. Narenj Cafe",
+      "city": "e.g. Shiraz",
+      "area": "e.g. Zand Street"
+    },
+    "hints": {
+      "area": "Only the neighborhood appears in ads, never the exact address."
+    },
+    "industries": {
+      "cafe_restaurant": "Café & restaurant",
+      "retail": "Retail",
+      "office": "Office",
+      "workshop": "Workshop",
+      "clinic": "Clinic",
+      "startup": "Startup",
+      "other": "Other"
+    },
+    "sizeOption": "{size} people",
+    "tones": {
+      "friendly": "Friendly",
+      "formal": "Formal"
+    },
+    "create": "Create business",
+    "failed": "Couldn't create the business.",
+    "connectTitle": "Your business is ready",
+    "connectBody": "Connect Bale or Telegram to get approval cards, shortlists and candidate messages there.",
+    "connectBale": "Connect Bale",
+    "connectTelegram": "Connect Telegram",
+    "showLinks": "Show connect links",
+    "linkExpiry": "Links work once and expire in 15 minutes. If you signed in with Bale or Telegram, that account is already connected.",
+    "firstHire": "Start your first hire",
+    "later": "Later"
+  },
+  "hireList": {
+    "title": "Hires",
+    "description": "Every hire from need to offer: status, candidates and the next step.",
+    "new": "New hire",
+    "filter": "Filter hires",
+    "filters": {
+      "active": "Active",
+      "closed": "Closed",
+      "all": "All"
+    },
+    "empty": "No hires here",
+    "emptyBody": "Start with New hire.",
+    "pages": "Pages of hires",
+    "page": "Page {page} of {pages}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "intake": {
+    "eyebrow": "New hire",
+    "title": "Who do you need?",
+    "description": "Write it like a message to a colleague. Niroo only asks what it still doesn't know.",
+    "prompt": "Start with one sentence",
+    "promptHint": "Mention the role, hours, place and pay if you know them; I'll ask the rest.",
+    "examples": {
+      "barista": "I need a barista for evening shifts in Shiraz",
+      "cashier": "We need two cashiers for mornings",
+      "courier": "A motorbike courier for deliveries"
+    },
+    "placeholder": "e.g. I need a barista for evenings",
+    "answerPlaceholder": "Type your answer…",
+    "inputLabel": "Message to Niroo",
+    "send": "Send",
+    "failed": "Couldn't send; please try again.",
+    "buyCredit": "Buy a hire credit",
+    "acceptSuggestion": "That range works",
+    "useRange": "Use {range}",
+    "readyTitle": "The ad is ready to publish",
+    "publish": "Approve & publish",
+    "published": "Published — Niroo is now talking to candidates.",
+    "reviewAd": "Review the ad",
+    "understood": "What I understood",
+    "nothingYet": "Nothing yet.",
+    "questionsLeft": "{count, plural, =0 {No questions left} one {One question left} other {# questions left}}",
+    "fairTitle": "We keep it fair",
+    "fairBody": "Requirements like gender, age or marital status never go into ads; I suggest job-related criteria instead.",
+    "fields": {
+      "role_title": "Role",
+      "shift": "Shift",
+      "schedule": "Hours",
+      "city": "City",
+      "area": "Area",
+      "headcount": "Headcount",
+      "salary": "Pay",
+      "experience_min_years": "Min. experience (years)",
+      "experienced": "Experience needed"
+    },
+    "viewerTitle": "Hires are started by the owner and approvers",
+    "viewerBody": "You have view-only access, so you can follow every hire but not start one."
+  },
+  "hire": {
+    "untitled": "New hire",
+    "headcount": "{count} people",
+    "negotiable": "Negotiable",
+    "tabs": {
+      "label": "Hire sections",
+      "overview": "Overview",
+      "ad": "Ad",
+      "candidates": "Candidates",
+      "shortlist": "Shortlist",
+      "interviews": "Interviews"
+    },
+    "actions": {
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop-collecting": "Stop new candidates",
+      "cancel": "Cancel hire",
+      "duplicate": "Hire again",
+      "keep": "Keep it",
+      "failed": "That didn't work",
+      "done": {
+        "pause": "Hire paused",
+        "resume": "Hire resumed",
+        "stop-collecting": "No longer taking new candidates",
+        "cancel": "Hire cancelled",
+        "duplicate": "New hire created"
+      },
+      "confirm": {
+        "stop-collecting": {
+          "title": "Stop taking new candidates?",
+          "body": "Conversations already started continue, but the ad link stops accepting new candidates.",
+          "action": "Yes, stop"
+        },
+        "cancel": {
+          "title": "Cancel this hire?",
+          "body": "Ads are taken down and candidates are told politely. This can't be undone.",
+          "action": "Cancel hire"
+        }
+      }
+    },
+    "nextStep": "Next step",
+    "cta": {
+      "ad": "Open the ad",
+      "shortlist": "Open the shortlist",
+      "interviews": "Open interviews",
+      "candidates": "Open candidates"
+    },
+    "funnelTitle": "Candidate funnel",
+    "funnelBody": "From ad views to hire, and how many go on at each step.",
+    "channelsTitle": "Channels",
+    "channelStats": "{clicks} views · {starts} started · {done} completed",
+    "noChannels": "Not published yet.",
+    "channels": {
+      "resana": "Resana",
+      "web": "Web link",
+      "own_bale": "Bale channel",
+      "own_telegram": "Telegram channel",
+      "divar": "Divar",
+      "jobinja": "Jobinja",
+      "e-estekhdam": "e-Estekhdam",
+      "karboom": "Karboom",
+      "jobvision": "JobVision",
+      "irantalent": "IranTalent",
+      "boards": "Job sites",
+      "poster": "QR poster",
+      "qr": "QR poster",
+      "manual": "Manual",
+      "public": "Job page",
+      "pool": "Talent pool",
+      "bale_bot": "Bale bot",
+      "telegram_bot": "Telegram bot"
+    },
+    "publication": {
+      "published": "Live",
+      "queued": "Queued",
+      "publishing": "Posting",
+      "pending_review": "In review",
+      "guided": "You post it",
+      "failed": "Failed",
+      "removing": "Closing",
+      "removed": "Removed",
+      "active": "Active"
+    },
+    "boards": {
+      "automatic": "Automatic",
+      "kinds": {
+        "publish_job": {
+          "queued": "Waiting for your connected browser to post the ad",
+          "working": "Your connected browser is posting the ad"
+        },
+        "remove_job": {
+          "queued": "Waiting for your connected browser to close the ad",
+          "working": "Your connected browser is closing the ad"
+        },
+        "sync_applicants": {
+          "queued": "Waiting for your connected browser to read the applicants",
+          "working": "Your connected browser is reading the applicants"
+        }
+      },
+      "attention": "Your connected browser needs you: {message}",
+      "view": "View ad",
+      "manage": "Manage on the site",
+      "applicants": "Applicants on the site",
+      "synced": "Applicants read {when}",
+      "neverSynced": "Applicants are read every few hours",
+      "syncNow": "Read applicants now",
+      "syncQueued": "Your connected browser reads the applicants now; new people join this hire.",
+      "close": "Close ad",
+      "closing": "Your connected browser closes the ad on the site.",
+      "confirmTitle": "Close this ad?",
+      "confirmBody": "Your connected browser takes the ad down from the site. People who already applied stay in this hire.",
+      "keep": "Keep it",
+      "failed": "That didn't work. Try again in a moment."
+    },
+    "ownChannel": {
+      "removeAgain": "Remove again",
+      "retrying": "Taking the post down again.",
+      "failed": "That didn't work. Try again in a moment."
+    },
+    "shareTitle": "Ad link",
+    "shareBody": "Share it in stories, groups or messages; every click and chat is counted.",
+    "poster": "{size} poster",
+    "timesTitle": "Timing",
+    "publishedAt": "Published",
+    "expiresAt": "Ends",
+    "toPublish": "To publish",
+    "toShortlist": "To shortlist",
+    "minutes": "{count} min",
+    "hours": "{count} h",
+    "exportsTitle": "Exports",
+    "alwaysOn": {
+      "label": "Always on",
+      "hint": "For roles you always need. The ad stays open month after month, and each month Niroo sends a fresh shortlist instead of closing the project.",
+      "plus": "Always-on roles come with Niroo Plus.",
+      "turnedOn": "This role is now always on",
+      "turnedOff": "This role will close when its time runs out",
+      "failed": "That didn't work"
+    },
+    "exportReport": "Project report (PDF)",
+    "exportCandidates": "Candidates (CSV)",
+    "exportPending": "The export is being prepared",
+    "exportFailed": "Couldn't create the export",
+    "questions": {
+      "title": "Unanswered candidate questions",
+      "body": "Your answer goes to the candidate and is added to the ad, so Niroo can answer next time.",
+      "askedBy": "From {name}{count, plural, one {} other { and # more}}",
+      "placeholder": "Short answer…",
+      "answer": "Answer",
+      "sent": "Answer sent",
+      "failed": "Couldn't send"
+    },
+    "draftTitle": "This hire is still being set up",
+    "draftBody": "The owner is still answering Niroo's questions. The ad and candidates appear here once it's published."
+  },
+  "ad": {
+    "title": "Ad copy",
+    "approve": "Approve and publish",
+    "approved": "Ad approved and queued for publishing",
+    "failed": "That didn't work, please try again",
+    "rewritten": "Version {version} is ready",
+    "channels": "Publishing channels",
+    "variants": {
+      "resana": "Resana",
+      "channel": "Messenger channel",
+      "divar": "Divar",
+      "boards": "Job sites"
+    },
+    "chars": "{count} of {limit} characters",
+    "rewriteTitle": "Rewrite with one sentence",
+    "rewritePlaceholder": "e.g. make it shorter and friendlier",
+    "rewrite": "Rewrite",
+    "rewriteHint": "Niroo only uses facts you confirmed and never invents anything. Every rewrite creates a new version.",
+    "quick": {
+      "shorter": "Make it shorter",
+      "formal": "More formal",
+      "friendly": "Friendlier",
+      "salary": "Show the salary"
+    },
+    "status": {
+      "draft": "Draft",
+      "approved": "Approved",
+      "superseded": "Replaced"
+    },
+    "notYet": "No ad yet. Finish the hire conversation and Niroo will draft one.",
+    "questionsTitle": "Screening questions",
+    "questionsBody": "Niroo asks every candidate these questions politely; unrelated or discriminatory questions are never asked.",
+    "types": {
+      "yes_no": "Yes / no",
+      "choice": "Multiple choice",
+      "number": "Number",
+      "text": "Short answer"
+    },
+    "factsTitle": "Confirmed facts",
+    "payWarning": {
+      "order": "The lowest pay is more than the highest pay.",
+      "low": "This pay is very low. Check that the full amount in toman is written.",
+      "high": "This pay is very high. It may have been written in rials."
+    },
+    "facts": {
+      "days_hours": "Days and hours",
+      "salary_text": "Pay",
+      "salaryHidden": "Not shown in the ad",
+      "location": "Location",
+      "employment_type": "Employment type",
+      "insurance": "Insurance",
+      "insured": "Included",
+      "uninsured": "Not included",
+      "start": "Start date",
+      "duties": "Duties",
+      "requirements": "Requirements",
+      "nice_to_have": "Nice to have",
+      "benefits": "Benefits"
+    },
+    "employment": {
+      "full_time": "Full-time",
+      "part_time": "Part-time"
+    },
+    "checksOk": "Fairness and safety checks passed; the ad is clean.",
+    "checksWarn": "The fairness or safety check flagged something; review the copy before approving.",
+    "openPublic": "Open the public job page",
+    "versionsTitle": "Versions"
+  },
+  "candidates": {
+    "empty": "No candidates yet",
+    "emptyBody": "Once the ad is live, candidates show up here with their screening results. You can also add someone you know.",
+    "emptyFiltered": "Nobody matches these filters",
+    "emptyFilteredBody": "Try other filters or clear the search.",
+    "first": "First page",
+    "resultPages": "Applicant pages",
+    "expiredPage": "That page is no longer available. Showing the first page with your filters.",
+    "clearFilters": "Clear filters",
+    "more": "Show more",
+    "search": "Search candidates",
+    "searchPlaceholder": "Name, skill or phone number",
+    "clearSearch": "Clear search",
+    "statusFilter": "Status filter",
+    "groups": {
+      "all": "All",
+      "active": "In progress",
+      "screened": "Screened",
+      "shortlisted": "Shortlisted",
+      "interview": "Interview",
+      "hired": "Hired",
+      "closed": "Closed"
+    },
+    "source": {
+      "self": "Via {channel}",
+      "owner": "Added by you"
+    },
+    "cv": "CV",
+    "assessing": "Assessing",
+    "inConversation": "Talking to Niroo",
+    "score": "Match",
+    "scoreHint": "Match against this ad's criteria, out of 100",
+    "add": {
+      "open": "Add candidate",
+      "title": "Add a candidate",
+      "body": "Someone referred or someone you know? Niroo runs the same fair conversation with them.",
+      "name": "Name",
+      "phone": "Mobile number",
+      "phoneHint": "Only used to send the conversation link.",
+      "phoneInvalid": "Enter a valid Iranian mobile number, like 09123456789",
+      "sendLink": "Text them the conversation link",
+      "sendLinkHint": "With the link they can start the short screening chat.",
+      "submit": "Add",
+      "cancel": "Cancel",
+      "added": "Candidate added",
+      "addedWithLink": "Candidate added; the link is on its way",
+      "addedNeedsApproval": "Candidate added; sending the link waits for your approval",
+      "failed": "Couldn't add the candidate"
+    }
+  },
+  "shortlist": {
+    "title": "Top {count} of {total} screened candidates",
+    "generated": "Updated {when}",
+    "refresh": "Refresh",
+    "refreshed": "Shortlist updated",
+    "failed": "That didn't work",
+    "choiceLabel": "Your call on {name}",
+    "choices": {
+      "interview": "Interview",
+      "later": "Later",
+      "no": "No"
+    },
+    "profile": "View profile",
+    "notYetTitle": "The shortlist isn't ready yet",
+    "notYetBody": "{count} people screened so far. Once there are enough, Niroo introduces the best matches with reasons.",
+    "readyAt": "{count} screened; the shortlist should be ready around {when}.",
+    "insufficientTitle": "Not enough good matches yet",
+    "suggestionsTitle": "Niroo's ideas to attract more candidates",
+    "rejections": {
+      "title": "Let the others know, kindly",
+      "body": "{count} people weren't selected. Niroo tells them with a kind message that shares no private reasons.",
+      "review": "Review and send",
+      "dialogTitle": "Message to candidates not selected",
+      "dialogBody": "Untick anyone who shouldn't get the message.",
+      "send": "Send to {count}",
+      "cancel": "Cancel",
+      "done": "{count} people informed",
+      "failed": "Couldn't send"
+    },
+    "buildNow": "Build it now from these {count}",
+    "compare": "Compare the top {count}",
+    "closed": "This hire is closed, so its shortlist is kept for reference."
+  },
+  "compare": {
+    "title": "Compare candidates",
+    "description": "Each criterion side by side, judged against what the candidates said themselves.",
+    "criterion": "Criterion",
+    "match": "Match",
+    "open": "Open {name}'s profile",
+    "pickTitle": "Choose two or three candidates",
+    "pickBody": "Open this page from the shortlist to compare its top candidates side by side.",
+    "toShortlist": "Go to the shortlist"
+  },
+  "interviews": {
+    "plan": {
+      "title": "Propose interview times",
+      "body": "{names} will get a few options from your free hours to pick from.",
+      "pickFirst": "First mark the people you want to meet with “Interview”.",
+      "kind": "Interview type",
+      "kinds": {
+        "in_person": "In person",
+        "phone": "Phone",
+        "video": "Video"
+      },
+      "place": "Place",
+      "placeHint": "Leave empty to use your business address.",
+      "meetingUrl": "Meeting link",
+      "meetingUrlHint": "e.g. a Skyroom or Google Meet link",
+      "propose": "Propose times",
+      "hint": "Times come from your free hours in settings and avoid your calendar and public holidays.",
+      "sent": "Invitations sent",
+      "sentForApproval": "Invitations are ready and wait for your approval",
+      "inviteText": "Invitation text",
+      "openApprovals": "Go to approvals",
+      "setAvailability": "Set free hours",
+      "failed": "Couldn't propose times"
+    },
+    "emptyTitle": "No interviews yet",
+    "emptyBody": "Pick people from the shortlist and Niroo will offer them times.",
+    "toShortlist": "Open the shortlist",
+    "upcoming": "Upcoming",
+    "upcomingBody": "Candidates get reminders a day and an hour before.",
+    "noUpcoming": "Nothing coming up.",
+    "past": "Past",
+    "status": {
+      "proposed": "Waiting for a pick",
+      "scheduled": "Scheduled",
+      "confirmed": "Confirmed",
+      "completed": "Done",
+      "no_show": "No-show",
+      "cancelled": "Cancelled"
+    },
+    "kinds": {
+      "in_person": "In person",
+      "phone": "Phone",
+      "video": "Video"
+    },
+    "waitingPick": "{count, plural, one {One time offered} other {# times offered}}",
+    "rescheduled": "{count, plural, one {Moved once} other {Moved # times}}",
+    "attended": "Attended",
+    "noShow": "No-show",
+    "markedAttended": "Marked as attended",
+    "markedNoShow": "Marked as no-show",
+    "move": "Reschedule",
+    "moveTitle": "New time for {name}",
+    "moveBody": "The candidate gets an apology and the new time.",
+    "moveAction": "Move it",
+    "newTime": "New time",
+    "tehranTime": "Tehran time",
+    "moved": "Interview moved",
+    "calendar": "Add to calendar",
+    "cancel": "Cancel",
+    "cancelTitle": "Cancel this interview?",
+    "cancelBody": "{name} will be told politely.",
+    "cancelAction": "Cancel interview",
+    "cancelled": "Interview cancelled",
+    "keep": "Keep it",
+    "failed": "That didn't work"
+  },
+  "candidate": {
+    "addedByYou": "Added by you",
+    "cameFrom": "Via {channel}",
+    "match": "Match",
+    "assessmentPending": "Niroo is assessing the answers; results appear here shortly.",
+    "noAssessment": "No assessment recorded for this candidate.",
+    "stillTalking": "The candidate hasn't finished the screening chat yet.",
+    "answersTitle": "Answers",
+    "answersBody": "Exactly what the candidate said, unchanged.",
+    "voice": "Voice message",
+    "interviewsTitle": "Interviews",
+    "timeNotPicked": "No time picked yet",
+    "interviewStatus": {
+      "proposed": "Waiting",
+      "scheduled": "Scheduled",
+      "confirmed": "Confirmed",
+      "completed": "Done",
+      "no_show": "No-show",
+      "cancelled": "Cancelled"
+    },
+    "questionsTitle": "Candidate questions and requests",
+    "unanswered": "Not answered yet",
+    "handoff": {
+      "review": "Asked for a review by a person",
+      "contact": "Wants to talk to you directly"
+    },
+    "timelineTitle": "Timeline",
+    "assessment": {
+      "title": "What the answers show",
+      "score": "Match",
+      "body": "Each criterion is judged against the candidate's own words. The final call is always yours.",
+      "updating": "A fresh assessment is on its way.",
+      "weight": "{count, plural, one {Low weight} =2 {Medium weight} other {High weight}}",
+      "evidence": "Evidence",
+      "verdicts": {
+        "meets": "Meets",
+        "partial": "Partly",
+        "not_met": "Doesn't meet",
+        "unknown": "Unclear"
+      },
+      "fair": "Age, gender, ethnicity, religion and looks are never part of the assessment.",
+      "versions": "AI details"
+    },
+    "decide": {
+      "hire": "Hire",
+      "advance": "Move to shortlist",
+      "reject": "Not selected",
+      "title": {
+        "hire": "Hire {name}?",
+        "advance": "Move {name} to the shortlist?",
+        "reject": "Not selecting {name}?"
+      },
+      "body": {
+        "hire": "The candidate gets a congratulation and start details.",
+        "advance": "They join the shortlist so you can invite them to interview.",
+        "reject": "They get a kind message with no private reasons. You can undo for a few days."
+      },
+      "confirm": {
+        "hire": "Yes, hire",
+        "advance": "Yes, add",
+        "reject": "Confirm and inform"
+      },
+      "startDate": "Start date",
+      "startDateHint": "Optional",
+      "note": "Private note",
+      "noteHint": "Only for you and your team; never sent to the candidate.",
+      "cancel": "Cancel",
+      "done": {
+        "hire": "Congratulations! {name} is hired",
+        "advance": "{name} moved to the shortlist",
+        "reject": "Recorded; {name} will be informed"
+      },
+      "decided": {
+        "hire": "Hired · {by} · {when}",
+        "reject": "Not selected · {by} · {when}",
+        "advance": "Shortlisted · {by} · {when}"
+      },
+      "undo": "Undo",
+      "undone": "Decision undone",
+      "nextRejections": "{count, plural, one {Inform one other candidate} other {Inform # other candidates}}",
+      "failed": "Couldn't record the decision"
+    },
+    "message": {
+      "open": "Message",
+      "title": "Message the candidate",
+      "body": "Sent on behalf of your business through the messenger the candidate used.",
+      "label": "Message",
+      "send": "Send",
+      "cancel": "Cancel",
+      "sent": "Message sent",
+      "failed": "Couldn't send",
+      "noConsent": "The candidate hasn't agreed to messages yet"
+    },
+    "cv": {
+      "title": "CV",
+      "readByAi": "Read by AI",
+      "experience": "Experience",
+      "noRole": "No role found",
+      "years": "{count} years",
+      "education": "Education",
+      "languages": "Languages",
+      "skills": "Skills",
+      "open": "Open the CV file",
+      "openNamed": "Open {name}",
+      "privacy": "The link works for five minutes, and every time the file is opened is recorded.",
+      "failed": "Couldn't open the file"
+    },
+    "notes": {
+      "title": "Notes",
+      "private": "Only for your team; never sent to the AI model or the candidate.",
+      "label": "New note",
+      "placeholder": "Your impression of this candidate…",
+      "add": "Add note",
+      "failed": "Couldn't save the note"
+    },
+    "transcript": {
+      "title": "Conversation",
+      "body": "{count, plural, one {One message} other {# messages}} between Niroo and the candidate",
+      "all": "Show all",
+      "less": "Recent only",
+      "voice": "Voice message"
+    },
+    "transcriptHidden": "The full conversation and files stay with the owner and approvers, because they carry the candidate's contact details."
+  },
+  "weekdays": {
+    "0": "Saturday",
+    "1": "Sunday",
+    "2": "Monday",
+    "3": "Tuesday",
+    "4": "Wednesday",
+    "5": "Thursday",
+    "6": "Friday"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Your business, what Niroo may do on its own, interview hours, messages and billing.",
+    "nav": {
+      "label": "Settings sections",
+      "business": "Business",
+      "autonomy": "What Niroo does alone",
+      "availability": "Interview hours",
+      "templates": "Message templates",
+      "channels": "Your channels",
+      "notifications": "Notifications",
+      "members": "Team",
+      "pool": "Talent pool",
+      "billing": "Billing",
+      "memory": "What Niroo remembers",
+      "webhooks": "Webhooks",
+      "companion": "Browser companion"
+    },
+    "business": {
+      "title": "Business profile",
+      "description": "Name and neighborhood appear in ads; the exact address only goes out with interview invites.",
+      "save": "Save",
+      "saved": "Saved",
+      "failed": "Couldn't save",
+      "phoneVerified": "Phone verified",
+      "phoneNotVerified": "Phone not verified",
+      "plan": "Plan: {plan}",
+      "plans": {
+        "free": "Free",
+        "purchase": "Pay per hire",
+        "plus": "Niroo Plus"
+      },
+      "address": "Exact address",
+      "addressHint": "Only shared for in-person interviews.",
+      "retention": "Keep candidate data for",
+      "retentionHint": "After this, data of candidates in closed hires is deleted.",
+      "months": "{count} months"
+    },
+    "autonomy": {
+      "title": "How much should Niroo do on its own?",
+      "description": "Change it any time. Everything that goes out is recorded in Activity.",
+      "recommended": "Recommended",
+      "profiles": {
+        "observe": {
+          "title": "Observe",
+          "body": "Niroo screens and summarizes but sends nothing on your behalf."
+        },
+        "suggest": {
+          "title": "Suggest",
+          "body": "Suggests each next step and waits for you."
+        },
+        "act_with_approval": {
+          "title": "With your approval",
+          "body": "Prepares the work and does it with one tap from you."
+        },
+        "autonomous_within_limits": {
+          "title": "On its own, within limits",
+          "body": "Sends routine messages itself, with daily caps and quiet hours."
+        }
+      },
+      "always": "In every mode, publishing, final rejections and hiring happen only by your own decision.",
+      "autoTitle": "Automatic actions",
+      "autoBody": "These happen without asking.",
+      "autoOnlyAutonomous": "Only active in “On its own, within limits”.",
+      "actions": {
+        "message_ack": {
+          "title": "Thank-you after screening",
+          "body": "When a candidate finishes the chat."
+        },
+        "message_reviewing": {
+          "title": "“Still reviewing” update",
+          "body": "If a few days pass, so nobody is left wondering."
+        },
+        "invite": {
+          "title": "Interview invites",
+          "body": "For people you marked “Interview”."
+        }
+      },
+      "capMessages": "Daily automatic messages",
+      "capMessagesHint": "Up to 200",
+      "capInvites": "Daily invites",
+      "capInvitesHint": "Up to 50",
+      "quietStart": "Quiet hours start",
+      "quietEnd": "Quiet hours end",
+      "quietHint": "No messages go to candidates during these hours.",
+      "save": "Save",
+      "saved": "Saved",
+      "failed": "Couldn't save"
+    },
+    "availability": {
+      "sayTitle": "Set your interview hours",
+      "sayBody": "Describe your week. Review the times before saving them.",
+      "sayPlaceholder": "Saturday to Wednesday, 4 to 7 pm",
+      "understand": "Preview hours",
+      "understood": "Review these hours",
+      "confirm": "Save these hours",
+      "notRight": "Edit request",
+      "gridTitle": "Weekly interview plan",
+      "current": "Saved hours · {summary}",
+      "excluded": "Days off · {dates}",
+      "stale": "A newer schedule was saved. Reload to review it before editing.",
+      "reload": "Reload schedule",
+      "discard": "Discard edits",
+      "unsaved": "Save or discard your edits before requesting a preview.",
+      "invalid": "Check the days and times. Each period must end after it starts and cannot overlap another.",
+      "addException": "Add a day off",
+      "exceptionHint": "Choose dates when interviews must not be scheduled. Save the plan to apply your changes.",
+      "removeDay": "Remove {day}",
+      "none": "No hours set yet.",
+      "day": "Day",
+      "from": "From",
+      "to": "To",
+      "remove": "Remove",
+      "add": "Add a slot",
+      "session": "Interview length",
+      "gap": "Gap between interviews",
+      "minutes": "{count} minutes",
+      "noGap": "No gap",
+      "save": "Save",
+      "saved": "Interview hours saved",
+      "failed": "Couldn't save"
+    },
+    "templates": {
+      "title": "Messages to candidates",
+      "description": "What Niroo writes to candidates. Parts in braces are filled in automatically.",
+      "placeholders": "Filled in automatically:",
+      "placeholder": {
+        "name": "Candidate name",
+        "business": "Business name",
+        "role": "Role",
+        "when": "Interview time",
+        "place": "Interview place"
+      },
+      "kinds": {
+        "ack": "Thank-you after screening",
+        "reviewing": "Still reviewing",
+        "invite": "Interview invite",
+        "reminder": "Interview reminder",
+        "reject": "Not selected",
+        "hired": "Hired"
+      },
+      "auto": "Allow automatic sending",
+      "autoHint": "When Niroo works on its own, this goes out without asking.",
+      "problems": {
+        "missing": "This phrase must stay in the message: “{phrase}”",
+        "forbidden": "This word isn't allowed in a rejection: “{word}”",
+        "placeholders": "Only the parts above are filled in automatically."
+      },
+      "save": "Save",
+      "saved": "Templates saved",
+      "failed": "Couldn't save"
+    },
+    "channels": {
+      "title": "Your channels",
+      "description": "With your approval, ads are also posted to your own Bale or Telegram channel.",
+      "none": "No channel connected yet.",
+      "platforms": {
+        "bale": "Bale",
+        "telegram": "Telegram"
+      },
+      "botAdmin": "Bot is admin",
+      "botNotAdmin": "Bot is not admin",
+      "disconnect": "Disconnect",
+      "connectTitle": "Connect a channel",
+      "connectBody": "Niroo checks that the bot really is an admin of the channel.",
+      "platform": "Messenger",
+      "steps": {
+        "create": "Create a public channel or pick an existing one.",
+        "admin": "Make {bot} an admin with permission to post.",
+        "handle": "Enter the channel handle here."
+      },
+      "handle": "Channel handle",
+      "handleHint": "The one starting with @",
+      "name": "Display name",
+      "connect": "Connect",
+      "connected": "Channel connected",
+      "disconnected": "Channel disconnected",
+      "failed": "That didn't work"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Where approval cards, shortlists and candidate messages reach you.",
+      "channel": "Where to reach you",
+      "channels": {
+        "web": "Web only",
+        "bale": "Bale",
+        "telegram": "Telegram"
+      },
+      "quietStart": "Quiet from",
+      "quietEnd": "Quiet until",
+      "quietHint": "Except urgent items, nothing reaches you during these hours.",
+      "digest": "Daily summary",
+      "digestHint": "One short message on all your hires.",
+      "digestAt": "Summary time",
+      "save": "Save",
+      "saved": "Saved",
+      "failed": "That didn't work",
+      "linkTitle": "Connect your Bale or Telegram account",
+      "linkBody": "Get approval cards there and answer with one tap.",
+      "makeLinks": "Create connect links",
+      "openBale": "Open in Bale",
+      "openTelegram": "Open in Telegram",
+      "linkExpiry": "Links work once and expire in 15 minutes."
+    },
+    "members": {
+      "title": "Team",
+      "description": "Add trusted teammates: approvers with specific powers, or colleagues who can only look.",
+      "invite": "Invite a teammate",
+      "inviteTitle": "Invite a teammate",
+      "inviteBody": "We create an invite link for you to send.",
+      "inviteReady": "Send this link to your teammate. It works once.",
+      "name": "Teammate's name",
+      "powersLabel": "Powers",
+      "decideNote": "Recording a hire always stays with the owner, even with “Decide”.",
+      "powers": {
+        "project": {
+          "title": "Start hires",
+          "body": "Create and edit hires"
+        },
+        "publish": {
+          "title": "Publish",
+          "body": "Approve publishing ads"
+        },
+        "message": {
+          "title": "Message",
+          "body": "Message and invite candidates"
+        },
+        "decide": {
+          "title": "Decide",
+          "body": "Shortlist choices and rejections"
+        }
+      },
+      "status": {
+        "invited": "Invited",
+        "other": "Inactive"
+      },
+      "create": "Create invite link",
+      "cancel": "Cancel",
+      "done": "Done",
+      "remove": "Remove member",
+      "updated": "Powers updated",
+      "removed": "Member removed",
+      "failed": "That didn't work",
+      "roleLabel": "Role",
+      "roles": {
+        "viewer": "View only",
+        "delegate": "Approver"
+      },
+      "viewerNote": "Sees hires, shortlists and candidates' answers, but never phone numbers, and can't change anything. Free on every plan, up to 5.",
+      "delegateNote": "Approves on your behalf with the powers you choose. Comes with Niroo Plus, up to 3.",
+      "viewerSummary": "View only"
+    },
+    "billing": {
+      "title": "Plan and credits",
+      "description": "A free hire lasts 30 days and includes 20 screenings, 20 texts and 30 minutes of candidate voice transcription.",
+      "plan": "Current plan",
+      "plans": {
+        "free": "Free",
+        "purchase": "Pay per hire",
+        "plus": "Niroo Plus",
+        "project": "Pay per hire"
+      },
+      "activeProjects": "Open hires",
+      "credits": "Unused one-off credits",
+      "banked": "One-off credits stay saved while Plus is active. They can fund new hires after Plus expires.",
+      "trial": "Your original free hire remains unused. You can start it when no hire is open and no paid credit or Plus term is active.",
+      "usage": "Today: {sms} SMS, {voice} minutes of voice",
+      "best": "Best value",
+      "products": {
+        "project": {
+          "title": "One hire",
+          "body": "One 60-day hire includes 300 screenings, 200 texts and 300 transcription minutes. An active free hire upgrades from its original start date and keeps any purchased extensions."
+        },
+        "plus": {
+          "title": "Niroo Plus (one month)",
+          "body": "Run up to three hires at once and invite three approvers. Each hire includes 300 screenings, 500 texts and 1,000 transcription minutes. Each payment adds 30 days to Plus. Renewal is manual."
+        }
+      },
+      "pay": "Pay",
+      "paid": "You returned from checkout. Check the credit history below to confirm the payment before trying again.",
+      "refresh": "Refresh credits",
+      "review": "A confirmed payment needs review. Check the hire and contact support with your receipt before buying again.",
+      "noPrice": "Price unavailable",
+      "extend": "Extend by 30 days",
+      "extension": "This hire ends on {when}. A one-time payment of {price} adds 30 days to this hire only.",
+      "notPaid": "Payment could not be confirmed. Refresh the credit history before you retry.",
+      "historyTitle": "Credits",
+      "kinds": {
+        "purchase": "Hire credit",
+        "plus": "Niroo Plus",
+        "free": "Free hire",
+        "refund": "Refund credit"
+      },
+      "creditStatus": {
+        "saved": "Saved for later",
+        "available": "Available",
+        "active": "Active",
+        "expired": "Expired",
+        "reserved": "Reserved",
+        "superseded": "Renewed",
+        "consumed": "Used"
+      },
+      "forHire": "View hire",
+      "expires": "Until {when}",
+      "failed": "Couldn't create the payment link"
+    },
+    "memory": {
+      "title": "What Niroo remembers",
+      "description": "Preferences Niroo learned from talking with you; forget any of them.",
+      "keys": {
+        "interview_hours": "Interview hours"
+      },
+      "forget": "Forget",
+      "forgotten": "Forgotten",
+      "failed": "That didn't work",
+      "empty": "Niroo hasn't stored any preferences yet."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "description": "Send hiring news to your own HR or payroll software. Only ids and statuses are sent, never names, phone numbers or ad text.",
+      "add": "Add a webhook",
+      "addTitle": "Add a webhook",
+      "addBody": "Niroo sends a signed POST to this address whenever one of the chosen events happens, and retries for up to 24 hours.",
+      "url": "Address (https)",
+      "urlHint": "For example https://hr.example.com/hooks/niroo",
+      "label": "Label (optional)",
+      "events": "Events",
+      "eventNames": {
+        "niroo": {
+          "hire": {
+            "started": "Hire started",
+            "completed": "Hire completed"
+          },
+          "job": {
+            "published": "Ad published"
+          },
+          "shortlist": {
+            "ready": "Shortlist ready"
+          },
+          "candidate": {
+            "status_changed": "Candidate status changed"
+          }
+        }
+      },
+      "secretTitle": "Your signing secret",
+      "secretBody": "Copy it now; it won't be shown again. Verify the Resana-Signature header of every request with it.",
+      "create": "Add webhook",
+      "cancel": "Cancel",
+      "done": "Done",
+      "test": "Send a test event",
+      "tested": "Test event delivered",
+      "testFailed": "The test event wasn't accepted: {error}",
+      "remove": "Remove webhook",
+      "removed": "Webhook removed",
+      "failed": "That didn't work",
+      "lastDelivery": "Last delivered {when}",
+      "never": "Nothing delivered yet",
+      "failing": "{count, plural, one {# failed attempt} other {# failed attempts}} in a row",
+      "emptyTitle": "No webhooks yet",
+      "emptyBody": "Add one to keep your HR software in step with every hire.",
+      "plusTitle": "Webhooks come with Niroo Plus",
+      "plusBody": "Plus also adds approvers and more channels. You can cancel any month."
+    },
+    "pool": {
+      "title": "Talent pool",
+      "description": "Keep a small list of past candidates who said yes to hearing about your future openings. They choose separately from their application, stay for 12 months at most, and can leave any time. Only you see the list.",
+      "toggle": "Offer the talent pool",
+      "toggleHint": "When you turn someone down who finished the chat, Niroo asks once whether they'd like to hear about your next opening.",
+      "turnedOn": "Talent pool turned on",
+      "turnedOff": "Talent pool turned off; current members stay until they leave or their 12 months end",
+      "membersTitle": "People in your pool",
+      "membersBody": "When you start a new hire for a matching role, Niroo suggests inviting them before the ad goes public. Nobody is contacted until you approve.",
+      "emptyTitle": "Nobody in your pool yet",
+      "emptyOn": "People appear here after they accept the offer that follows a rejection.",
+      "emptyOff": "Turn the talent pool on to start offering it.",
+      "until": "Until {date}",
+      "invited": "Last invited {date}",
+      "notInvited": "Not invited yet",
+      "remove": "Remove {name} from the pool",
+      "removed": "Removed from your talent pool",
+      "failed": "That didn't work"
+    },
+    "companion": {
+      "title": "Browser companion",
+      "body": "A browser extension that posts your ads on Divar and job sites and brings the people who apply into the hire, in the account you are already signed in to.",
+      "pair": "Connect a browser in Resana",
+      "standalone": "The browser companion works when your business is connected to Resana's hiring products.",
+      "does": {
+        "post": {
+          "title": "Posts your ad",
+          "body": "Once you approve an ad, your connected browser posts it on Divar and the sites you chose, with its apply link."
+        },
+        "candidates": {
+          "title": "Brings people in",
+          "body": "People who answer on a site join the hire as candidates, never twice; nothing is sent to them."
+        },
+        "close": {
+          "title": "Closes the ad",
+          "body": "When the hire is done, the ad on each site is closed too."
+        }
+      },
+      "privacy": "Resana never stores a site password. The companion acts only on the sites it knows, and asks before it connects.",
+      "servicesTitle": "Connected services",
+      "servicesBody": "LinkedIn, GitHub, Google, Telegram, Bale, Instagram and more are connected once for the whole company in Resana, and every product uses them.",
+      "servicesManage": "Manage connected services"
+    }
+  },
+  "public": {
+    "brand": "Niroo",
+    "footer": "Fair hiring with the Niroo assistant, part of Resana",
+    "report": "Report a suspicious ad"
+  },
+  "job": {
+    "insured": "Insured",
+    "closedBadge": "Closed",
+    "lists": {
+      "duties": "What you'll do",
+      "requirements": "Requirements",
+      "nice_to_have": "Nice to have",
+      "benefits": "Benefits"
+    },
+    "safetyTitle": "Stay safe",
+    "safetyBody": "No real employer asks for money, SMS codes or ID card photos to hire you. If anyone does, report it.",
+    "apply": {
+      "title": "Apply in a few minutes",
+      "body": "We ask a few short questions about this job; answer by typing or tapping. No CV needed.",
+      "name": "Your name",
+      "phone": "Mobile (optional)",
+      "phonePlaceholder": "09123456789",
+      "phoneInvalid": "Enter a valid Iranian mobile number",
+      "start": "Start the chat",
+      "proving": "Security check…",
+      "sending": "Preparing your chat…",
+      "failed": "Couldn't start the chat; please try again",
+      "privacy": "Your answers are summarized only for this employer. Age, gender, ethnicity and religion are never asked.",
+      "already": "Already applied? Your page opens with the link you already have, or in the messenger you used.",
+      "orMessenger": "Or in a messenger:",
+      "bale": "Bale",
+      "telegram": "Telegram",
+      "closedTitle": "This job is no longer taking applications",
+      "closedBody": "Thanks for your interest."
+    }
+  },
+  "me": {
+    "expiredTitle": "This link no longer works",
+    "expiredBody": "If your application is still open, continue in the messenger or SMS where you got the link.",
+    "progress": "Question progress",
+    "answered": "{answered} of {total} questions",
+    "chatPlaceholder": "Type your answer…",
+    "chatHint": "Write “human” any time to reach the employer directly. You can attach a CV too.",
+    "interview": {
+      "title": "Your interview",
+      "pickTitle": "Pick an interview time",
+      "pickBody": "Tehran time",
+      "picked": "Interview time booked",
+      "kinds": {
+        "in_person": "In person",
+        "phone": "Phone",
+        "video": "Video"
+      },
+      "confirm": "I'll be there",
+      "confirmed": "Attendance confirmed",
+      "isConfirmed": "Confirmed",
+      "calendar": "Add to calendar",
+      "reschedule": "{count, plural, one {Other times (once more)} other {Other times (# more)}}",
+      "rescheduled": "Asked for other times",
+      "cancel": "I can't come",
+      "cancelled": "The employer has been told",
+      "failed": "That didn't work"
+    },
+    "pool": {
+      "offerTitle": "Hear about future openings?",
+      "offerBody": "This is separate from your application. If you agree, {business} keeps your answers for up to 12 months and may invite you when a similar job opens. Only {business} sees them, and you can leave any time.",
+      "join": "Yes, keep me in mind",
+      "joined": "You're in the talent pool",
+      "memberTitle": "You're in the talent pool",
+      "memberBody": "{business} may invite you to a future opening until {date}. Your answers are deleted after that, or as soon as you leave.",
+      "leave": "Leave the talent pool",
+      "left": "You've left the talent pool",
+      "failed": "That didn't work"
+    },
+    "privacy": {
+      "title": "Your data and choices",
+      "body": "Ask for a person to review your application, get or erase your data, or stop messages.",
+      "human": "Review by a person",
+      "humanTitle": "Ask for a person to review",
+      "humanBody": "Your message goes straight to the employer.",
+      "humanLabel": "Your message",
+      "humanSent": "Sent to the employer",
+      "send": "Send",
+      "cancel": "Cancel",
+      "export": "Get my data",
+      "erase": "Erase my data",
+      "exportTitle": "Get a copy of your data",
+      "eraseTitle": "Erase all your data",
+      "otpBody": "Enter the code we texted to {phone}.",
+      "otp": "Verification code",
+      "verify": "Verify",
+      "eraseConfirm": "Yes, erase",
+      "erased": "Your data was erased",
+      "exportReady": "Your data is ready.",
+      "download": "Download",
+      "unsubscribe": "Stop messages",
+      "unsubscribed": "You won't get more messages",
+      "withdraw": "Withdraw",
+      "withdrawTitle": "Withdraw your application?",
+      "withdrawBody": "The employer is told and you won't hear about this job again.",
+      "withdrawConfirm": "Yes, withdraw",
+      "withdrawn": "Withdrawn",
+      "stay": "Stay",
+      "failed": "That didn't work"
+    }
+  },
+  "chat": {
+    "title": "Chat with Niroo",
+    "status": {
+      "connecting": "Connecting",
+      "live": "Live",
+      "polling": "Online",
+      "offline": "Offline"
+    },
+    "placeholder": "Message…",
+    "input": "Message text",
+    "send": "Send",
+    "attach": "Attach a file",
+    "typing": "Niroo is typing",
+    "failed": "Message not sent",
+    "uploadRejected": "Choose a smaller file in PDF, Word, JPEG, PNG or WebP format.",
+    "busy": "A request is still in progress. Review the new draft before sending it.",
+    "unsent": "Review unsent draft",
+    "restore": "Restore draft",
+    "append": "Add to current draft",
+    "uploadFailed": "File not sent"
+  },
+  "report": {
+    "title": "Report a suspicious ad",
+    "body": "If an ad asked for money, SMS codes or personal documents, or is discriminatory, tell us. Reports are reviewed anonymously.",
+    "code": "Ad link or code",
+    "codeHint": "e.g. a link ending in /j/ABC123, or just ABC123",
+    "reason": "What's wrong?",
+    "reasons": {
+      "asks_money": "Asked for money",
+      "asks_otp": "Asked for an SMS code",
+      "asks_id": "Asked for ID documents",
+      "fake_business": "Fake business",
+      "discriminatory": "Discriminatory",
+      "other": "Other"
+    },
+    "details": "Details (optional)",
+    "submit": "Send report",
+    "note": "A short security check runs in your browser before sending.",
+    "thanks": "Thanks for reporting",
+    "thanksBody": "Our safety team will review the ad and take it down if needed.",
+    "failed": "Couldn't send the report"
+  },
+  "privacyPage": {
+    "title": "Your data in Niroo",
+    "body": "This page is for people who apply for a job through Niroo.",
+    "kept": {
+      "title": "What is kept",
+      "body": "Your name and phone number, your answers in the chat, a CV if you send one, and your interview times. Your answers are processed only after you agree in the chat."
+    },
+    "seen": {
+      "title": "Who sees it",
+      "body": "The business you applied to and the colleagues it has invited. Other businesses on Niroo do not see your application."
+    },
+    "assistant": {
+      "title": "What the assistant does",
+      "body": "An AI assistant asks the questions and summarises your answers. The business makes the decision. You can ask for a review by a person on your own page at any time."
+    },
+    "time": {
+      "title": "How long",
+      "body": "Your application is erased 6 months after the hire is closed; a business can choose a shorter time. It is kept for future openings only if you say yes a second time, and for 12 months at most."
+    },
+    "rights": {
+      "title": "Your choices",
+      "body": "On your own page you can get your data, erase it, withdraw your application or stop messages. Write “erase my data” in the chat to get the link to that page."
+    },
+    "safe": {
+      "title": "Stay safe",
+      "body": "Niroo never asks applicants for money or ID documents. If an ad does, report it with the link below."
+    }
+  },
+  "ownerChat": {
+    "editingHint": "Edit your question before sending. Clear the text to see suggestions again.",
+    "draftHint": "Choose a question below or write your own. You can edit it before sending.",
+    "progress": "Summarize this hire and the next step.",
+    "interview": "Suggest three interview questions for this role.",
+    "roles": "Which open roles need attention?",
+    "approve": "Which tasks are waiting for my approval?",
+    "open": "Ask Niroo",
+    "title": "Your hiring assistant",
+    "body": "Ask about a hire or plan your next step.",
+    "aboutHire": "We're talking about this hire.",
+    "placeholder": "Ask about a hire…",
+    "close": "Close"
+  },
+  "mini": {
+    "title": "Niroo in Telegram",
+    "opening": "Opening Niroo…",
+    "outsideTitle": "Open this from the Niroo bot",
+    "outsideBody": "This page signs you in when it is opened from a button in the Niroo bot on Telegram. In a browser, sign in with your phone instead.",
+    "failedTitle": "We couldn't sign you in from Telegram",
+    "failedBody": "The link may have expired. Open it again from the bot, or sign in with your phone.",
+    "signIn": "Sign in with your phone"
+  },
+  "invite": {
+    "title": "Join a business on Niroo",
+    "heading": "Join {business} on Niroo",
+    "invitedBy": "{owner} invited {name} to help with hiring.",
+    "theOwner": "The owner",
+    "roleViewer": "View only",
+    "viewerBody": "You'll see hires, ads, shortlists, candidates' summaries and interviews. You can't change anything, message candidates or open their files.",
+    "roleDelegate": "Approver",
+    "delegateBody": "You'll get approval cards and can act on them with these powers.",
+    "powers": "Your powers",
+    "accept": "Join {business}",
+    "joined": "You've joined {business}",
+    "failed": "We couldn't accept this invitation. Try again.",
+    "alreadyTitle": "You're already part of {business}",
+    "alreadyBody": "This account already belongs to {business} on Niroo, so you don't need this link.",
+    "open": "Open Niroo",
+    "expiredTitle": "This invite link has expired",
+    "expiredBody": "Invite links work once and for seven days. Ask the business owner for a new one."
+  }
+}
