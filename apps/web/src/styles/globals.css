@@ -1,0 +1,945 @@
+@import "tailwindcss";
+@import "@resana/ui/styles.css";
+@import "@resana/ui/iso.css";
+@import "@resana/ui/refine.css";
+@import "./command.css";
+
+@source "../../../../packages/ui/src";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-copper: #ff9a4d;
+  --color-red-copper: #ff5c47;
+  --color-violet: #8b5cf6;
+  --color-sky: #38bdf8;
+  --color-success: #12a150;
+  --color-ink-950: #0b1020;
+  --color-ink-900: #151b36;
+  --color-ink-800: #1e2546;
+  --color-ink-700: #3a4166;
+  --color-ink-500: #5b6275;
+  --color-ink-400: #9aa3b8;
+  --color-ink-100: #f4f2ec;
+  --color-paper: #f6f4ef;
+  --color-sky-700: #0369a1;
+  --color-violet-700: #6d28d9;
+  --color-copper-700: #9a3412;
+  --color-success-700: #06612e;
+  --color-red-copper-700: #a8281a;
+
+  --font-sans:
+    var(--font-vazirmatn-arabic), var(--font-vazirmatn-latin), var(--font-vazirmatn-latin-1),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-latin:
+    var(--font-sora-ext), var(--font-vazirmatn-arabic), var(--font-sora), var(--font-sora-1),
+    ui-sans-serif, sans-serif;
+
+  --radius-card: 0.75rem;
+  --radius-control: 0.625rem;
+  --shadow-glow: 0 0 0 1px rgb(11 16 32 / 0.05), 0 16px 48px -12px rgb(11 16 32 / 0.18);
+  --shadow-soft: 0 1px 0 rgb(11 16 32 / 0.02);
+  --ease-flow: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-pop: pop 160ms ease-out both;
+  --animate-rise: rise 160ms ease-out both;
+  --animate-lift: lift 160ms ease-out both;
+  --animate-mark: mark 1.6s ease-in-out infinite;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-frame: var(--frame);
+  --color-chrome: var(--chrome-fg);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-chrome-faint: var(--chrome-faint);
+  --color-chrome-accent: var(--chrome-accent);
+  --color-chrome-hover: var(--chrome-hover);
+  --color-chrome-active: var(--chrome-active);
+  --color-chrome-line: var(--chrome-line);
+}
+
+@layer base {
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --raised: #f3f1ec;
+    --fg: var(--color-ink-950);
+    --muted: var(--color-ink-500);
+    --line: rgb(11 16 32 / 0.09);
+    --accent: #4d7c0f;
+    --accent-solid: #4d7c0f;
+    --frame: #131a0a;
+    --frame-glow: rgb(163 230 53 / 0.2);
+    --chrome-fg: #f4f8ec;
+    --chrome-muted: #bcc6aa;
+    --chrome-faint: #a7b195;
+    --chrome-accent: #bef264;
+    --chrome-hover: rgb(255 255 255 / 0.06);
+    --chrome-active: rgb(255 255 255 / 0.11);
+    --chrome-line: rgb(255 255 255 / 0.1);
+    --shadow-sheet: 0 0 0 1px rgb(255 255 255 / 0.05), 0 28px 70px -28px rgb(0 0 0 / 0.6);
+    --chart-1: #7c3aed;
+    --chart-strong: #4c1d95;
+    --chart-possible: #7c3aed;
+    --chart-weak: #a78bfa;
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0e100d;
+    --surface: #151813;
+    --raised: #1c2019;
+    --fg: var(--color-ink-100);
+    --muted: var(--color-ink-400);
+    --line: rgb(255 255 255 / 0.08);
+    --accent: #bef264;
+    --accent-solid: #4d7c0f;
+    --frame: #080b04;
+    --frame-glow: rgb(163 230 53 / 0.12);
+    --chart-1: #8b5cf6;
+    --chart-strong: #ddd6fe;
+    --chart-possible: #a78bfa;
+    --chart-weak: #6d28d9;
+    color-scheme: dark;
+  }
+
+  html:lang(fa) body {
+    line-height: 1.9;
+  }
+
+  html:lang(en) body {
+    line-height: 1.6;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(163 230 53 / 0.3);
+  }
+
+  html:has(.app-frame) body {
+    background-color: var(--frame);
+  }
+}
+
+@layer components {
+  .app-frame {
+    background-color: var(--frame);
+    background-image: radial-gradient(56rem 28rem at 0% 0%, var(--frame-glow), transparent 70%);
+  }
+  [dir="rtl"] .app-frame {
+    background-image: radial-gradient(56rem 28rem at 100% 0%, var(--frame-glow), transparent 70%);
+  }
+  .app-sheet {
+    background-color: var(--bg);
+  }
+  @media (min-width: 64rem) {
+    .app-sheet {
+      box-shadow: var(--shadow-sheet);
+      scrollbar-width: thin;
+      scrollbar-color: rgb(127 127 127 / 0.35) transparent;
+    }
+  }
+  /* On the frame the neutral tokens resolve to their on-dark values, so the switcher, the nav and
+     the account block read correctly without knowing where they sit. */
+  .chrome-scope {
+    --fg: var(--chrome-fg);
+    --muted: var(--chrome-muted);
+    --line: var(--chrome-line);
+    --surface: color-mix(in oklab, var(--frame) 86%, white);
+    --raised: color-mix(in oklab, var(--frame) 80%, white);
+    --bg: var(--frame);
+    --accent: var(--chrome-accent);
+    color: var(--chrome-fg);
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  &:lang(fa) {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+}
+
+@utility bg-flow {
+  background-color: var(--accent-solid);
+}
+
+@utility text-flow {
+  color: var(--accent);
+}
+
+@utility ring-flow {
+  background-color: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--line));
+}
+
+@utility latin {
+  font-family: var(--font-latin);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@font-face {
+  font-family: Estedad;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/Estedad.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* Shared hiring workspace, with Persian and Latin type selected by script. */
+:root {
+  --font-sans: Estedad, var(--font-sora, "Sora Variable"), system-ui, sans-serif;
+  --font-latin: var(--font-sans);
+  --success-fg: var(--fg);
+  --success-soft: var(--surface-2);
+  --info-fg: var(--fg);
+  --info-soft: var(--surface-2);
+  --color-violet: var(--fg);
+  --color-violet-700: var(--fg);
+  --bg: #f6f6f6;
+  --surface: #ffffff;
+  --surface-2: #ebebeb;
+  --raised: #fff;
+  --sunken: var(--bg);
+  --fg: #090909;
+  --muted: #525252;
+  --line: #dbdbdb;
+  --line-strong: #bcbcbc;
+  --accent: #101010;
+  --accent-solid: var(--accent);
+  --accent-ink: #fff;
+  --product: var(--accent);
+  --product-strong: var(--accent);
+  --product-fg: var(--accent);
+  --product-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --on-product: var(--accent-ink);
+  --ai: var(--accent);
+  --ai-fg: var(--accent);
+  --ai-soft: var(--product-soft);
+  --ring: var(--accent);
+  --frame: var(--surface);
+  --frame-glow: transparent;
+  --chrome-fg: var(--fg);
+  --chrome-muted: var(--muted);
+  --chrome-faint: #616161;
+  --chrome-line: var(--line);
+  --chrome-accent: var(--accent);
+  --chrome-active: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --chrome-hover: var(--surface-2);
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --shadow-glow: 0 16px 45px -23px #00000030;
+  --elev-card: 0 4px 12px -6px #00000010;
+  --elev-pop: 0 14px 44px -13px #00000026;
+}
+:root[data-theme="dark"] {
+  --bg: #090909;
+  --frame: #090909;
+  --surface: #121212;
+  --surface-2: #1b1b1b;
+  --raised: #1b1b1b;
+  --fg: #f6f6f6;
+  --muted: #ababab;
+  --line: #2b2b2b;
+  --line-strong: #424242;
+  --accent: #f6f6f6;
+  --accent-ink: #090909;
+  --chrome-faint: #989898;
+}
+body,
+body.font-sans,
+.workspace,
+.workspace .font-sans {
+  font-family: var(--font-sans);
+}
+body svg.lucide,
+.workspace aside nav svg.lucide {
+  stroke-width: 1.55;
+}
+.workspace nav .lucide {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+.workspace .eyebrow:dir(rtl) {
+  letter-spacing: normal;
+}
+.workspace {
+  color: var(--fg);
+  background: var(--bg);
+}
+.workspace > aside,
+.workspace-rail {
+  background: var(--frame);
+  border-inline-end: 1px solid var(--line);
+}
+.workspace :is(.app-sheet, .workspace-scroll) {
+  background: var(--bg);
+  border-radius: 0;
+  box-shadow: none;
+}
+.workspace .workspace-top {
+  height: 68px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-block-end: 1px solid var(--line);
+}
+.workspace-top kbd {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.workspace > aside nav a {
+  min-height: 43px;
+  margin-block: 2px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 540;
+}
+.workspace > aside nav a[aria-current="page"] {
+  color: var(--chrome-accent);
+  font-weight: 700;
+  background: var(--chrome-active);
+}
+.workspace > aside nav a:hover {
+  color: var(--chrome-accent);
+  background: var(--chrome-hover);
+}
+.workspace > aside nav a[aria-current="page"] > .absolute {
+  display: none;
+}
+.workspace nav .icon-tile {
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  color: inherit;
+  margin: 0;
+}
+.workspace nav .icon-tile svg {
+  width: 19px;
+  height: 19px;
+  color: currentColor;
+}
+.workspace .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+}
+.workspace:dir(rtl) .eyebrow {
+  letter-spacing: 0;
+}
+.workspace .motion-page > *,
+.workspace .motion-page > :only-child > * {
+  animation: none;
+}
+.workspace .motion-page h1 {
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  font-size: clamp(25px, 2.3vw, 36px);
+  line-height: 1.32;
+}
+.workspace:dir(rtl) .motion-page h1 {
+  letter-spacing: normal;
+}
+.workspace .motion-page h2 {
+  font-weight: 730;
+}
+.workspace .motion-page .surface-card,
+.workspace .motion-page .rounded-card,
+.workspace .motion-page .rai-insight {
+  border-color: var(--line);
+  box-shadow: 0 2px 7px -4px #00000012;
+  border-radius: var(--radius-card);
+}
+.workspace .motion-page .rai-insight {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.workspace .motion-page table {
+  width: 100%;
+  color: var(--fg);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.workspace .motion-page thead th {
+  background: var(--surface-2);
+  padding-block: 13px;
+  color: var(--muted);
+  font-weight: 640;
+  font-size: 13px;
+}
+.workspace .motion-page tbody td {
+  padding-block: 16px;
+  border-color: var(--line);
+}
+.workspace .motion-page tbody td:first-child {
+  font-weight: 620;
+}
+.workspace .motion-page tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+}
+.workspace .motion-page :is(form, [role="group"]) label {
+  font-size: 14px;
+  font-weight: 620;
+}
+:where(.motion-page, [role="dialog"])
+  :is(
+    input:not(
+      [type="radio"],
+      [type="checkbox"],
+      [type="hidden"],
+      [type="range"],
+      [type="color"],
+      [type="file"]
+    ),
+    textarea,
+    select
+  ):not(.sr-only, [aria-hidden="true"]) {
+  border-color: var(--line-strong);
+  border-radius: var(--radius-control);
+  color: var(--fg);
+  font-weight: 450;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+:where(.motion-page, [role="dialog"]) :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+[role="dialog"]:not(.app-frame),
+[role="alertdialog"] {
+  border-color: var(--line);
+  background-color: var(--surface);
+  box-shadow: 0 22px 95px -24px #00000052;
+}
+[role="dialog"][aria-modal="true"]:not(.app-frame),
+[role="alertdialog"] {
+  border-radius: 20px;
+}
+[role="menu"],
+[role="listbox"] {
+  border-color: var(--line);
+  border-radius: 13px;
+  box-shadow: var(--elev-pop);
+}
+body .icon-tile {
+  background: var(--chrome-active);
+  color: var(--accent);
+  box-shadow: none;
+  text-shadow: none;
+  border: 0;
+}
+body .icon-tile svg {
+  filter: none;
+  color: currentColor;
+}
+body .icon-tile::after,
+body .btn-primary::before,
+body .btn-ai::before {
+  display: none;
+}
+body
+  :is(.btn-primary, .btn-primary:hover, .btn-ai, .btn-ai:hover, .btn-outline, .btn-outline:hover) {
+  box-shadow: none;
+  text-shadow: none;
+  translate: none;
+  font-weight: 620;
+}
+/* Badges and navigation links also appear outside the signed-in workspace. */
+.bg-flow.text-white,
+body .btn-primary,
+.workspace .motion-page a.bg-flow {
+  background: var(--accent-solid);
+  color: var(--accent-ink);
+}
+body .btn-primary:hover {
+  filter: brightness(1.1);
+}
+body .btn-ai {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+@media (max-width: 640px) {
+  .workspace .workspace-top {
+    height: 60px;
+  }
+  .workspace .motion-page h1 {
+    font-size: 24px;
+  }
+  .workspace .motion-page tbody td {
+    padding-block: 12px;
+  }
+}
+/* Navigation and the working area share one type scale and a single active indicator. */
+.workspace {
+  --radius-card: 10px;
+  --radius-control: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.workspace > aside,
+.workspace .workspace-rail {
+  background: var(--frame);
+}
+.workspace > aside nav {
+  padding-inline: 13px;
+}
+.workspace > aside nav a {
+  min-height: 38px;
+  margin-block: 1px;
+  padding-inline: 13px;
+  gap: 12px;
+  border-radius: 8px;
+  line-height: 1.5;
+  font-weight: 480;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+.workspace > aside nav a[aria-current="page"] {
+  background: var(--chrome-active);
+  color: var(--accent);
+  font-weight: 630;
+  box-shadow: none;
+}
+.workspace > aside nav a > span.absolute,
+.workspace > aside nav a::before,
+.workspace > aside nav a::after {
+  display: none;
+}
+.workspace > aside .eyebrow {
+  margin-block: 12px 4px;
+  padding-block: 14px 4px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 520;
+}
+.workspace .workspace-top {
+  height: 56px;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+.workspace .workspace-top button {
+  border-radius: 8px;
+}
+.workspace .workspace-top button:has(kbd) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.workspace .workspace-scroll {
+  background: var(--bg);
+}
+.workspace svg.lucide,
+.workspace > aside nav svg,
+.workspace .icon-tile svg {
+  stroke-width: 1.55;
+}
+.workspace :is(.motion-page, .workspace-top) svg.lucide {
+  flex-shrink: 0;
+}
+.workspace .motion-page h1 {
+  font-size: clamp(24px, 2.1vw, 32px);
+  font-weight: 670;
+}
+.workspace .motion-page :is(h2, h3) {
+  font-weight: 630;
+}
+.workspace .motion-page :is(h2, h3):dir(ltr) {
+  letter-spacing: -0.025em;
+}
+.workspace :is(.btn-primary, .btn-ai, .btn-outline, .bg-flow, [data-slot="button"]) {
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 580;
+  box-shadow: none;
+}
+.workspace :is(.btn-primary, .btn-ai, .bg-flow),
+body :is(.rai-send, .rai-fab) {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+.workspace :is(.ai-ring, .rai-chip[data-strong]) {
+  background: transparent;
+  border-color: var(--line);
+  box-shadow: none;
+}
+.workspace .icon-tile,
+.workspace .icon-tile[data-tone="ai"],
+.workspace .icon-tile[data-tone="neutral"],
+.workspace .rai-insight-head .icon-tile {
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.workspace .icon-tile svg,
+.workspace .icon-tile[data-tone] svg {
+  color: inherit;
+  filter: none;
+}
+.workspace .motion-page .rai-insight {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0;
+}
+.workspace .rai-insight-head .rai-eyebrow {
+  text-transform: none;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.workspace .rai-insight-head .icon-tile {
+  width: 18px;
+}
+.workspace .rai-insight-head .icon-tile svg {
+  width: 18px;
+  height: 18px;
+}
+.workspace [data-slot="badge"]:not(.bg-product-strong) {
+  background: transparent;
+  padding-inline: 0;
+  font-weight: 520;
+}
+body .rai-dock::before,
+body .rai-dots i:nth-child(n) {
+  background: var(--accent);
+}
+@media (max-width: 640px) {
+  .workspace .motion-page h1 {
+    font-size: 23px;
+  }
+}
+
+.workspace > aside nav {
+  padding-inline: 0;
+}
+.niroo-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+.niroo-overview > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.niroo-overview > div + div {
+  padding-inline-start: clamp(24px, 3vw, 48px);
+  border-inline-start: 1px solid var(--line);
+}
+.niroo-overview .hire-list {
+  display: grid;
+}
+.hire-entry + .hire-entry {
+  border-block-start: 0;
+}
+.glance {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  border-block-end: 1px solid var(--line);
+  padding-block-end: 24px;
+}
+.glance h2 {
+  font-size: 16px;
+}
+.glance a {
+  color: var(--accent);
+  font-size: 13px;
+}
+.glance a:hover {
+  text-decoration: underline;
+}
+.glance dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.glance dl div {
+  padding-inline-start: clamp(16px, 2.5vw, 40px);
+  border-inline-start: 1px solid var(--line);
+}
+.glance dt {
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.glance dd {
+  font-size: 27px;
+  font-weight: 540;
+  margin-top: 4px;
+  letter-spacing: -0.04em;
+}
+.payroll {
+  display: grid;
+  gap: 15px;
+  font-size: 14px;
+}
+.payroll h2,
+.payroll span,
+.pay-actions,
+.pay-actions button,
+.salary-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.payroll h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+.payroll svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+}
+.payroll h2 svg {
+  width: 19px;
+  height: 19px;
+}
+.payroll input,
+.payroll select {
+  display: block;
+  color: var(--fg);
+  background: var(--bg);
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+}
+.payroll input {
+  margin-top: 7px;
+}
+.salary-location,
+.pay-actions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.salary-location,
+.payroll small,
+.market-result span {
+  color: var(--muted);
+  font-weight: 450;
+  letter-spacing: normal;
+}
+.payroll small {
+  display: block;
+  font-size: 13px;
+}
+.payroll output {
+  font-weight: 590;
+  font-size: 25px;
+  letter-spacing: -0.03em;
+  padding-block: 4px;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.pay-actions button {
+  background: var(--accent-solid);
+  color: var(--accent-ink);
+  border-radius: 8px;
+  font-weight: 650;
+  padding: 11px 14px;
+}
+.pay-actions button svg {
+  color: inherit;
+}
+.pay-actions button:disabled {
+  opacity: 0.65;
+}
+.pay-actions a,
+.market-result button {
+  font-weight: 650;
+  color: var(--accent);
+}
+.market-result {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .niroo-overview,
+  .glance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .niroo-overview > div + div {
+    border: none;
+    padding-inline: 0;
+  }
+  .glance > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .glance dl div:first-child {
+    padding-inline-start: 0;
+    border: none;
+  }
+}
+@media (max-width: 620px) {
+  .glance dl {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 14px;
+  }
+  .glance dl div:nth-child(odd) {
+    padding-inline-start: 0;
+    border: none;
+  }
+}
+
+.workspace .workspace-top .inline-grid.rounded-full,
+.workspace > aside .inline-grid.rounded-full,
+.workspace [data-slot="avatar"],
+.workspace .motion-page [data-slot="badge"] {
+  filter: grayscale(1);
+}
+.workspace :is(.rai-eyebrow, .ai-spark, .text-flow, .rai-chip[data-ai] > svg) {
+  background: none;
+  color: var(--fg);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+.workspace .rai-fab .ai-spark {
+  color: var(--accent-ink);
+}
+.workspace :is(.rai-insight, .rai-fab, .ai-ring, .bg-flow, .btn-ai) {
+  background-image: none;
+}
+
+.workspace .motion-page .hire-entry > div:first-child > span.rounded-full {
+  background: transparent;
+  padding-inline: 0;
+  color: var(--muted);
+}
+.workspace .motion-page .hire-entry > div:first-child > span.rounded-full > span {
+  display: none;
+}
+.workspace .motion-page .rai-insight .icon-tile[data-tone="ai"] {
+  background: transparent;
+  color: var(--fg);
+  filter: none;
+}
+
+/* The interactive scene at the head of a section. */
+.workspace-intro > .iso-figure {
+  width: min(40%, 19rem);
+  flex-shrink: 0;
+}
+.workspace-intro > [data-slot="page-header"] > :last-child {
+  flex-direction: column;
+  align-items: flex-start;
+}
+@media (max-width: 46rem) {
+  .workspace-intro > .iso-figure {
+    width: 100%;
+    max-width: 21rem;
+    margin-inline: auto;
+  }
+}
+.guide-tile {
+  width: 7.5rem;
+  max-width: 100%;
+  height: auto;
+}
+/* Estedad's tabular digits leave gaps around separators, so Persian numbers keep their natural widths. */
+:is(html[lang="fa"], html[lang^="fa-"]) * {
+  font-variant-numeric: normal;
+}
+
+.candidate-comparison {
+  overflow-wrap: anywhere;
+}
+.candidate-comparison .candidate-name {
+  display: none;
+}
+@media (max-width: 760px) {
+  .candidate-comparison {
+    min-width: 0;
+    display: block;
+  }
+  .candidate-comparison :is(thead, tbody, tr, th, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .candidate-comparison thead th:first-child,
+  .candidate-comparison tbody tr:last-child td:first-child {
+    display: none;
+  }
+  .candidate-comparison :is(th, td) {
+    border-inline: 0;
+    padding: 0.75rem 1rem;
+  }
+  .candidate-comparison .candidate-name {
+    display: block;
+    margin-block-end: 0.4rem;
+  }
+  .candidate-comparison [scope="row"] {
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
+  }
+  .candidate-comparison tbody tr:last-child td {
+    padding-block: 0.25rem;
+  }
+  .candidate-comparison a {
+    scroll-margin-block: 5rem 7rem;
+  }
+}
