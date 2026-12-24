@@ -1,0 +1,31 @@
+import type { components } from "./schema";
+
+type S = components["schemas"];
+
+export type Hire = S["HireOut"];
+export type HireSummary = S["HireSummaryOut"];
+export type Approval = S["ApprovalOut"];
+export type ActivityItem = S["ActivityOut"];
+export type CandidateItem = S["CandidateListItem"];
+export type CandidateDetail = S["CandidateDetail"];
+export type Shortlist = S["ShortlistOut"];
+export type ShortlistItem = S["ShortlistItemOut"];
+export type Interview = S["InterviewOut"];
+export type Publication = S["PublicationOut"];
+export type CompanionTask = S["CompanionTaskOut"];
+export type Tracking = S["TrackingOut"];
+export type Ad = S["AdOut"];
+export type IntakeOut = S["IntakeOut"];
+export type Plan = S["PlanOut"];
+export type PublicJob = S["PublicJobOut"];
+export type PublicCandidate = S["PublicCandidateOut"];
+export type Channel = S["ChannelOut"];
+export type Member = S["MemberOut"];
+export type Invitation = S["InvitationOut"];
+export type Insights = S["InsightsOut"];
+export type Webhook = S["WebhookOut"];
+export type PoolMember = S["PoolEntryOut"];
+export type Business = S["BusinessOut"];
+export type ProposeOut = S["ProposeOut"];
+export type Transcript = S["TranscriptItem"];
+export type Autonomy = S["AutonomyIO"];
