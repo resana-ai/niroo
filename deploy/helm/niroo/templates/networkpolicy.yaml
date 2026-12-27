@@ -1,0 +1,136 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- $root := . -}}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "niroo.fullname" . }}-default-deny
+  labels:
+    {{- include "niroo.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "niroo.selectorLabels" . | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+{{- $workloads := dict }}
+{{- range $name, $c := .Values.components }}
+{{- if $c.enabled }}
+{{- $_ := set $workloads $name $c.egress }}
+{{- end }}
+{{- end }}
+{{- range $name, $c := .Values.components }}
+{{- if and $c.enabled $c.migrate }}
+{{- $_ := set $workloads (printf "%s-migrate" $name) (list "postgres") }}
+{{- end }}
+{{- end }}
+{{- range $job := .Values.cronJobs }}
+{{- $_ := set $workloads (printf "%s-job" $job.component) (index $root.Values.components $job.component).egress }}
+{{- end }}
+{{- $_ := set $workloads "smoke" (keys .Values.components | sortAlpha) }}
+{{- range $name, $targets := $workloads }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "niroo.component" (list $root $name) }}
+  labels:
+    {{- include "niroo.labels" $root | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "niroo.selectorLabels" $root | nindent 6 }}
+      app.kubernetes.io/component: {{ $name }}
+  policyTypes: [Ingress, Egress]
+  {{- $c := index $root.Values.components $name | default dict }}
+  {{- if $c.port }}
+  ingress:
+    {{- if $c.path }}
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $root.Values.gateway.namespace }}
+      ports:
+        - port: {{ $c.port }}
+    {{- end }}
+    {{- range $caller, $callees := $workloads }}
+    {{- if has $name $callees }}
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "niroo.selectorLabels" $root | nindent 14 }}
+              app.kubernetes.io/component: {{ $caller }}
+      ports:
+        - port: {{ $c.port }}
+    {{- end }}
+    {{- end }}
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $root.Values.networkPolicy.monitoringNamespace }}
+      ports:
+        - port: {{ $c.port }}
+  {{- end }}
+  egress:
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    {{- range $target := $targets }}
+    {{- if hasKey $root.Values.components $target }}
+    {{- $t := index $root.Values.components $target }}
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "niroo.selectorLabels" $root | nindent 14 }}
+              app.kubernetes.io/component: {{ $target }}
+      ports:
+        - port: {{ $t.port }}
+    {{- else if eq $target "postgres" }}
+    - to:
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: {{ include "niroo.pgCluster" $root }}
+      ports:
+        - port: 5432
+    {{- else if eq $target "redis" }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $root.Values.platform.redis.namespace }}
+      ports:
+        - port: {{ $root.Values.platform.redis.port }}
+    {{- else if eq $target "kafka" }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $root.Values.platform.kafka.namespace }}
+      ports:
+        - port: {{ $root.Values.platform.kafka.port }}
+    {{- else if eq $target "s3" }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $root.Values.platform.s3.namespace }}
+      ports:
+        - port: {{ $root.Values.platform.s3.port }}
+    {{- else if eq $target "internet" }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+      ports:
+        {{- range $port := $root.Values.networkPolicy.internetPorts }}
+        - port: {{ $port }}
+        {{- end }}
+    {{- end }}
+    {{- end }}
+{{- end }}
+{{- end }}
