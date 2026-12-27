@@ -1,0 +1,65 @@
+{{- $root := . -}}
+{{- range $job := .Values.cronJobs }}
+{{- $c := index $root.Values.components $job.component }}
+{{- if $c.enabled }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "niroo.fullname" $root }}-{{ $job.name }}
+  labels:
+    {{- include "niroo.labels" $root | nindent 4 }}
+    app.kubernetes.io/component: {{ $job.component }}-job
+spec:
+  schedule: {{ $job.schedule | quote }}
+  timeZone: {{ $root.Values.timeZone }}
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels:
+            {{- include "niroo.selectorLabels" $root | nindent 12 }}
+            app.kubernetes.io/component: {{ $job.component }}-job
+        spec:
+          restartPolicy: Never
+          serviceAccountName: {{ include "niroo.fullname" $root }}
+          automountServiceAccountToken: false
+          securityContext:
+            {{- include "niroo.podSecurity" $root | nindent 12 }}
+          containers:
+            - name: {{ $job.name }}
+              image: {{ include "niroo.image" (list $root $job.component) | quote }}
+              imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+              command: ["python", "-m", {{ $job.module | quote }}]
+              envFrom:
+                - configMapRef:
+                    name: {{ include "niroo.component" (list $root $job.component) }}-config
+                - secretRef:
+                    name: {{ include "niroo.secretName" $root }}
+              env:
+                - name: TZ
+                  value: {{ $root.Values.timeZone | quote }}
+                {{- include "niroo.databaseEnv" (list $root $job.component $c) | nindent 16 }}
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 192Mi
+                limits:
+                  memory: 512Mi
+              securityContext:
+                {{- include "niroo.containerSecurity" $root | nindent 16 }}
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir:
+                sizeLimit: 64Mi
+{{- end }}
+{{- end }}
