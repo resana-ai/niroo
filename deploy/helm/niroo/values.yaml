@@ -1,0 +1,266 @@
+image:
+  registry: ghcr.io
+  repository: resana-ai/niroo
+  tag: ""
+  digests: {}
+  requireDigests: false
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+
+imagePolicy:
+  enabled: true
+  failureAction: Enforce
+  subject: ""
+  issuer: https://token.actions.githubusercontent.com
+  rekor: https://rekor.sigstore.dev
+
+host: niroo.resana.ai
+publicUrl: https://niroo.resana.ai
+env: production
+logLevel: INFO
+timeZone: Asia/Tehran
+
+gateway:
+  enabled: true
+  name: public
+  namespace: envoy-gateway-system
+
+hireStack:
+  coreUrl: ""
+
+platform:
+  kafka:
+    bootstrap: kafka-bootstrap.kafka.svc:9092
+    namespace: kafka
+    port: 9092
+  redis:
+    host: valkey-primary.valkey.svc
+    namespace: valkey
+    port: 6379
+  s3:
+    endpoint: http://seaweedfs-s3.storage.svc:8333
+    namespace: storage
+    port: 8333
+  speech:
+    url: ""
+    model: Systran/faster-whisper-small
+  dnsNamespace: kube-system
+
+ai:
+  mode: auto
+  models: "[]"
+
+bots:
+  mode: webhook
+  bale: niroo_bot
+  telegram: niroo_bot
+
+payments:
+  zarinpalSandbox: false
+
+components:
+  web:
+    enabled: true
+    port: 3000
+    path: /
+    replicas: 2
+    resources:
+      requests:
+        cpu: 100m
+        memory: 192Mi
+      limits:
+        memory: 512Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 10
+      targetCPU: 70
+    pdb:
+      minAvailable: 1
+    probes:
+      liveness: /healthz
+      readiness: /healthz
+      startup: /healthz
+    egress: [api, identity]
+  api:
+    enabled: true
+    port: 8000
+    path: /api
+    rewrite: true
+    replicas: 2
+    redisDb: 0
+    database: niroo
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        memory: 768Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 20
+      targetCPU: 65
+    pdb:
+      minAvailable: 1
+    probes:
+      liveness: /livez
+      readiness: /readyz
+      startup: /livez
+    egress: [identity, agent, chat, sourcing, postgres, redis, kafka, internet]
+    migrate: true
+  identity:
+    enabled: true
+    port: 8091
+    path: /identity
+    rewrite: true
+    replicas: 2
+    redisDb: 5
+    database: identity
+    resources:
+      requests:
+        cpu: 100m
+        memory: 192Mi
+      limits:
+        memory: 512Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 6
+      targetCPU: 70
+    pdb:
+      minAvailable: 1
+    probes:
+      liveness: /livez
+      readiness: /readyz
+      startup: /livez
+    egress: [postgres, redis, internet]
+    migrate: true
+  chat:
+    enabled: true
+    port: 8002
+    path: /chat
+    rewrite: true
+    replicas: 2
+    redisDb: 2
+    resources:
+      requests:
+        cpu: 150m
+        memory: 192Mi
+      limits:
+        memory: 512Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 12
+      targetCPU: 65
+    pdb:
+      minAvailable: 1
+    probes:
+      liveness: /livez
+      readiness: /readyz
+      startup: /livez
+    egress: [api, agent, identity, sourcing, redis, kafka, internet]
+  agent:
+    enabled: true
+    port: 8003
+    replicas: 2
+    redisDb: 1
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        memory: 768Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 12
+      targetCPU: 65
+    pdb:
+      minAvailable: 1
+    probes:
+      liveness: /livez
+      readiness: /readyz
+      startup: /livez
+    egress: [api, chat, sourcing, identity, redis, kafka, internet]
+  sourcing:
+    enabled: true
+    port: 8004
+    replicas: 2
+    redisDb: 3
+    resources:
+      requests:
+        cpu: 200m
+        memory: 384Mi
+      limits:
+        memory: 1Gi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 8
+      targetCPU: 70
+    pdb:
+      minAvailable: 1
+    probes:
+      liveness: /livez
+      readiness: /readyz
+      startup: /livez
+    egress: [api, agent, chat, identity, redis, kafka, s3, internet]
+
+cronJobs:
+  - name: deadline
+    component: api
+    schedule: "15 4 * * *"
+    module: niroo_api.jobs.deadline
+  - name: refund
+    component: api
+    schedule: "45 4 * * *"
+    module: niroo_api.jobs.refund
+  - name: usage
+    component: api
+    schedule: "7 * * * *"
+    module: niroo_api.jobs.usage
+  - name: retention
+    component: api
+    schedule: "0 3 * * *"
+    module: niroo_api.jobs.retention
+
+secrets:
+  externalSecret: true
+  store: vault
+  storeKind: ClusterSecretStore
+  path: products/niroo
+  refreshInterval: 1h
+
+postgres:
+  enabled: true
+  instances: 3
+  image: ghcr.io/cloudnative-pg/postgresql:18
+  storage: 50Gi
+  parameters:
+    max_connections: "200"
+    shared_buffers: 512MB
+  backups:
+    enabled: true
+    objectStore: niroo-backups
+  pooler:
+    enabled: true
+    instances: 2
+
+serviceMonitor:
+  enabled: true
+  interval: 30s
+
+observability:
+  slos: true
+  alerts: true
+  dashboards: true
+  runbookBase: https://github.com/resana-ai/niroo/blob/HEAD/docs/runbooks
+  latencyP95Seconds: 2
+  consumerLagThreshold: 500
+
+networkPolicy:
+  enabled: true
+  monitoringNamespace: monitoring
+  internetPorts: [443]

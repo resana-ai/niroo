@@ -1,0 +1,968 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Niroo Helm values",
+  "type": "object",
+  "required": ["image", "host", "publicUrl", "components", "secrets", "postgres"],
+  "properties": {
+    "image": {
+      "type": "object",
+      "required": ["registry", "repository"],
+      "properties": {
+        "registry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tag": {
+          "type": "string"
+        },
+        "requireDigests": { "type": "boolean" },
+        "digests": {
+          "type": "object",
+          "propertyNames": { "enum": ["api", "web", "identity", "chat", "agent", "sourcing"] },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "minLength": 71,
+            "maxLength": 71
+          }
+        },
+        "pullPolicy": {
+          "type": "string",
+          "enum": ["Always", "IfNotPresent", "Never"]
+        },
+        "pullSecrets": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
+    },
+    "host": {
+      "type": "string",
+      "format": "hostname"
+    },
+    "publicUrl": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "env": {
+      "type": "string"
+    },
+    "logLevel": {
+      "type": "string",
+      "enum": ["DEBUG", "INFO", "WARNING", "ERROR"]
+    },
+    "timeZone": {
+      "type": "string"
+    },
+    "gateway": {
+      "type": "object",
+      "required": ["enabled"],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        }
+      }
+    },
+    "hireStack": {
+      "type": "object",
+      "description": "The Resana Hire Stack this business is linked to, if any.",
+      "properties": {
+        "coreUrl": {
+          "type": "string",
+          "description": "Public URL of the shared Resana Core; turns on Settings → Browser companion."
+        }
+      },
+      "additionalProperties": false
+    },
+    "platform": {
+      "type": "object"
+    },
+    "ai": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["auto", "rules", "anthropic", "openrouter"]
+        },
+        "models": {
+          "type": "string"
+        }
+      }
+    },
+    "bots": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["polling", "webhook", "off"]
+        },
+        "bale": {
+          "type": "string"
+        },
+        "telegram": {
+          "type": "string"
+        }
+      }
+    },
+    "payments": {
+      "type": "object",
+      "properties": {
+        "zarinpalSandbox": {
+          "type": "boolean"
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "required": ["web", "api", "identity", "chat", "agent", "sourcing"],
+      "properties": {
+        "web": {
+          "type": "object",
+          "required": ["enabled", "port", "resources", "probes"],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "rewrite": {
+              "type": "boolean"
+            },
+            "replicas": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "redisDb": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "database": {
+              "type": "string",
+              "enum": ["niroo", "identity"]
+            },
+            "migrate": {
+              "type": "boolean"
+            },
+            "resources": {
+              "type": "object",
+              "required": ["requests", "limits"],
+              "properties": {
+                "requests": {
+                  "type": "object",
+                  "required": ["cpu", "memory"]
+                },
+                "limits": {
+                  "type": "object",
+                  "required": ["memory"]
+                }
+              }
+            },
+            "autoscaling": {
+              "type": "object",
+              "required": ["enabled"],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "minReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "targetCPU": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100
+                }
+              }
+            },
+            "pdb": {
+              "type": "object",
+              "required": ["minAvailable"]
+            },
+            "probes": {
+              "type": "object",
+              "required": ["liveness", "readiness"],
+              "properties": {
+                "liveness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "readiness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "startup": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "additionalProperties": false
+            },
+            "egress": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "web",
+                  "api",
+                  "identity",
+                  "chat",
+                  "agent",
+                  "sourcing",
+                  "postgres",
+                  "redis",
+                  "kafka",
+                  "s3",
+                  "internet"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "api": {
+          "type": "object",
+          "required": ["enabled", "port", "resources", "probes"],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "rewrite": {
+              "type": "boolean"
+            },
+            "replicas": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "redisDb": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "database": {
+              "type": "string",
+              "enum": ["niroo", "identity"]
+            },
+            "migrate": {
+              "type": "boolean"
+            },
+            "resources": {
+              "type": "object",
+              "required": ["requests", "limits"],
+              "properties": {
+                "requests": {
+                  "type": "object",
+                  "required": ["cpu", "memory"]
+                },
+                "limits": {
+                  "type": "object",
+                  "required": ["memory"]
+                }
+              }
+            },
+            "autoscaling": {
+              "type": "object",
+              "required": ["enabled"],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "minReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "targetCPU": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100
+                }
+              }
+            },
+            "pdb": {
+              "type": "object",
+              "required": ["minAvailable"]
+            },
+            "probes": {
+              "type": "object",
+              "required": ["liveness", "readiness"],
+              "properties": {
+                "liveness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "readiness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "startup": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "additionalProperties": false
+            },
+            "egress": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "web",
+                  "api",
+                  "identity",
+                  "chat",
+                  "agent",
+                  "sourcing",
+                  "postgres",
+                  "redis",
+                  "kafka",
+                  "s3",
+                  "internet"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "identity": {
+          "type": "object",
+          "required": ["enabled", "port", "resources", "probes"],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "rewrite": {
+              "type": "boolean"
+            },
+            "replicas": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "redisDb": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "database": {
+              "type": "string",
+              "enum": ["niroo", "identity"]
+            },
+            "migrate": {
+              "type": "boolean"
+            },
+            "resources": {
+              "type": "object",
+              "required": ["requests", "limits"],
+              "properties": {
+                "requests": {
+                  "type": "object",
+                  "required": ["cpu", "memory"]
+                },
+                "limits": {
+                  "type": "object",
+                  "required": ["memory"]
+                }
+              }
+            },
+            "autoscaling": {
+              "type": "object",
+              "required": ["enabled"],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "minReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "targetCPU": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100
+                }
+              }
+            },
+            "pdb": {
+              "type": "object",
+              "required": ["minAvailable"]
+            },
+            "probes": {
+              "type": "object",
+              "required": ["liveness", "readiness"],
+              "properties": {
+                "liveness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "readiness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "startup": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "additionalProperties": false
+            },
+            "egress": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "web",
+                  "api",
+                  "identity",
+                  "chat",
+                  "agent",
+                  "sourcing",
+                  "postgres",
+                  "redis",
+                  "kafka",
+                  "s3",
+                  "internet"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "chat": {
+          "type": "object",
+          "required": ["enabled", "port", "resources", "probes"],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "rewrite": {
+              "type": "boolean"
+            },
+            "replicas": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "redisDb": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "database": {
+              "type": "string",
+              "enum": ["niroo", "identity"]
+            },
+            "migrate": {
+              "type": "boolean"
+            },
+            "resources": {
+              "type": "object",
+              "required": ["requests", "limits"],
+              "properties": {
+                "requests": {
+                  "type": "object",
+                  "required": ["cpu", "memory"]
+                },
+                "limits": {
+                  "type": "object",
+                  "required": ["memory"]
+                }
+              }
+            },
+            "autoscaling": {
+              "type": "object",
+              "required": ["enabled"],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "minReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "targetCPU": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100
+                }
+              }
+            },
+            "pdb": {
+              "type": "object",
+              "required": ["minAvailable"]
+            },
+            "probes": {
+              "type": "object",
+              "required": ["liveness", "readiness"],
+              "properties": {
+                "liveness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "readiness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "startup": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "additionalProperties": false
+            },
+            "egress": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "web",
+                  "api",
+                  "identity",
+                  "chat",
+                  "agent",
+                  "sourcing",
+                  "postgres",
+                  "redis",
+                  "kafka",
+                  "s3",
+                  "internet"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "agent": {
+          "type": "object",
+          "required": ["enabled", "port", "resources", "probes"],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "rewrite": {
+              "type": "boolean"
+            },
+            "replicas": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "redisDb": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "database": {
+              "type": "string",
+              "enum": ["niroo", "identity"]
+            },
+            "migrate": {
+              "type": "boolean"
+            },
+            "resources": {
+              "type": "object",
+              "required": ["requests", "limits"],
+              "properties": {
+                "requests": {
+                  "type": "object",
+                  "required": ["cpu", "memory"]
+                },
+                "limits": {
+                  "type": "object",
+                  "required": ["memory"]
+                }
+              }
+            },
+            "autoscaling": {
+              "type": "object",
+              "required": ["enabled"],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "minReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "targetCPU": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100
+                }
+              }
+            },
+            "pdb": {
+              "type": "object",
+              "required": ["minAvailable"]
+            },
+            "probes": {
+              "type": "object",
+              "required": ["liveness", "readiness"],
+              "properties": {
+                "liveness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "readiness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "startup": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "additionalProperties": false
+            },
+            "egress": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "web",
+                  "api",
+                  "identity",
+                  "chat",
+                  "agent",
+                  "sourcing",
+                  "postgres",
+                  "redis",
+                  "kafka",
+                  "s3",
+                  "internet"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "sourcing": {
+          "type": "object",
+          "required": ["enabled", "port", "resources", "probes"],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "rewrite": {
+              "type": "boolean"
+            },
+            "replicas": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "redisDb": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "database": {
+              "type": "string",
+              "enum": ["niroo", "identity"]
+            },
+            "migrate": {
+              "type": "boolean"
+            },
+            "resources": {
+              "type": "object",
+              "required": ["requests", "limits"],
+              "properties": {
+                "requests": {
+                  "type": "object",
+                  "required": ["cpu", "memory"]
+                },
+                "limits": {
+                  "type": "object",
+                  "required": ["memory"]
+                }
+              }
+            },
+            "autoscaling": {
+              "type": "object",
+              "required": ["enabled"],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "minReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxReplicas": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "targetCPU": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 100
+                }
+              }
+            },
+            "pdb": {
+              "type": "object",
+              "required": ["minAvailable"]
+            },
+            "probes": {
+              "type": "object",
+              "required": ["liveness", "readiness"],
+              "properties": {
+                "liveness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "readiness": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "startup": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "additionalProperties": false
+            },
+            "egress": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "web",
+                  "api",
+                  "identity",
+                  "chat",
+                  "agent",
+                  "sourcing",
+                  "postgres",
+                  "redis",
+                  "kafka",
+                  "s3",
+                  "internet"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "cronJobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "component", "schedule", "module"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "component": {
+            "type": "string",
+            "enum": ["api", "agent", "sourcing", "chat", "identity"]
+          },
+          "schedule": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string",
+            "pattern": "^niroo_[a-z_.]+$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "secrets": {
+      "type": "object",
+      "required": ["externalSecret", "path"],
+      "properties": {
+        "externalSecret": {
+          "type": "boolean"
+        },
+        "store": {
+          "type": "string"
+        },
+        "storeKind": {
+          "type": "string",
+          "enum": ["SecretStore", "ClusterSecretStore"]
+        },
+        "path": {
+          "type": "string"
+        },
+        "refreshInterval": {
+          "type": "string"
+        }
+      }
+    },
+    "postgres": {
+      "type": "object",
+      "required": ["enabled", "instances"],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "instances": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "image": {
+          "type": "string"
+        },
+        "storage": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "backups": {
+          "type": "object"
+        },
+        "pooler": {
+          "type": "object"
+        }
+      }
+    },
+    "serviceMonitor": {
+      "type": "object"
+    },
+    "networkPolicy": {
+      "type": "object"
+    },
+    "observability": {
+      "type": "object",
+      "properties": {
+        "slos": {
+          "type": "boolean"
+        },
+        "alerts": {
+          "type": "boolean"
+        },
+        "dashboards": {
+          "type": "boolean"
+        },
+        "runbookBase": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "latencyP95Seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "consumerLagThreshold": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "imagePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "failureAction", "issuer", "rekor"],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "failureAction": {
+          "enum": ["Enforce", "Audit"]
+        },
+        "subject": {
+          "type": "string"
+        },
+        "issuer": {
+          "type": "string",
+          "format": "uri"
+        },
+        "rekor": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
