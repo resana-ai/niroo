@@ -1,0 +1,107 @@
+{{- $root := . -}}
+{{- $public := trimSuffix "/" .Values.publicUrl -}}
+{{- $identity := include "niroo.component" (list . "identity") -}}
+{{- $redis := printf "redis://%s:%v" .Values.platform.redis.host .Values.platform.redis.port -}}
+{{- $internal := dict
+  "API_INTERNAL_URL" (printf "http://%s:%v" (include "niroo.component" (list . "api")) .Values.components.api.port)
+  "AGENT_INTERNAL_URL" (printf "http://%s:%v" (include "niroo.component" (list . "agent")) .Values.components.agent.port)
+  "CHAT_INTERNAL_URL" (printf "http://%s:%v" (include "niroo.component" (list . "chat")) .Values.components.chat.port)
+  "SOURCING_INTERNAL_URL" (printf "http://%s:%v" (include "niroo.component" (list . "sourcing")) .Values.components.sourcing.port)
+-}}
+{{- $oidc := dict
+  "OIDC_ISSUER" (printf "%s/identity" $public)
+  "OIDC_JWKS_URL" (printf "http://%s:%v/.well-known/jwks.json" $identity .Values.components.identity.port)
+  "OAUTH_ENDPOINT" (printf "http://%s:%v/oauth/token" $identity .Values.components.identity.port)
+-}}
+{{- range $name, $c := .Values.components }}
+{{- if and $c.enabled (ne $name "web") }}
+{{- $prefix := printf "NIROO_%s_" (upper $name) }}
+{{- $env := dict
+  "ENV" $root.Values.env
+  "LOG_LEVEL" $root.Values.logLevel
+  "PUBLIC_URL" $public
+  "WEB_URL" $public
+  "AI_MODE" $root.Values.ai.mode
+-}}
+{{- if hasKey $c "redisDb" }}
+{{- $_ := set $env "REDIS_URL" (printf "%s/%v" $redis $c.redisDb) }}
+{{- end }}
+{{- if ne $name "identity" }}
+{{- $env = merge $env $internal $oidc }}
+{{- end }}
+{{- if has $name (list "api" "agent" "sourcing") }}
+{{- $_ := set $env "KAFKA_BOOTSTRAP" $root.Values.platform.kafka.bootstrap }}
+{{- end }}
+{{- if eq $name "api" }}
+{{- $_ := set $env "ROOT_PATH" "/api" }}
+{{- $_ := set $env "API_PUBLIC_URL" (printf "%s/api" $public) }}
+{{- $_ := set $env "CHAT_PUBLIC_URL" (printf "%s/chat" $public) }}
+{{- $_ := set $env "BALE_BOT" $root.Values.bots.bale }}
+{{- $_ := set $env "TELEGRAM_BOT" $root.Values.bots.telegram }}
+{{- $_ := set $env "ZARINPAL_SANDBOX" (toString $root.Values.payments.zarinpalSandbox) }}
+{{- end }}
+{{- if eq $name "chat" }}
+{{- $_ := set $env "CHAT_PUBLIC_URL" (printf "%s/chat" $public) }}
+{{- $_ := set $env "IDENTITY_INTERNAL_URL" (printf "http://%s:%v" $identity $root.Values.components.identity.port) }}
+{{- $_ := set $env "BOT_MODE" $root.Values.bots.mode }}
+{{- $_ := set $env "BALE_USERNAME" $root.Values.bots.bale }}
+{{- $_ := set $env "TELEGRAM_USERNAME" $root.Values.bots.telegram }}
+{{- $_ := set $env "SPEECH_MODEL" $root.Values.platform.speech.model }}
+{{- with $root.Values.platform.speech.url }}
+{{- $_ := set $env "SPEECH_URL" . }}
+{{- end }}
+{{- end }}
+{{- if eq $name "sourcing" }}
+{{- $_ := set $env "STORAGE" "s3" }}
+{{- $_ := set $env "S3_ENDPOINT" $root.Values.platform.s3.endpoint }}
+{{- end }}
+{{- if eq $name "identity" }}
+{{- $_ := set $env "ISSUER" (printf "%s/identity" $public) }}
+{{- $_ := set $env "OIDC_ISSUER" (printf "%s/identity" $public) }}
+{{- $_ := set $env "OIDC_JWKS_URL" (printf "http://%s:%v/.well-known/jwks.json" $identity $root.Values.components.identity.port) }}
+{{- $_ := set $env "LOGIN_URL" (printf "%s/login" $public) }}
+{{- $_ := set $env "WEB_REDIRECT_URIS" (list (printf "%s/auth/callback" $public) | toJson) }}
+{{- $_ := set $env "TELEGRAM_BOT" $root.Values.bots.telegram }}
+{{- $_ := set $env "BALE_BOT" $root.Values.bots.bale }}
+{{- end }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "niroo.component" (list $root $name) }}-config
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2" # before the migration, which needs it
+  labels:
+    {{- include "niroo.labels" $root | nindent 4 }}
+    app.kubernetes.io/component: {{ $name }}
+data:
+  OPENROUTER_MODELS: {{ $root.Values.ai.models | quote }}
+  {{- range $key, $value := $env }}
+  {{ $prefix }}{{ $key }}: {{ $value | toString | quote }}
+  {{- end }}
+{{- end }}
+{{- end }}
+{{- if .Values.components.web.enabled }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "niroo.component" (list . "web") }}-config
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2" # before the migration, which needs it
+  labels:
+    {{- include "niroo.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+data:
+  ENVIRONMENT: {{ .Values.env | quote }}
+  NIROO_WEB_PUBLIC_URL: {{ $public | quote }}
+  NIROO_WEB_API_INTERNAL_URL: {{ printf "http://%s:%v" (include "niroo.component" (list . "api")) .Values.components.api.port | quote }}
+  NIROO_WEB_IDENTITY_INTERNAL_URL: {{ printf "http://%s:%v" $identity .Values.components.identity.port | quote }}
+  NIROO_WEB_IDENTITY_PUBLIC_URL: {{ printf "%s/identity" $public | quote }}
+  NIROO_WEB_API_PUBLIC_URL: {{ printf "%s/api" $public | quote }}
+  NIROO_WEB_CHAT_PUBLIC_URL: {{ printf "%s/chat" $public | quote }}
+  NIROO_WEB_SECURE_COOKIES: "true"
+  {{- with .Values.hireStack.coreUrl }}
+  NIROO_WEB_HIRE_CORE_URL: {{ . | quote }}
+  {{- end }}
+{{- end }}
