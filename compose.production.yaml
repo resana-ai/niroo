@@ -1,0 +1,219 @@
+# External Resana Core v2. Use independent managed data stores and runtime secrets.
+# Without OPENROUTER_API_KEY, model calls are disabled and dedicated AI endpoints return 503.
+# Set the runtime secret and recreate the API, agent and sourcing containers to enable them.
+name: resana-niroo
+
+services:
+  niroo-migrate:
+    networks: [products]
+    build:
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args: { SERVICE: api }
+    command: ["alembic", "-c", "/app/alembic.ini", "upgrade", "head"]
+    healthcheck: { disable: true }
+    environment:
+      NIROO_API_DATABASE_URL: ${NIROO_API_DATABASE_URL:?required}
+
+  niroo-api:
+    networks:
+      niroo-private: { aliases: [api] }
+      products: { aliases: [niroo-api] }
+    build:
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args: { SERVICE: api }
+    restart: unless-stopped
+    depends_on:
+      niroo-migrate: { condition: service_completed_successfully }
+    environment:
+      NIROO_API_ENV: production
+      NIROO_API_PLATFORM: resana
+      # Delegated MCP tokens use the public issuer, even over the private Core network.
+      NIROO_API_CORE_ISSUER: ${CORE_PUBLIC_URL:?required}
+      NIROO_API_CORE_JWKS_URL: ${CORE_INTERNAL_URL:?required}/.well-known/jwks.json
+      NIROO_API_OIDC_ISSUER: ${CORE_PUBLIC_URL:?required}
+      NIROO_API_OIDC_JWKS_URL: ${CORE_INTERNAL_URL:?required}/.well-known/jwks.json
+      NIROO_API_PLATFORM_API_URL: ${CORE_INTERNAL_URL:?required}/platform/v1
+      NIROO_API_PLATFORM_TOKEN_URL: ${CORE_INTERNAL_URL:?required}/oauth/token
+      NIROO_API_REDIS_URL: ${NIROO_REDIS_URL:?required}
+      NIROO_API_KAFKA_BOOTSTRAP: ${KAFKA_BOOTSTRAP:?required}
+      NIROO_API_OAUTH_ENDPOINT: ${CORE_INTERNAL_URL:?required}/oauth/token
+      NIROO_API_CLIENT_SECRET: ${CORE_CLIENT_SECRET_NIROO_API:?required}
+      NIROO_API_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}
+      NIROO_API_KADR_API_URL: ${KADR_API_URL:-}
+      NIROO_API_WEB_URL: ${NIROO_PUBLIC_URL:?required}
+      NIROO_API_API_INTERNAL_URL: http://api:8000
+      NIROO_API_AGENT_INTERNAL_URL: http://agent:8003
+      NIROO_API_CHAT_INTERNAL_URL: http://chat:8002
+      NIROO_API_SOURCING_INTERNAL_URL: http://sourcing:8004
+      NIROO_API_AI_MODE: openrouter
+      NIROO_API_ROOT_PATH: /api
+      NIROO_API_DATABASE_URL: ${NIROO_API_DATABASE_URL:?required}
+      NIROO_API_CHAT_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}/chat
+      NIROO_API_API_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}/api
+      NIROO_API_GATEWAY_BASE_URL: ${NIROO_PUBLIC_URL:?required}/api
+      NIROO_API_PHONE_PEPPER: ${NIROO_PHONE_PEPPER:?required}
+      NIROO_API_LINK_SECRET: ${NIROO_LINK_SECRET:?required}
+      NIROO_API_CAPTCHA_SECRET: ${NIROO_CAPTCHA_SECRET:?required}
+      NIROO_API_CHAT_TICKET_SECRET: ${NIROO_CHAT_TICKET_SECRET:?required}
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
+      OPENROUTER_MODELS: '["openrouter/free"]'
+
+  niroo-agent:
+    networks:
+      niroo-private: { aliases: [agent] }
+      products: { aliases: [niroo-agent] }
+    build:
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args: { SERVICE: agent }
+    restart: unless-stopped
+    depends_on:
+      niroo-migrate: { condition: service_completed_successfully }
+    environment:
+      NIROO_AGENT_ENV: production
+      NIROO_AGENT_PLATFORM: resana
+      NIROO_AGENT_OIDC_ISSUER: ${CORE_PUBLIC_URL:?required}
+      NIROO_AGENT_OIDC_JWKS_URL: ${CORE_INTERNAL_URL:?required}/.well-known/jwks.json
+      NIROO_AGENT_PLATFORM_API_URL: ${CORE_INTERNAL_URL:?required}/platform/v1
+      NIROO_AGENT_PLATFORM_TOKEN_URL: ${CORE_INTERNAL_URL:?required}/oauth/token
+      NIROO_AGENT_REDIS_URL: ${NIROO_REDIS_URL:?required}
+      NIROO_AGENT_KAFKA_BOOTSTRAP: ${KAFKA_BOOTSTRAP:?required}
+      NIROO_AGENT_OAUTH_ENDPOINT: ${CORE_INTERNAL_URL:?required}/oauth/token
+      NIROO_AGENT_CLIENT_SECRET: ${CORE_CLIENT_SECRET_NIROO_AGENT:?required}
+      NIROO_AGENT_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}
+      NIROO_AGENT_WEB_URL: ${NIROO_PUBLIC_URL:?required}
+      NIROO_AGENT_API_INTERNAL_URL: http://api:8000
+      NIROO_AGENT_AGENT_INTERNAL_URL: http://agent:8003
+      NIROO_AGENT_CHAT_INTERNAL_URL: http://chat:8002
+      NIROO_AGENT_SOURCING_INTERNAL_URL: http://sourcing:8004
+      NIROO_AGENT_AI_MODE: openrouter
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
+      OPENROUTER_MODELS: '["openrouter/free"]'
+
+  niroo-chat:
+    networks:
+      niroo-private: { aliases: [chat] }
+      products: { aliases: [niroo-chat] }
+    build:
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args: { SERVICE: chat }
+    restart: unless-stopped
+    depends_on:
+      niroo-migrate: { condition: service_completed_successfully }
+    environment:
+      NIROO_CHAT_ENV: production
+      NIROO_CHAT_PLATFORM: resana
+      NIROO_CHAT_OIDC_ISSUER: ${CORE_PUBLIC_URL:?required}
+      NIROO_CHAT_OIDC_JWKS_URL: ${CORE_INTERNAL_URL:?required}/.well-known/jwks.json
+      NIROO_CHAT_PLATFORM_API_URL: ${CORE_INTERNAL_URL:?required}/platform/v1
+      NIROO_CHAT_PLATFORM_TOKEN_URL: ${CORE_INTERNAL_URL:?required}/oauth/token
+      NIROO_CHAT_REDIS_URL: ${NIROO_REDIS_URL:?required}
+      NIROO_CHAT_KAFKA_BOOTSTRAP: ${KAFKA_BOOTSTRAP:?required}
+      NIROO_CHAT_OAUTH_ENDPOINT: ${CORE_INTERNAL_URL:?required}/oauth/token
+      NIROO_CHAT_CLIENT_SECRET: ${CORE_CLIENT_SECRET_NIROO_CHAT:?required}
+      NIROO_CHAT_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}
+      NIROO_CHAT_WEB_URL: ${NIROO_PUBLIC_URL:?required}
+      NIROO_CHAT_API_INTERNAL_URL: http://api:8000
+      NIROO_CHAT_AGENT_INTERNAL_URL: http://agent:8003
+      NIROO_CHAT_CHAT_INTERNAL_URL: http://chat:8002
+      NIROO_CHAT_SOURCING_INTERNAL_URL: http://sourcing:8004
+      NIROO_CHAT_AI_MODE: rules
+      NIROO_CHAT_CHAT_TICKET_SECRET: ${NIROO_CHAT_TICKET_SECRET:?required}
+      NIROO_CHAT_WEBHOOK_SECRET: ${NIROO_CHAT_WEBHOOK_SECRET:?required}
+      NIROO_CHAT_COMMS_WEBHOOK_SECRET: ${NIROO_CHAT_COMMS_WEBHOOK_SECRET:?required}
+      NIROO_CHAT_CHAT_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}/chat
+      NIROO_CHAT_IDENTITY_INTERNAL_URL: ${CORE_INTERNAL_URL:?required}
+      NIROO_CHAT_BOT_MODE: "off"
+
+  niroo-sourcing:
+    networks:
+      niroo-private: { aliases: [sourcing] }
+      products: { aliases: [niroo-sourcing] }
+    build:
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args: { SERVICE: sourcing }
+    restart: unless-stopped
+    depends_on:
+      niroo-migrate: { condition: service_completed_successfully }
+    environment:
+      NIROO_SOURCING_ENV: production
+      NIROO_SOURCING_PLATFORM: resana
+      NIROO_SOURCING_OIDC_ISSUER: ${CORE_PUBLIC_URL:?required}
+      NIROO_SOURCING_OIDC_JWKS_URL: ${CORE_INTERNAL_URL:?required}/.well-known/jwks.json
+      NIROO_SOURCING_PLATFORM_API_URL: ${CORE_INTERNAL_URL:?required}/platform/v1
+      NIROO_SOURCING_PLATFORM_TOKEN_URL: ${CORE_INTERNAL_URL:?required}/oauth/token
+      NIROO_SOURCING_REDIS_URL: ${NIROO_REDIS_URL:?required}
+      NIROO_SOURCING_KAFKA_BOOTSTRAP: ${KAFKA_BOOTSTRAP:?required}
+      NIROO_SOURCING_OAUTH_ENDPOINT: ${CORE_INTERNAL_URL:?required}/oauth/token
+      NIROO_SOURCING_CLIENT_SECRET: ${CORE_CLIENT_SECRET_NIROO_SOURCING:?required}
+      NIROO_SOURCING_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}
+      NIROO_SOURCING_WEB_URL: ${NIROO_PUBLIC_URL:?required}
+      NIROO_SOURCING_API_INTERNAL_URL: http://api:8000
+      NIROO_SOURCING_AGENT_INTERNAL_URL: http://agent:8003
+      NIROO_SOURCING_CHAT_INTERNAL_URL: http://chat:8002
+      NIROO_SOURCING_SOURCING_INTERNAL_URL: http://sourcing:8004
+      NIROO_SOURCING_AI_MODE: openrouter
+      NIROO_SOURCING_S3_ENDPOINT: ${NIROO_SOURCING_S3_ENDPOINT:?required}
+      NIROO_SOURCING_S3_PUBLIC_ENDPOINT: ${NIROO_SOURCING_S3_PUBLIC_ENDPOINT:-}
+      NIROO_SOURCING_S3_REGION: ${NIROO_SOURCING_S3_REGION:-us-east-1}
+      NIROO_SOURCING_S3_ACCESS_KEY: ${NIROO_SOURCING_S3_ACCESS_KEY:?required}
+      NIROO_SOURCING_S3_SECRET_KEY: ${NIROO_SOURCING_S3_SECRET_KEY:?required}
+      NIROO_SOURCING_S3_BUCKET: ${NIROO_SOURCING_S3_BUCKET:?required}
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
+      OPENROUTER_MODELS: '["openrouter/free"]'
+
+  niroo-web:
+    networks:
+      niroo-private: {}
+      products: { aliases: [niroo-web] }
+    build:
+      context: .
+      dockerfile: deploy/docker/web.Dockerfile
+      args:
+        RESANA_DISCOVERY_URL: ${CORE_PUBLIC_URL:?required}/discover
+        KADR_WEB_URL: ${KADR_WEB_URL:-}
+        FORI_WEB_URL: ${FORI_WEB_URL:-}
+    restart: unless-stopped
+    depends_on:
+      niroo-api: { condition: service_healthy }
+    environment:
+      NIROO_WEB_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}
+      NIROO_WEB_API_INTERNAL_URL: http://api:8000
+      NIROO_WEB_IDENTITY_INTERNAL_URL: ${CORE_INTERNAL_URL:?required}
+      NIROO_WEB_IDENTITY_PUBLIC_URL: ${CORE_PUBLIC_URL:?required}
+      NIROO_WEB_API_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}/api
+      NIROO_WEB_CHAT_PUBLIC_URL: ${NIROO_PUBLIC_URL:?required}/chat
+      NIROO_WEB_CLIENT_SECRET: ${NIROO_WEB_CLIENT_SECRET:?required}
+      RESANA_RENEWAL_REDIS_URL: "${RESANA_RENEWAL_REDIS_URL:-}"
+      RESANA_RENEWAL_SECRET: "${NIROO_RENEWAL_SECRET:-}"
+      NIROO_WEB_SESSION_SECRET: ${NIROO_WEB_SESSION_SECRET:?required}
+      NIROO_WEB_SECURE_COOKIES: "true"
+      RESANA_HIRE_COPILOT_URL: ${CORE_PUBLIC_URL:?required}/copilot
+      RESANA_DISCOVERY_URL: ${CORE_PUBLIC_URL:?required}/discover
+      KADR_WEB_URL: ${KADR_WEB_URL:-}
+      FORI_WEB_URL: ${FORI_WEB_URL:-}
+
+  gateway:
+    networks:
+      niroo-private: {}
+      products: { aliases: [niroo-gateway] }
+    image: caddy:2-alpine
+    restart: unless-stopped
+    expose: ["8080"]
+    volumes:
+      - ./deploy/docker/Caddyfile.production:/etc/caddy/Caddyfile:ro
+    depends_on:
+      niroo-web: { condition: service_healthy }
+      niroo-chat: { condition: service_healthy }
+
+# Short upstream names stay in this project. Only product-qualified API names are shared.
+networks:
+  niroo-private: {}
+  # Coolify reads this name before expansion. Override networks.products.name in a second Compose file.
+  products:
+    external: true
+    name: resana-production
