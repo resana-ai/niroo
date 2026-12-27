@@ -1,0 +1,49 @@
+{{- if .Values.gateway.enabled }}
+{{- $root := . -}}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ include "niroo.fullname" . }}
+  labels:
+    {{- include "niroo.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    - name: {{ .Values.gateway.name }}
+      namespace: {{ .Values.gateway.namespace }}
+  hostnames:
+    - {{ .Values.host | quote }}
+  rules:
+    {{- range $name := list "identity" "api" "chat" }}
+    {{- $c := index $root.Values.components $name }}
+    {{- if $c.enabled }}
+    - matches:
+        - path:
+            type: PathPrefix
+            value: {{ $c.path }}
+      {{- if $c.rewrite }}
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /
+      {{- end }}
+      backendRefs:
+        - name: {{ include "niroo.component" (list $root $name) }}
+          port: {{ $c.port }}
+      {{- if eq $name "chat" }}
+      timeouts:
+        request: 0s
+      {{- end }}
+    {{- end }}
+    {{- end }}
+    {{- if .Values.components.web.enabled }}
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: {{ include "niroo.component" (list . "web") }}
+          port: {{ .Values.components.web.port }}
+    {{- end }}
+{{- end }}
