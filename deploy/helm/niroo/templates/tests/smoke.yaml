@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "niroo.fullname" . }}-smoke
+  labels:
+    {{- include "niroo.labels" . | nindent 4 }}
+    app.kubernetes.io/component: smoke
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    {{- include "niroo.podSecurity" . | nindent 4 }}
+  containers:
+    - name: smoke
+      image: {{ include "niroo.image" (list . "api") | quote }}
+      command:
+        - python
+        - -c
+        - |
+          import sys, urllib.request
+          targets = sys.argv[1:]
+          for url in targets:
+              with urllib.request.urlopen(url, timeout=10) as response:
+                  assert response.status == 200, url
+          print("ok", len(targets))
+        {{- $root := . }}
+        {{- range $name, $c := .Values.components }}
+        {{- if $c.enabled }}
+        - {{ printf "http://%s:%v%s" (include "niroo.component" (list $root $name)) $c.port $c.probes.readiness | quote }}
+        {{- end }}
+        {{- end }}
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          memory: 128Mi
+      securityContext:
+        {{- include "niroo.containerSecurity" . | nindent 8 }}
