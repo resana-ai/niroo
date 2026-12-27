@@ -1,0 +1,33 @@
+{{- if .Values.imagePolicy.enabled }}
+apiVersion: kyverno.io/v1
+kind: Policy
+metadata:
+  name: {{ include "niroo.fullname" . }}-signed-images
+  labels:
+    {{- include "niroo.labels" . | nindent 4 }}
+spec:
+  background: false
+  webhookTimeoutSeconds: 20
+  rules:
+    - name: niroo-images-are-signed-by-the-release-workflow
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+      verifyImages:
+        - imageReferences:
+            - "{{ .Values.image.registry }}/{{ .Values.image.repository }}/*"
+          failureAction: {{ .Values.imagePolicy.failureAction }}
+          mutateDigest: true
+          verifyDigest: true
+          required: true
+          attestors:
+            - count: 1
+              entries:
+                - keyless:
+                    subject: {{ .Values.imagePolicy.subject | default (printf "https://github.com/%s/.github/workflows/release.yml@refs/heads/main" .Values.image.repository) | quote }}
+                    issuer: {{ .Values.imagePolicy.issuer | quote }}
+                    rekor:
+                      url: {{ .Values.imagePolicy.rekor | quote }}
+{{- end }}

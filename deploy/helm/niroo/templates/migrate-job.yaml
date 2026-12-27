@@ -1,0 +1,57 @@
+{{- $root := . -}}
+{{- range $name, $c := .Values.components }}
+{{- if and $c.enabled $c.migrate }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "niroo.component" (list $root $name) }}-migrate-{{ $root.Release.Revision }}
+  labels:
+    {{- include "niroo.labels" $root | nindent 4 }}
+    app.kubernetes.io/component: {{ $name }}-migrate
+  annotations:
+    helm.sh/hook: post-install,pre-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/sync-wave: "-1"
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 900
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        {{- include "niroo.selectorLabels" $root | nindent 8 }}
+        app.kubernetes.io/component: {{ $name }}-migrate
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "niroo.fullname" $root }}
+      automountServiceAccountToken: false
+      securityContext:
+        {{- include "niroo.podSecurity" $root | nindent 8 }}
+      containers:
+        - name: migrate
+          image: {{ include "niroo.image" (list $root $name) | quote }}
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          command: ["alembic", "-c", "/app/alembic.ini", "upgrade", "head"]
+          env:
+            {{- include "niroo.databaseEnv" (list $root $name $c) | nindent 12 }}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 384Mi
+          securityContext:
+            {{- include "niroo.containerSecurity" $root | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+{{- end }}
+{{- end }}
