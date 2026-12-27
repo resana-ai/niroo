@@ -1,0 +1,387 @@
+name: niroo
+
+x-python: &python
+  restart: unless-stopped
+  depends_on: &python-deps
+    postgres:
+      condition: service_healthy
+    valkey:
+      condition: service_healthy
+    redpanda-init:
+      condition: service_completed_successfully
+  env_file:
+    - path: .env
+      required: false
+  environment: &ai
+    OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    OPENROUTER_MODELS: ${OPENROUTER_MODELS:-[]}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${NIROO_POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: niroo
+      NIROO_DB_PASSWORD: ${NIROO_DB_PASSWORD:-niroo}
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./deploy/docker/postgres/init.sh:/docker-entrypoint-initdb.d/10-niroo.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d identity"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  valkey:
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--appendonly", "yes", "--save", "60", "1000"]
+    volumes:
+      - valkey:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redpanda:
+    image: redpandadata/redpanda:v25.2.9
+    restart: unless-stopped
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=512M
+      - --kafka-addr=internal://0.0.0.0:9092
+      - --advertise-kafka-addr=internal://redpanda:9092
+      - --rpc-addr=redpanda:33145
+      - --advertise-rpc-addr=redpanda:33145
+    volumes:
+      - redpanda:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redpanda-init:
+    image: redpandadata/redpanda:v25.2.9
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        for topic in niroo.hire niroo.job niroo.screening niroo.dsr niroo-int.outbound niroo-int.session niroo-int.publication; do
+        rpk topic create "$$topic" --brokers redpanda:9092 -p 3 || true; done
+    restart: "no"
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.48
+    restart: unless-stopped
+    command:
+      [
+        "server",
+        "-dir=/data",
+        "-s3",
+        "-s3.port=8333",
+        "-s3.config=/etc/seaweedfs/s3.json",
+        "-volume.max=8",
+      ]
+    configs:
+      - source: seaweedfs-s3
+        target: /etc/seaweedfs/s3.json
+    volumes:
+      - seaweedfs:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9333/cluster/healthz >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  identity-migrate:
+    <<: *python
+    image: niroo/identity:${NIROO_VERSION:-dev}
+    build: &identity-build
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args:
+        SERVICE: identity
+      secrets: &build-secrets
+        - extra_ca
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    command: ["alembic", "-c", "/app/alembic.ini", "upgrade", "head"]
+    environment:
+      NIROO_IDENTITY_DATABASE_URL: postgresql+asyncpg://niroo:${NIROO_DB_PASSWORD:-niroo}@postgres:5432/identity
+
+  identity:
+    <<: *python
+    image: niroo/identity:${NIROO_VERSION:-dev}
+    build: *identity-build
+    depends_on:
+      identity-migrate:
+        condition: service_completed_successfully
+      valkey:
+        condition: service_healthy
+    environment:
+      NIROO_IDENTITY_ENV: ${NIROO_ENV:-compose}
+      NIROO_IDENTITY_DATABASE_URL: postgresql+asyncpg://niroo:${NIROO_DB_PASSWORD:-niroo}@postgres:5432/identity
+      NIROO_IDENTITY_REDIS_URL: redis://valkey:6379/5
+      NIROO_IDENTITY_ISSUER: ${NIROO_PUBLIC_URL:-http://localhost:8080}/identity
+      NIROO_IDENTITY_OIDC_ISSUER: ${NIROO_PUBLIC_URL:-http://localhost:8080}/identity
+      NIROO_IDENTITY_OIDC_JWKS_URL: http://identity:8091/.well-known/jwks.json
+      NIROO_IDENTITY_LOGIN_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}/login
+      NIROO_IDENTITY_WEB_CLIENT_SECRET: ${NIROO_WEB_CLIENT_SECRET:-dev-web-secret}
+      NIROO_IDENTITY_WEB_REDIRECT_URIS: '["${NIROO_PUBLIC_URL:-http://localhost:8080}/auth/callback"]'
+      NIROO_IDENTITY_SERVICE_SECRETS: '{"niroo-api":"${NIROO_SERVICE_SECRET:-dev-secret}","niroo-agent":"${NIROO_SERVICE_SECRET:-dev-secret}","niroo-chat":"${NIROO_SERVICE_SECRET:-dev-secret}","niroo-sourcing":"${NIROO_SERVICE_SECRET:-dev-secret}"}'
+      NIROO_IDENTITY_PHONE_PEPPER: ${NIROO_PHONE_PEPPER:-dev-pepper}
+      NIROO_IDENTITY_KAVENEGAR_API_KEY: ${KAVENEGAR_API_KEY:-}
+      NIROO_IDENTITY_KAVENEGAR_SENDER: ${KAVENEGAR_SENDER:-}
+      NIROO_IDENTITY_KAVENEGAR_OTP_TEMPLATE: ${KAVENEGAR_OTP_TEMPLATE:-}
+      NIROO_IDENTITY_TELEGRAM_BOT: ${NIROO_TELEGRAM_BOT:-}
+      NIROO_IDENTITY_BALE_BOT: ${NIROO_BALE_BOT:-}
+      NIROO_IDENTITY_TELEGRAM_BOT_TOKEN: ${NIROO_MINI_APP_TOKEN:-${TELEGRAM_BOT_TOKEN:-}}
+      NIROO_IDENTITY_DEV_CODES: ${NIROO_DEV_CODES:-false}
+
+  api-migrate:
+    <<: *python
+    image: niroo/api:${NIROO_VERSION:-dev}
+    build: &api-build
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args:
+        SERVICE: api
+      secrets: *build-secrets
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    command: ["alembic", "-c", "/app/alembic.ini", "upgrade", "head"]
+    environment:
+      NIROO_API_DATABASE_URL: postgresql+asyncpg://niroo:${NIROO_DB_PASSWORD:-niroo}@postgres:5432/niroo
+
+  api:
+    <<: *python
+    image: niroo/api:${NIROO_VERSION:-dev}
+    build: *api-build
+    depends_on:
+      <<: *python-deps
+      api-migrate:
+        condition: service_completed_successfully
+      identity:
+        condition: service_healthy
+    environment:
+      <<: *ai
+      NIROO_API_ENV: ${NIROO_ENV:-compose}
+      NIROO_API_ROOT_PATH: /api
+      NIROO_API_DATABASE_URL: postgresql+asyncpg://niroo:${NIROO_DB_PASSWORD:-niroo}@postgres:5432/niroo
+      NIROO_API_REDIS_URL: redis://valkey:6379/0
+      NIROO_API_KAFKA_BOOTSTRAP: redpanda:9092
+      NIROO_API_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+      NIROO_API_WEB_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+      NIROO_API_API_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}/api
+      NIROO_API_CHAT_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}/chat
+      NIROO_API_OIDC_ISSUER: ${NIROO_PUBLIC_URL:-http://localhost:8080}/identity
+      NIROO_API_OIDC_JWKS_URL: http://identity:8091/.well-known/jwks.json
+      NIROO_API_OAUTH_ENDPOINT: http://identity:8091/oauth/token
+      NIROO_API_CLIENT_SECRET: ${NIROO_SERVICE_SECRET:-dev-secret}
+      NIROO_API_API_INTERNAL_URL: http://api:8000
+      NIROO_API_AGENT_INTERNAL_URL: http://agent:8003
+      NIROO_API_CHAT_INTERNAL_URL: http://chat:8002
+      NIROO_API_SOURCING_INTERNAL_URL: http://sourcing:8004
+      NIROO_API_PHONE_PEPPER: ${NIROO_PHONE_PEPPER:-dev-pepper}
+      NIROO_API_LINK_SECRET: ${NIROO_LINK_SECRET:-dev-link-secret}
+      NIROO_API_CAPTCHA_SECRET: ${NIROO_CAPTCHA_SECRET:-dev-captcha-secret}
+      NIROO_API_CHAT_TICKET_SECRET: ${NIROO_CHAT_TICKET_SECRET:-dev-chat-ticket-secret}
+      NIROO_API_BALE_BOT: ${NIROO_BALE_BOT:-niroo_bot}
+      NIROO_API_TELEGRAM_BOT: ${NIROO_TELEGRAM_BOT:-niroo_bot}
+      NIROO_API_ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID:-}
+      NIROO_API_ZARINPAL_SANDBOX: ${ZARINPAL_SANDBOX:-true}
+      NIROO_API_AI_MODE: ${NIROO_AI_MODE:-auto}
+
+  agent:
+    <<: *python
+    image: niroo/agent:${NIROO_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args:
+        SERVICE: agent
+      secrets: *build-secrets
+    depends_on:
+      <<: *python-deps
+      api:
+        condition: service_healthy
+    environment:
+      <<: *ai
+      NIROO_AGENT_ENV: ${NIROO_ENV:-compose}
+      NIROO_AGENT_REDIS_URL: redis://valkey:6379/1
+      NIROO_AGENT_KAFKA_BOOTSTRAP: redpanda:9092
+      NIROO_AGENT_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+      NIROO_AGENT_WEB_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+      NIROO_AGENT_OIDC_ISSUER: ${NIROO_PUBLIC_URL:-http://localhost:8080}/identity
+      NIROO_AGENT_OIDC_JWKS_URL: http://identity:8091/.well-known/jwks.json
+      NIROO_AGENT_OAUTH_ENDPOINT: http://identity:8091/oauth/token
+      NIROO_AGENT_CLIENT_SECRET: ${NIROO_SERVICE_SECRET:-dev-secret}
+      NIROO_AGENT_API_INTERNAL_URL: http://api:8000
+      NIROO_AGENT_AGENT_INTERNAL_URL: http://agent:8003
+      NIROO_AGENT_CHAT_INTERNAL_URL: http://chat:8002
+      NIROO_AGENT_SOURCING_INTERNAL_URL: http://sourcing:8004
+      NIROO_AGENT_AI_MODE: ${NIROO_AI_MODE:-auto}
+
+  chat:
+    <<: *python
+    image: niroo/chat:${NIROO_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args:
+        SERVICE: chat
+      secrets: *build-secrets
+    depends_on:
+      <<: *python-deps
+      identity:
+        condition: service_healthy
+    environment:
+      <<: *ai
+      NIROO_CHAT_ENV: ${NIROO_ENV:-compose}
+      NIROO_CHAT_REDIS_URL: redis://valkey:6379/2
+      NIROO_CHAT_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+      NIROO_CHAT_WEB_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+      NIROO_CHAT_CHAT_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}/chat
+      NIROO_CHAT_OIDC_ISSUER: ${NIROO_PUBLIC_URL:-http://localhost:8080}/identity
+      NIROO_CHAT_OIDC_JWKS_URL: http://identity:8091/.well-known/jwks.json
+      NIROO_CHAT_OAUTH_ENDPOINT: http://identity:8091/oauth/token
+      NIROO_CHAT_CLIENT_SECRET: ${NIROO_SERVICE_SECRET:-dev-secret}
+      NIROO_CHAT_IDENTITY_INTERNAL_URL: http://identity:8091
+      NIROO_CHAT_API_INTERNAL_URL: http://api:8000
+      NIROO_CHAT_AGENT_INTERNAL_URL: http://agent:8003
+      NIROO_CHAT_CHAT_INTERNAL_URL: http://chat:8002
+      NIROO_CHAT_SOURCING_INTERNAL_URL: http://sourcing:8004
+      NIROO_CHAT_CHAT_TICKET_SECRET: ${NIROO_CHAT_TICKET_SECRET:-dev-chat-ticket-secret}
+      NIROO_CHAT_WEBHOOK_SECRET: ${NIROO_WEBHOOK_SECRET:-dev-webhook-secret}
+      NIROO_CHAT_BOT_MODE: ${NIROO_BOT_MODE:-polling}
+      NIROO_CHAT_TELEGRAM_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      NIROO_CHAT_BALE_TOKEN: ${BALE_BOT_TOKEN:-}
+      NIROO_CHAT_KAVENEGAR_API_KEY: ${KAVENEGAR_API_KEY:-}
+      NIROO_CHAT_KAVENEGAR_SENDER: ${KAVENEGAR_SENDER:-}
+      NIROO_CHAT_KAVENEGAR_OTP_TEMPLATE: ${KAVENEGAR_OTP_TEMPLATE:-}
+      NIROO_CHAT_SPEECH_URL: ${NIROO_SPEECH_URL:-}
+      NIROO_CHAT_SPEECH_MODEL: ${NIROO_SPEECH_MODEL:-Systran/faster-whisper-small}
+      NIROO_CHAT_AI_MODE: ${NIROO_AI_MODE:-auto}
+
+  sourcing:
+    <<: *python
+    image: niroo/sourcing:${NIROO_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: deploy/docker/python.Dockerfile
+      args:
+        SERVICE: sourcing
+      secrets: *build-secrets
+    depends_on:
+      <<: *python-deps
+      seaweedfs:
+        condition: service_healthy
+    environment:
+      <<: *ai
+      NIROO_SOURCING_ENV: ${NIROO_ENV:-compose}
+      NIROO_SOURCING_REDIS_URL: redis://valkey:6379/3
+      NIROO_SOURCING_KAFKA_BOOTSTRAP: redpanda:9092
+      NIROO_SOURCING_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+      NIROO_SOURCING_WEB_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+      NIROO_SOURCING_OIDC_ISSUER: ${NIROO_PUBLIC_URL:-http://localhost:8080}/identity
+      NIROO_SOURCING_OIDC_JWKS_URL: http://identity:8091/.well-known/jwks.json
+      NIROO_SOURCING_OAUTH_ENDPOINT: http://identity:8091/oauth/token
+      NIROO_SOURCING_CLIENT_SECRET: ${NIROO_SERVICE_SECRET:-dev-secret}
+      NIROO_SOURCING_API_INTERNAL_URL: http://api:8000
+      NIROO_SOURCING_AGENT_INTERNAL_URL: http://agent:8003
+      NIROO_SOURCING_CHAT_INTERNAL_URL: http://chat:8002
+      NIROO_SOURCING_SOURCING_INTERNAL_URL: http://sourcing:8004
+      NIROO_SOURCING_S3_ENDPOINT: http://seaweedfs:8333
+      NIROO_SOURCING_S3_ACCESS_KEY: ${NIROO_S3_ACCESS_KEY:-niroo}
+      NIROO_SOURCING_S3_SECRET_KEY: ${NIROO_S3_SECRET_KEY:-niroo-dev-secret}
+      NIROO_SOURCING_AI_MODE: ${NIROO_AI_MODE:-auto}
+
+  web:
+    image: niroo/web:${NIROO_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: deploy/docker/web.Dockerfile
+      secrets: *build-secrets
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      identity:
+        condition: service_healthy
+    environment:
+      NIROO_WEB_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+      NIROO_WEB_API_INTERNAL_URL: http://api:8000
+      NIROO_WEB_IDENTITY_INTERNAL_URL: http://identity:8091
+      NIROO_WEB_IDENTITY_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}/identity
+      NIROO_WEB_API_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}/api
+      NIROO_WEB_CHAT_PUBLIC_URL: ${NIROO_PUBLIC_URL:-http://localhost:8080}/chat
+      NIROO_WEB_CLIENT_SECRET: ${NIROO_WEB_CLIENT_SECRET:-dev-web-secret}
+      NIROO_WEB_SESSION_SECRET: ${NIROO_WEB_SESSION_SECRET:-dev-session-secret-change-me-32-bytes!}
+      NIROO_WEB_SECURE_COOKIES: ${NIROO_SECURE_COOKIES:-false}
+
+  gateway:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      NIROO_SITE_ADDRESS: ${NIROO_SITE_ADDRESS:-:8080}
+    ports:
+      - "${NIROO_HTTP_PORT:-8080}:8080"
+    volumes:
+      - ./deploy/docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+  speech:
+    image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+    profiles: ["voice"]
+    restart: unless-stopped
+    environment:
+      WHISPER__TTL: "-1"
+    volumes:
+      - speech:/home/ubuntu/.cache/huggingface/hub
+
+  speech-init:
+    image: python:3.14-slim-bookworm
+    profiles: ["voice"]
+    depends_on:
+      - speech
+    restart: "no"
+    environment:
+      SPEECH_URL: http://speech:8000
+      SPEECH_MODEL: ${NIROO_SPEECH_MODEL:-Systran/faster-whisper-small}
+    volumes:
+      - ./deploy/docker/speech/preload.py:/preload.py:ro
+    command: ["python", "-I", "/preload.py"]
+
+secrets:
+  extra_ca:
+    file: ${NIROO_BUILD_CA_BUNDLE:-./deploy/docker/no-extra-ca.pem}
+
+configs:
+  seaweedfs-s3:
+    content: |
+      {"identities":[{"name":"niroo","credentials":[{"accessKey":"${NIROO_S3_ACCESS_KEY:-niroo}","secretKey":"${NIROO_S3_SECRET_KEY:-niroo-dev-secret}"}],"actions":["Admin","Read","List","Tagging","Write"]}]}
+
+volumes:
+  postgres:
+  valkey:
+  redpanda:
+  seaweedfs:
+  caddy:
+  speech:
