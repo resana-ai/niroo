@@ -1,0 +1,57 @@
+{{- if .Values.observability.slos }}
+{{- $runbooks := .Values.observability.runbookBase }}
+{{- range $service := list "api" "chat" }}
+---
+apiVersion: sloth.slok.dev/v1
+kind: PrometheusServiceLevel
+metadata:
+  name: {{ include "niroo.component" (list $ $service) }}
+  labels:
+    {{- include "niroo.labels" $ | nindent 4 }}
+spec:
+  service: niroo-{{ $service }}
+  labels:
+    product: niroo
+    team: niroo
+  slos:
+    - name: availability
+      objective: 99.9
+      description: niroo-{{ $service }} answers without server errors
+      sli:
+        events:
+          errorQuery: sum(rate(http_server_request_duration_seconds_count{service="niroo-{{ $service }}",http_response_status_code=~"5.."}[{{ "{{.window}}" }}]))
+          totalQuery: sum(rate(http_server_request_duration_seconds_count{service="niroo-{{ $service }}"}[{{ "{{.window}}" }}]))
+      alerting:
+        name: Niroo{{ title $service }}Availability
+        annotations:
+          runbook: {{ $runbooks }}/{{ $service }}-availability.md
+        pageAlert:
+          labels:
+            severity: page
+        ticketAlert:
+          labels:
+            severity: ticket
+    {{- if eq $service "api" }}
+    - name: candidate-replies
+      objective: 95
+      description: Candidates get Niroo's reply within 5 seconds
+      sli:
+        events:
+          errorQuery: >-
+            sum(rate(http_server_request_duration_seconds_count{service="niroo-api",http_route="/v1/public/candidates/{token}/messages"}[{{ "{{.window}}" }}]))
+            -
+            sum(rate(http_server_request_duration_seconds_bucket{service="niroo-api",http_route="/v1/public/candidates/{token}/messages",le="5"}[{{ "{{.window}}" }}]))
+          totalQuery: sum(rate(http_server_request_duration_seconds_count{service="niroo-api",http_route="/v1/public/candidates/{token}/messages"}[{{ "{{.window}}" }}]))
+      alerting:
+        name: NirooCandidateRepliesSlow
+        annotations:
+          runbook: {{ $runbooks }}/candidate-replies-slow.md
+        pageAlert:
+          labels:
+            severity: page
+        ticketAlert:
+          labels:
+            severity: ticket
+    {{- end }}
+{{- end }}
+{{- end }}
