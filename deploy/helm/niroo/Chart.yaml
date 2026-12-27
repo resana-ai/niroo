@@ -1,0 +1,17 @@
+apiVersion: v2
+name: niroo
+description: Niroo — an AI recruiter that hires frontline staff for small businesses
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.31.0-0"
+home: https://github.com/resana-ai/niroo
+icon: https://raw.githubusercontent.com/resana-ai/niroo/main/apps/web/public/icon-512.png
+keywords:
+  - hiring
+  - recruiting
+  - fastapi
+  - nextjs
+maintainers:
+  - name: Resana AI
+    url: https://resana.ai
