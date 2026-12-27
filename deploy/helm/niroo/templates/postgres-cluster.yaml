@@ -1,0 +1,67 @@
+{{- if .Values.postgres.enabled }}
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ include "niroo.pgCluster" . }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2" # before the migration, which needs it
+  labels:
+    {{- include "niroo.labels" . | nindent 4 }}
+spec:
+  instances: {{ .Values.postgres.instances }}
+  imageName: {{ .Values.postgres.image }}
+  storage:
+    size: {{ .Values.postgres.storage }}
+  postgresql:
+    parameters:
+      {{- range $key, $value := .Values.postgres.parameters }}
+      {{ $key }}: {{ $value | quote }}
+      {{- end }}
+      timezone: UTC
+  bootstrap:
+    initdb:
+      database: niroo
+      owner: niroo
+  {{- if .Values.postgres.backups.enabled }}
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: {{ .Values.postgres.backups.objectStore }}
+  {{- end }}
+  monitoring:
+    enablePodMonitor: true
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: {{ include "niroo.pgCluster" . }}-identity
+  labels:
+    {{- include "niroo.labels" . | nindent 4 }}
+spec:
+  name: identity
+  owner: niroo
+  cluster:
+    name: {{ include "niroo.pgCluster" . }}
+{{- if .Values.postgres.pooler.enabled }}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Pooler
+metadata:
+  name: {{ include "niroo.pgCluster" . }}-pooler
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2" # the migration connects through it
+  labels:
+    {{- include "niroo.labels" . | nindent 4 }}
+spec:
+  cluster:
+    name: {{ include "niroo.pgCluster" . }}
+  instances: {{ .Values.postgres.pooler.instances }}
+  type: rw
+  pgbouncer:
+    poolMode: transaction
+    parameters:
+      max_prepared_statements: "200"
+      default_pool_size: "20"
+{{- end }}
+{{- end }}

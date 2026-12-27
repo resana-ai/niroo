@@ -1,0 +1,136 @@
+{{- if .Values.observability.alerts }}
+{{- $runbooks := .Values.observability.runbookBase }}
+{{- $namespace := .Release.Namespace }}
+{{- $prefix := include "niroo.fullname" . }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ $prefix }}
+  labels:
+    {{- include "niroo.labels" . | nindent 4 }}
+spec:
+  groups:
+    - name: niroo.service
+      rules:
+        - alert: NirooHighLatency
+          expr: |
+            histogram_quantile(0.95, sum by (le, service) (rate(http_server_request_duration_seconds_bucket{service=~"niroo-.*"}[10m]))) > {{ .Values.observability.latencyP95Seconds }}
+          for: 15m
+          labels:
+            severity: ticket
+          annotations:
+            summary: "{{ "{{ $labels.service }}" }} p95 latency is above {{ .Values.observability.latencyP95Seconds }}s"
+            runbook_url: {{ $runbooks }}/latency.md
+        - alert: NirooPodRestarting
+          expr: |
+            increase(kube_pod_container_status_restarts_total{namespace="{{ $namespace }}",pod=~"{{ $prefix }}-.*"}[30m]) > 3
+          for: 5m
+          labels:
+            severity: ticket
+          annotations:
+            summary: "{{ "{{ $labels.pod }}" }} restarted more than 3 times in 30 minutes"
+            runbook_url: {{ $runbooks }}/pod-restarts.md
+        - alert: NirooCronJobFailed
+          expr: |
+            kube_job_status_failed{namespace="{{ $namespace }}",job_name=~"{{ $prefix }}-.*"} > 0
+          for: 5m
+          labels:
+            severity: ticket
+          annotations:
+            summary: "Job {{ "{{ $labels.job_name }}" }} failed"
+            runbook_url: {{ $runbooks }}/cronjob-failed.md
+    - name: niroo.data
+      rules:
+        - alert: NirooDeletionOpen
+          expr: max(niroo_outbox_refused{namespace="{{ $namespace }}",kind="deletion"}) > 0
+          labels: { severity: page }
+          annotations:
+            summary: A step in deleting or exporting a person's data was refused or failed and is not finished
+            runbook_url: {{ $runbooks }}/consumer-lag.md
+        - alert: NirooOutboxRefused
+          expr: max(niroo_outbox_refused{namespace="{{ $namespace }}",kind="entry"}) > 0
+          for: 5m
+          labels: { severity: ticket }
+          annotations:
+            summary: An event or audit entry was refused for good; it is set aside and needs a person
+            runbook_url: {{ $runbooks }}/consumer-lag.md
+        - alert: NirooOutboxWaiting
+          expr: max(niroo_outbox_oldest_waiting_seconds{namespace="{{ $namespace }}"}) > 300
+          for: 5m
+          labels: { severity: page }
+          annotations:
+            summary: Events or answers wait more than five minutes, so Core and the other products fall behind
+            runbook_url: {{ $runbooks }}/consumer-lag.md
+        - alert: NirooOutboxMeasureMissing
+          expr: absent(niroo_outbox_oldest_waiting_seconds{namespace="{{ $namespace }}"})
+          for: 15m
+          labels: { severity: ticket }
+          annotations:
+            summary: The outbox is not measured, so its other alerts stay silent
+            runbook_url: {{ $runbooks }}/consumer-lag.md
+        - alert: NirooConsumerLag
+          expr: |
+            sum by (consumergroup) (kafka_consumergroup_lag{consumergroup=~"niroo.*"}) > {{ .Values.observability.consumerLagThreshold }}
+          for: 10m
+          labels:
+            severity: page
+          annotations:
+            summary: "Consumer group {{ "{{ $labels.consumergroup }}" }} is {{ "{{ $value }}" }} events behind"
+            runbook_url: {{ $runbooks }}/consumer-lag.md
+        - alert: NirooDatabaseDown
+          expr: |
+            max(cnpg_collector_up{namespace="{{ $namespace }}",cluster="{{ include "niroo.pgCluster" . }}"}) == 0
+          for: 2m
+          labels:
+            severity: page
+          annotations:
+            summary: The Niroo PostgreSQL cluster is not answering
+            runbook_url: {{ $runbooks }}/database.md
+        - alert: NirooDatabaseReplicationLag
+          expr: |
+            max(cnpg_pg_replication_lag{namespace="{{ $namespace }}",cluster="{{ include "niroo.pgCluster" . }}"}) > 30
+          for: 10m
+          labels:
+            severity: ticket
+          annotations:
+            summary: A Niroo PostgreSQL replica is more than 30 seconds behind
+            runbook_url: {{ $runbooks }}/database.md
+    - name: niroo.product
+      rules:
+        - alert: NirooScreeningStalled
+          expr: |
+            sum(increase(niroo_chat_updates_total[6h])) > 50 and sum(increase(niroo_screenings_completed_total[6h])) == 0
+          for: 30m
+          labels:
+            severity: ticket
+          annotations:
+            summary: Candidates are chatting but no screening has completed in 6 hours
+            runbook_url: {{ $runbooks }}/screening-stalled.md
+        - alert: NirooDeliveryStalled
+          expr: |
+            sum(increase(niroo_agent_turns_total[1h])) > 20 and sum(increase(niroo_messages_delivered_total[1h])) == 0
+          for: 15m
+          labels:
+            severity: page
+          annotations:
+            summary: Niroo is handling turns but no outbound message was delivered in an hour
+            runbook_url: {{ $runbooks }}/delivery-stalled.md
+        - alert: NirooFairnessFlips
+          expr: |
+            max(niroo_fairness_flips) > 0
+          for: 10m
+          labels:
+            severity: ticket
+          annotations:
+            summary: "{{ "{{ $value }}" }} assessments changed when a protected attribute was added"
+            runbook_url: {{ $runbooks }}/fairness.md
+        - alert: NirooFairnessCheckMissing
+          expr: |
+            max(niroo_fairness_sampled) == 0 or absent(niroo_fairness_sampled)
+          for: 8d
+          labels:
+            severity: ticket
+          annotations:
+            summary: No counterfactual fairness check has sampled any screening for over a week
+            runbook_url: {{ $runbooks }}/fairness.md
+{{- end }}
