@@ -1,0 +1,242 @@
+{
+  "name": "Niroo",
+  "subtitle": "From a hiring budget to a reviewed vacancy",
+  "chart": "niroo",
+  "mark": "apps/web/public/reference/mark.svg",
+  "nodes": {
+    "client": {
+      "at": [
+        0,
+        0
+      ],
+      "title": "Business workspace",
+      "lines": [
+        "Hiring projects and budget",
+        "Owner and delegate actions"
+      ],
+      "icon": "users"
+    },
+    "api": {
+      "at": [
+        1,
+        0
+      ],
+      "title": "Niroo API",
+      "lines": [
+        "Hiring plans and candidates",
+        "Budget and usage checks"
+      ],
+      "icon": "api"
+    },
+    "store": {
+      "at": [
+        2,
+        0
+      ],
+      "title": "PostgreSQL",
+      "lines": [
+        "Projects and job ad versions",
+        "Chat history and decisions"
+      ],
+      "icon": "database"
+    },
+    "assistant": {
+      "at": [
+        0,
+        1
+      ],
+      "title": "Resana Copilot",
+      "lines": [
+        "Guided tasks and free text",
+        "Signed-in user context"
+      ],
+      "icon": "bot"
+    },
+    "gateway": {
+      "at": [
+        1,
+        1
+      ],
+      "title": "Core tool gateway",
+      "lines": [
+        "MCP scopes and access rules",
+        "Delegated tool calls"
+      ],
+      "icon": "gateway"
+    },
+    "model": {
+      "at": [
+        0,
+        2
+      ],
+      "title": "Core model router",
+      "lines": [
+        "Eligible models and budgets",
+        "Provider access when enabled"
+      ],
+      "icon": "model"
+    },
+    "review": {
+      "at": [
+        1,
+        2
+      ],
+      "title": "Human review",
+      "lines": [
+        "Check the allowance",
+        "Review the ad before release"
+      ],
+      "icon": "shield"
+    },
+    "work": {
+      "at": [
+        2,
+        1
+      ],
+      "title": "Kafka",
+      "lines": [
+        "Project and candidate events",
+        "Service outboxes"
+      ],
+      "icon": "event"
+    },
+    "connection": {
+      "at": [
+        2,
+        2
+      ],
+      "title": "Niroo services",
+      "lines": [
+        "Chat and hiring agent",
+        "Sourcing and shortlist tasks"
+      ],
+      "icon": "worker"
+    }
+  },
+  "edges": [
+    {
+      "from": "client",
+      "to": "api",
+      "label": "HTTPS",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "api",
+      "to": "store",
+      "label": "SQL",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "assistant",
+      "to": "gateway",
+      "label": "Tools",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "gateway",
+      "to": "api",
+      "label": "Scoped request",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "assistant",
+      "to": "model",
+      "label": "When needed",
+      "optional": true,
+      "return": false
+    },
+    {
+      "from": "gateway",
+      "to": "review",
+      "label": "If required",
+      "optional": true,
+      "return": true
+    },
+    {
+      "from": "store",
+      "to": "work",
+      "label": "Relay changes",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "work",
+      "to": "connection",
+      "label": "Exchange events",
+      "optional": true,
+      "return": true
+    }
+  ],
+  "workloads": {
+    "web": {
+      "key": "components.web",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "100m",
+      "memory": "192Mi",
+      "scaling": true,
+      "controller": "HPA",
+      "minimum": 2,
+      "maximum": 10
+    },
+    "api": {
+      "key": "components.api",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "250m",
+      "memory": "256Mi",
+      "scaling": true,
+      "controller": "HPA",
+      "minimum": 2,
+      "maximum": 20
+    },
+    "identity": {
+      "key": "components.identity",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "100m",
+      "memory": "192Mi",
+      "scaling": true,
+      "controller": "HPA",
+      "minimum": 2,
+      "maximum": 6
+    },
+    "chat": {
+      "key": "components.chat",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "150m",
+      "memory": "192Mi",
+      "scaling": true,
+      "controller": "HPA",
+      "minimum": 2,
+      "maximum": 12
+    },
+    "agent": {
+      "key": "components.agent",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "250m",
+      "memory": "256Mi",
+      "scaling": true,
+      "controller": "HPA",
+      "minimum": 2,
+      "maximum": 12
+    },
+    "sourcing": {
+      "key": "components.sourcing",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "200m",
+      "memory": "384Mi",
+      "scaling": true,
+      "controller": "HPA",
+      "minimum": 2,
+      "maximum": 8
+    }
+  }
+}
