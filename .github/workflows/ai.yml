@@ -1,0 +1,29 @@
+name: ai
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - packages/py-common/src/niroo_common/prompts/**
+      - packages/py-common/src/niroo_common/integrations/llm.py
+
+permissions:
+  contents: read
+
+jobs:
+  free-models:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
+        with:
+          enable-cache: true
+      - run: uv sync --locked --all-packages
+      - name: Every AI feature on OpenRouter free models
+        if: env.OPENROUTER_API_KEY != ''
+        run: uv run pytest -m llm -p no:randomly --maxfail=3
