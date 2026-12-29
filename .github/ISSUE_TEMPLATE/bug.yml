@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in Niroo does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Web app (owner)
+        - Job page or candidate chat
+        - Telegram or Bale bot
+        - API or MCP
+        - Deployment
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Sign in\n2. Open a hire\n3. ..."
+  - type: input
+    id: trace
+    attributes:
+      label: Trace ID
+      description: The trace_id from the error response or page, if there is one
