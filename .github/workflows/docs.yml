@@ -1,0 +1,73 @@
+name: docs
+on:
+  pull_request:
+    paths: [docs/**, README.md, DEVELOPMENT.md, deploy/helm/**]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Links resolve
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          from urllib.parse import unquote, urlsplit
+          missing = []
+          for page in [pathlib.Path("README.md"), pathlib.Path("DEVELOPMENT.md"), *pathlib.Path("docs").rglob("*.md")]:
+              for target in re.findall(r"\]\(([^)#\s]+)", page.read_text()):
+                  if target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  relative = unquote(urlsplit(target).path)
+                  if relative and not (page.parent / relative).exists():
+                      missing.append(f"{page}: {target}")
+          print("\n".join(missing))
+          sys.exit(1 if missing else 0)
+          PY
+
+  media:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      NIROO_ENV: dev
+      NIROO_AI_MODE: rules
+      NIROO_DEV_CODES: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
+      - uses: ts-graphviz/setup-graphviz@b1de5da23ed0a6d14e0aeee8ed52fdd87af2363c
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pnpm install --frozen-lockfile
+      - name: Architecture and deployment diagrams
+        run: make diagrams
+      - name: Start the product with demo data
+        run: docker compose up --build --detach --wait --wait-timeout 600
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - name: Screenshots and GIFs from the demo journeys
+        run: make media
+      - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1
+        with:
+          branch: docs/media
+          title: "docs: refresh diagrams, screenshots and demo GIFs"
+          commit-message: "docs: refresh diagrams, screenshots and demo GIFs"
+          add-paths: docs/media
+          labels: documentation
