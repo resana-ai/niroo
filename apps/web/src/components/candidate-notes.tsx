@@ -3,7 +3,7 @@
 import { Button } from "@resana/ui/button";
 import { useToast } from "@resana/ui/toast";
 import { Lock } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useNow, useTranslations } from "next-intl";
 import { type FormEvent, useState, useTransition } from "react";
 import { Editable } from "@/components/read-only";
 import { addNote } from "@/lib/actions/owner";
@@ -19,6 +19,7 @@ interface Note {
 export function CandidateNotes({ candidateId, notes }: { candidateId: string; notes: Note[] }) {
   const t = useTranslations("candidate.notes");
   const locale = useLocale() as Locale;
+  const now = useNow({ updateInterval: 30_000 });
   const toast = useToast();
   const [body, setBody] = useState("");
   const [pending, start] = useTransition();
@@ -75,7 +76,7 @@ export function CandidateNotes({ candidateId, notes }: { candidateId: string; no
             <li key={note.id} className="rounded-control bg-fg/4 p-3 text-sm">
               <p className="whitespace-pre-line leading-7">{note.body}</p>
               <p className="mt-1 text-xs text-muted">
-                {note.author_name} · {relativeTime(note.created_at, locale)}
+                {note.author_name} · {relativeTime(note.created_at, locale, now.getTime())}
               </p>
             </li>
           ))}

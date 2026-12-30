@@ -4,7 +4,7 @@ import { Badge, type Tone } from "@resana/ui/badge";
 import { Button } from "@resana/ui/button";
 import { useToast } from "@resana/ui/toast";
 import { CalendarClock, Check, X } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useNow, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
 import { CopyButton } from "@/components/copy-button";
@@ -45,6 +45,7 @@ function detailsHref(approval: Approval): string | null {
 export function ApprovalCard({ approval }: { approval: Approval }) {
   const t = useTranslations("approvals");
   const locale = useLocale() as Locale;
+  const now = useNow({ updateInterval: 30_000 });
   const toast = useToast();
   const [pending, start] = useTransition();
   const [done, setDone] = useState<string | null>(null);
@@ -174,7 +175,7 @@ export function ApprovalCard({ approval }: { approval: Approval }) {
           ) : null}
         </div>
         <time className="shrink-0 text-xs text-muted" dateTime={approval.created_at}>
-          {relativeTime(approval.created_at, locale)}
+          {relativeTime(approval.created_at, locale, now.getTime())}
         </time>
       </div>
       {done ? (

@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { redirect as hardRedirect } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getLocale, getNow } from "next-intl/server";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Wordmark } from "@/components/brand";
@@ -61,7 +61,7 @@ export async function AppFrame({ children }: { children: ReactNode }) {
   const budgets = profile.businesses.find((b) => b.business_id === current)?.pending_budgets ?? 0;
   const pending = approvals.filter((a) => a.status === "pending" && a.can_decide).length + budgets;
   return (
-    <NextIntlClientProvider>
+    <NextIntlClientProvider now={await getNow()}>
       <AppShell
         user={{ name: profile.user.name ?? session.name, phone: session.phone }}
         businesses={profile.businesses.map((b) => ({

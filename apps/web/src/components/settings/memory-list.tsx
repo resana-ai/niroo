@@ -3,7 +3,7 @@
 import { Button } from "@resana/ui/button";
 import { useToast } from "@resana/ui/toast";
 import { Brain, Trash2 } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useNow, useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { Panel } from "@/components/settings/panel";
 import { forgetMemory } from "@/lib/actions/settings";
@@ -19,6 +19,7 @@ interface Item {
 export function MemoryList({ items }: { items: Item[] }) {
   const t = useTranslations("settings.memory");
   const locale = useLocale() as Locale;
+  const now = useNow({ updateInterval: 30_000 });
   const toast = useToast();
   const [pending, run] = useTransition();
 
@@ -47,7 +48,9 @@ export function MemoryList({ items }: { items: Item[] }) {
                 </p>
                 <p className="font-medium leading-7">{item.value}</p>
                 {item.updated_at ? (
-                  <p className="text-xs text-muted">{relativeTime(item.updated_at, locale)}</p>
+                  <p className="text-xs text-muted">
+                    {relativeTime(item.updated_at, locale, now.getTime())}
+                  </p>
                 ) : null}
               </div>
               <Button
