@@ -1,1 +1,5 @@
 221c9381ea91b951b2552444aa84ec66b54fd829:apps/web/tests/unit/session.test.ts:generic-api-key:4
+# Synthetic key used only by the isolated Copilot route test
+3c6d6704b00d65827ab9b516070830b8ca50582c:apps/web/tests/unit/copilot-route.test.ts:generic-api-key:7
+# Static token fixture in the owner session unit test
+b077f0a8661183558fb5439bb1520ecf4105e065:apps/web/tests/unit/owner-session.test.ts:generic-api-key:5
