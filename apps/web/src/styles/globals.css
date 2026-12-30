@@ -280,6 +280,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #090909;
+  --color-success: #52cb88;
   --frame: #090909;
   --surface: #121212;
   --surface-2: #1b1b1b;
