@@ -176,7 +176,13 @@ export default async function LocaleLayout({
     >
       <head>
         {locale === "fa" && (
-          <link rel="preload" as="font" type="font/woff2" href="/fonts/Estedad.woff2" crossOrigin="anonymous" />
+          <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href="/fonts/Estedad.woff2"
+            crossOrigin="anonymous"
+          />
         )}
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript() }} />
       </head>
