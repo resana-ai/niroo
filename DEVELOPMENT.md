@@ -452,7 +452,7 @@ CI also lints the Dockerfiles with hadolint and the chart with chart-testing, ch
 The chart in [`deploy/helm/niroo`](deploy/helm/niroo) installs every component with a CloudNativePG cluster, Gateway API routes, network policies, CronJobs for project deadlines, refunds, usage and data retention, and its own SLOs, alerts and dashboard. The cluster needs the CloudNativePG, External Secrets, Gateway API, Prometheus Operator and Sloth CRDs; each optional piece can be switched off in `values.yaml`.
 
 ```sh
-helm install niroo oci://ghcr.io/dwin-gharibi/charts/niroo --version 0.1.0 \
+helm install niroo oci://ghcr.io/resana-ai/charts/niroo --version "${VERSION:?Set VERSION to a published chart version}" \
   --namespace niroo --create-namespace \
   --set host=niroo.example.com --set publicUrl=https://niroo.example.com
 ```

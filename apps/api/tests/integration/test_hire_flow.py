@@ -477,11 +477,6 @@ def first(items: list[dict[str, Any]], **match: Any) -> dict[str, Any]:
 
 async def test_a_longer_list_of_hires_asks_the_database_no_more_often(flow: Flow) -> None:
     biz, headers = await flow.business("usr_many_hires")
-    async with tenant_session(flow.runtime.sessionmaker, biz) as session:
-        for _ in range(3):
-            session.add(
-                ProjectCredit(id=new_id("crd"), tenant_id=biz, business_id=biz, kind="purchase")
-            )
     seen: list[str] = []
 
     def note(_c: Any, _cur: Any, statement: str, *_: Any) -> None:
@@ -495,6 +490,12 @@ async def test_a_longer_list_of_hires_asks_the_database_no_more_often(flow: Flow
 
     hire_id, code = await flow.published(headers)
     await flow.screen(code, "Sara Karimi")
+    # Start the trial before funding the other three concurrent projects.
+    async with tenant_session(flow.runtime.sessionmaker, biz) as session:
+        for _ in range(3):
+            session.add(
+                ProjectCredit(id=new_id("crd"), tenant_id=biz, business_id=biz, kind="purchase")
+            )
     sa_event.listen(Engine, "before_cursor_execute", note)
     try:
         one, short = await listed()
@@ -505,7 +506,7 @@ async def test_a_longer_list_of_hires_asks_the_database_no_more_often(flow: Flow
     finally:
         sa_event.remove(Engine, "before_cursor_execute", note)
     assert len(one) == 1
-    assert len(many) > 1
+    assert len(many) == 4
     assert short == long
     counted = next(h for h in many if h["id"] == hire_id)["counts"]
     assert counted == one[0]["counts"]
