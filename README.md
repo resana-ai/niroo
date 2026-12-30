@@ -60,10 +60,26 @@ A café needs a morning supervisor in three weeks. Enter the hours and headcount
 | 2 | [Estimate monthly hiring costs](docs/guide/en/features.md#topic-vacancy-budget) | Compare the monthly estimate with the budget you plan to submit for review. |
 | 3 | [Rewrite and publish an ad](docs/guide/en/features.md#topic-ad-versions) | Review the new version, then check delivery separately for each channel. |
 
+**[Filter applicants by stage and match strength.](docs/guide/en/features.md)**
+
+![Filter applicants by stage and match strength.](docs/images/workflow.png)
+
 > [!TIP]
 > **The project shows the expected time and allowance.** Separate a new project from an extension. The extension adds time to the selected active project and preserves existing usage. Check the receipt before attempting another payment.
 
 Free covers one 30-day project. A 60-day project costs 14,900,000 IRR. A 30-day extension costs 7,450,000 IRR. Plus costs 34,900,000 IRR per 30-day term with up to three concurrent projects. A project purchase and a subscription have different receipts.
+
+**[Compare the four shortlisted applicants and plan the next interviews.](docs/guide/en/features.md)**
+
+![Compare the four shortlisted applicants and plan the next interviews.](docs/images/detail.png)
+
+### Write one role for several channels
+
+Check the proposed wording against the hours and requirements agreed with the hiring manager. Switch channels to see which details fit in each version. Resolve missing facts before sharing the opening.
+
+**[Compare channel drafts with confirmed hours, location, benefits and requirements.](docs/guide/en/features.md)**
+
+![Compare channel drafts with confirmed hours, location, benefits and requirements.](docs/images/page.png)
 
 ## AI agents and human review
 
@@ -105,6 +121,10 @@ sequenceDiagram
 
 > [!CAUTION]
 > An extension can spend more of the project budget. Match the new end date to the existing project and check the remaining allowance before confirming.
+
+**[Review a barista’s shift preferences and keep team notes private.](docs/guide/en/features.md)**
+
+![Review a barista’s shift preferences and keep team notes private.](docs/images/context.png)
 
 ## System design
 
@@ -252,6 +272,8 @@ The sample chart renders **63 Kubernetes objects** without test hooks. Open the 
 <a href="docs/releases.md"><img src="docs/guide/badges/ghcr.svg" alt="GHCR" height="28"></a>
 <a href=".github/workflows/release.yml"><img src="docs/guide/badges/signatures.svg" alt="Signatures" height="28"></a>
 </p>
+
+[Download the release package](https://github.com/resana-ai/niroo/releases) · [Browse GitHub Packages](https://github.com/orgs/resana-ai/packages)
 
 Before rolling out Niroo, match the signed container images to the Helm chart and Git commit. The [release guide](docs/releases.md) lists the image paths, checksums and verification commands.
 
