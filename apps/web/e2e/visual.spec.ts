@@ -1,4 +1,5 @@
 import { devices, expect, test } from "@playwright/test";
+import { openForCapture } from "./media-theme";
 
 const pages = [
   { name: "landing", path: "/", ready: { role: "heading" as const, level: 1 } },
@@ -17,7 +18,7 @@ for (const colorScheme of ["light", "dark"] as const) {
         reducedMotion: "reduce",
       });
       const page = await context.newPage();
-      await page.goto(target.path);
+      await openForCapture(page, target.path, colorScheme);
       await expect(page.getByRole(target.ready.role, { level: target.ready.level })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       await expect(page).toHaveScreenshot(`${target.name}-${colorScheme}.png`, { fullPage: true });
@@ -34,7 +35,7 @@ test("landing looks right on a phone", async ({ browser }) => {
     reducedMotion: "reduce",
   });
   const page = await context.newPage();
-  await page.goto("/");
+  await openForCapture(page, "/", "dark");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveScreenshot("landing-phone.png", { fullPage: true });

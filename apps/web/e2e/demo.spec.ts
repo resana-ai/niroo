@@ -2,6 +2,7 @@ import { mkdirSync, renameSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { type BrowserContext, devices, expect, type Page, test } from "@playwright/test";
+import { openForCapture, setCaptureTheme } from "./media-theme";
 import { lastFrom, ownerAnswer, phone, screenByApi, signIn } from "./support";
 
 const MEDIA = path.resolve(import.meta.dirname, "../../../docs/media");
@@ -38,7 +39,7 @@ test("demo media: owner and candidate journeys", async ({ browser, request }) =>
   for (const colorScheme of ["light", "dark"] as const) {
     const context = await browser.newContext({ ...base, viewport: DESKTOP, colorScheme });
     const page = await context.newPage();
-    await page.goto("/");
+    await openForCapture(page, "/", colorScheme);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await shot(page, `landing-${colorScheme}`);
     await context.close();
@@ -51,8 +52,10 @@ test("demo media: owner and candidate journeys", async ({ browser, request }) =>
     recordVideo: { dir: test.info().outputPath("video"), size: DESKTOP },
   });
   const owner = await ownerContext.newPage();
+  await setCaptureTheme(owner, "light");
   await signIn(owner, phone(), "Reza Rezaei");
   await owner.getByLabel("Business name").fill("Narenj Cafe");
+  await expect(owner.locator("html")).toHaveAttribute("data-theme", "light");
   await owner.getByLabel("City").fill("Shiraz");
   await owner.getByLabel("Neighborhood").fill("Zand Street");
   await owner.getByRole("button", { name: "Create business" }).click();
@@ -99,19 +102,18 @@ test("demo media: owner and candidate journeys", async ({ browser, request }) =>
   ] as const) {
     await screenByApi(request, code, name, strong);
   }
-  await owner.goto(`/hires/${hireId}/shortlist`);
+  const shortlist = `/hires/${hireId}/shortlist`;
+  await openForCapture(owner, shortlist, "light");
   const build = owner.getByRole("button", { name: /Build it now/ });
   if (await build.isVisible()) await build.click();
   await expect(owner.locator("li").filter({ hasText: "Sara" }).first()).toBeVisible({
     timeout: 30_000,
   });
   await shot(owner, "screenshot-light");
-  await owner.emulateMedia({ colorScheme: "dark" });
-  await owner.reload();
-  await expect(owner.locator("html")).toHaveAttribute("data-theme", "dark");
+  await openForCapture(owner, shortlist, "dark");
+  await expect(owner.locator("li").filter({ hasText: "Sara" }).first()).toBeVisible();
   await shot(owner, "screenshot-dark");
-  await owner.emulateMedia({ colorScheme: "light" });
-  await owner.reload();
+  await openForCapture(owner, shortlist, "light");
   await owner.getByRole("link", { name: "View profile" }).first().click();
   await expect(owner.getByText("What the answers show")).toBeVisible();
   await shot(owner, "candidate");
@@ -124,7 +126,7 @@ test("demo media: owner and candidate journeys", async ({ browser, request }) =>
     recordVideo: { dir: test.info().outputPath("mobile"), size: { width: 412, height: 915 } },
   });
   const candidate = await mobileContext.newPage();
-  await candidate.goto(`/j/${code}`);
+  await openForCapture(candidate, `/j/${code}`, "light");
   await expect(candidate.getByRole("heading", { level: 1 })).toContainText("Barista");
   await shot(candidate, "mobile-job");
   await candidate.getByLabel("Your name").fill("Parisa Noori");

@@ -259,11 +259,15 @@ test("S3 — the owner reviews evidence-based assessments and picks people for i
 test("S4 — free hours become interview options the candidate books", async () => {
   const owner = shared.owner as Page;
   await owner.goto("/settings/availability");
-  await owner.getByLabel("Say your free hours").fill("Saturday to Thursday, 9 am to 9 pm");
-  await owner.getByRole("button", { name: "Understand" }).click();
-  await expect(owner.getByText("Here's what I understood:")).toBeVisible();
-  await expect(owner.getByText(/Saturday 09:00–21:00/).first()).toBeVisible();
-  await owner.getByRole("button", { name: "Correct, save it" }).click();
+  await owner
+    .getByLabel("Set your interview hours", { exact: true })
+    .fill("Saturday to Thursday, 9 am to 9 pm");
+  await owner.getByRole("button", { name: "Preview hours" }).click();
+  const preview = owner.getByRole("status").filter({ hasText: "Review these hours" });
+  await expect(preview).toBeVisible();
+  await expect(preview).toContainText("Saturday 09:00–21:00");
+  await expect(preview).toContainText("Thursday 09:00–21:00");
+  await preview.getByRole("button", { name: "Save these hours" }).click();
   await expect(owner.getByText("Interview hours saved")).toBeVisible();
   await accessible(owner);
 

@@ -17,13 +17,27 @@ test("old /en links still land on the English site", async ({ page }) => {
 });
 
 test("the theme toggle switches to dark mode and remembers it", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: /Theme/ }).first();
+  const root = page.locator("html");
+  const toggle = page.getByRole("button", { name: /^Theme: / });
+  await expect(toggle).toHaveAccessibleName("Theme: dark");
+  await expect(root).toHaveAttribute("data-theme", "dark");
   await toggle.click();
+  await expect(toggle).toHaveAccessibleName("Theme: light");
+  await expect(root).toHaveAttribute("data-theme", "light");
   await toggle.click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(toggle).toHaveAccessibleName("Theme: system");
+  await expect(root).toHaveAttribute("data-theme", "light");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(toggle).toHaveAccessibleName("Theme: system");
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleName("Theme: dark");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(toggle).toHaveAccessibleName("Theme: dark");
+  await expect(root).toHaveAttribute("data-theme", "dark");
   await accessible(page);
 });
 
