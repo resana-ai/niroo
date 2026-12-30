@@ -1,14 +1,24 @@
-<p align="center"><img src="apps/web/public/reference/mark.svg" alt="Niroo" width="80" height="80"></p>
+<p align="center"><img src="apps/web/public/reference/mark.svg" alt="Niroo" width="64" height="64"></p>
 
 <h1 align="center">Niroo</h1>
 
-<p align="center"><strong>Turn a staffing need into a hiring plan you can afford.</strong></p>
+<p align="center"><strong>Know what a new role will cost before you post it</strong></p>
+
+Niroo helps a hiring manager turn a staffing request into a headcount plan. Compare monthly costs, check the assumptions with finance and use the approved brief to draft a job ad that explains the work.
 
 <p align="center">
-<a href="docs/guide/en/features.md"><img src="docs/guide/badges/features.svg" alt="15 feature guides" height="28"></a>
-<a href="docs/guide/en/interfaces.md"><img src="docs/guide/badges/interfaces.svg" alt="138 API operations" height="28"></a>
-<a href="docs/guide/en/agents.md"><img src="docs/guide/badges/agents.svg" alt="3 guided workflows" height="28"></a>
-<a href="docs/guide/en/deployment.md"><img src="docs/guide/badges/kubernetes.svg" alt="6 Kubernetes workloads" height="28"></a>
+<a href="docs/guide/en/features.md"><img src="docs/guide/badges/features.svg" alt="15 Guides" height="28"></a>
+<a href="docs/guide/en/interfaces.md#http-operations"><img src="docs/guide/badges/interfaces.svg" alt="138 API" height="28"></a>
+<a href="docs/guide/en/agents.md#registered-workflows"><img src="docs/guide/badges/agents.svg" alt="3 Workflows" height="28"></a>
+<a href="docs/guide/en/interfaces.md#mcp-tools"><img src="docs/guide/badges/tools.svg" alt="58 MCP tools" height="28"></a>
+<a href="docs/guide/en/deployment.md#deploy-kubernetes"><img src="docs/guide/badges/kubernetes.svg" alt="6 Workloads" height="28"></a>
+</p>
+
+<p align="center">
+<a href="DEVELOPMENT.md"><img src="docs/guide/badges/python.svg" alt="Python" height="28"></a>
+<a href="docs/guide/en/interfaces.md"><img src="docs/guide/badges/fastapi.svg" alt="FastAPI" height="28"></a>
+<a href="docs/architecture/system.json"><img src="docs/guide/badges/postgres.svg" alt="PostgreSQL" height="28"></a>
+<a href="docs/guide/en/index.md"><img src="docs/guide/badges/web.svg" alt="Next.js" height="28"></a>
 </p>
 
 <p align="center">
@@ -24,15 +34,23 @@
 </a>
 </p>
 
-Hiring for small businesses — an agent writes the ad, sources, screens and shortlists over messengers.
+**1** [Describe a new hire](docs/guide/en/features.md#topic-new-hire) · **2** [Estimate monthly hiring costs](docs/guide/en/features.md#topic-vacancy-budget) · **3** [Rewrite and publish an ad](docs/guide/en/features.md#topic-ad-versions)
 
-[View a static illustration](docs/images/journey.png) · [Open the animated workflow](docs/images/journey.gif)
+### Inside Niroo
+
+Turn a staffing need into a hiring plan you can afford. Hiring for small businesses — an agent writes the ad, sources, screens and shortlists over messengers.
+
+[![Niroo home in dark mode](docs/images/resana-dark.png)](docs/guide/en/index.md)
 
 ## Start with a real task
 
 ### Staff the morning shift in three weeks
 
 A café needs a morning supervisor in three weeks. Enter the hours and headcount, compare the project budget with the available allowance, then review the advertisement before choosing a channel.
+
+![Niroo workspace in English](docs/images/workspace.png)
+
+### Follow the workflow
 
 <p align="center"><img src="docs/guide/figures/guide-new-hire.svg" alt="Describe a new hire" width="624"></p>
 
@@ -42,14 +60,17 @@ A café needs a morning supervisor in three weeks. Enter the hours and headcount
 | 2 | [Estimate monthly hiring costs](docs/guide/en/features.md#topic-vacancy-budget) | Compare the monthly estimate with the budget you plan to submit for review. |
 | 3 | [Rewrite and publish an ad](docs/guide/en/features.md#topic-ad-versions) | Review the new version, then check delivery separately for each channel. |
 
-![Niroo workspace in English](docs/images/workspace.png)
-
 > [!TIP]
 > **The project shows the expected time and allowance.** Separate a new project from an extension. The extension adds time to the selected active project and preserves existing usage. Check the receipt before attempting another payment.
 
 Free covers one 30-day project. A 60-day project costs 14,900,000 IRR. A 30-day extension costs 7,450,000 IRR. Plus costs 34,900,000 IRR per 30-day term with up to three concurrent projects. A project purchase and a subscription have different receipts.
 
 ## AI agents and human review
+
+<p>
+<a href="docs/guide/en/agents.md"><img src="docs/guide/badges/copilot.svg" alt="AI assistant" height="28"></a>
+<a href="docs/guide/en/agents.md#access-and-effects"><img src="docs/guide/badges/permissions.svg" alt="Permissions" height="28"></a>
+</p>
 
 Open Copilot in the relevant account. Try this request against a record you can inspect.
 
@@ -119,6 +140,10 @@ Use the [interface inventory](docs/guide/en/interfaces.md) to identify the opera
 
 ## Install with Docker
 
+<p>
+<a href="docs/guide/en/deployment.md#deploy-docker"><img src="docs/guide/badges/docker.svg" alt="Docker Compose" height="28"></a>
+</p>
+
 Run these commands in a checkout of this repository with Docker, Compose v2 and Make available. Use the development settings for a private trial. The Make target sets the environment and allows local codes. Keep outbound messaging, payment and model settings separate. Check the selected organization before creating a hire.
 
 ```bash
@@ -137,6 +162,10 @@ docker compose logs --tail=60 web api identity agent
 [Deployment guide](docs/guide/en/deployment.md) · [First workflow](docs/guide/en/features.md) · [Developer setup](DEVELOPMENT.md)
 
 ## Kubernetes and Helm
+
+<p>
+<a href="docs/guide/en/deployment.md#deploy-kubernetes"><img src="docs/guide/badges/helm.svg" alt="Helm" height="28"></a>
+</p>
 
 <p align="center"><img src="docs/guide/figures/kubernetes.svg" alt="Niroo Helm chart and 6 workloads" width="624"></p>
 
@@ -173,6 +202,10 @@ Check identity and API readiness before opening chat. Verify an unpublished proj
 
 ## Ansible release checks
 
+<p>
+<a href="docs/guide/en/deployment.md#deploy-ansible"><img src="docs/guide/badges/ansible.svg" alt="Ansible" height="28"></a>
+</p>
+
 Use [the release playbook](deploy/ansible/release.yml) from the product checkout. The initial check leaves the cluster unchanged. Prepare an absolute, private values file for your target environment.
 
 ```bash
@@ -187,6 +220,13 @@ ansible-playbook -i localhost, deploy/ansible/release.yml --check
 [Review values, rollout and recovery](docs/guide/en/deployment.md) before enabling an install. Choose a single owner for a release. Check the existing state before switching tools.
 
 ## OpenTofu, Terraform and GitOps
+
+<p>
+<a href="docs/guide/en/deployment.md#deploy-infrastructure"><img src="docs/guide/badges/tofu.svg" alt="OpenTofu" height="28"></a>
+<a href="deploy/cloud/preview/main.tf"><img src="docs/guide/badges/terraform.svg" alt="Terraform" height="28"></a>
+<a href="docs/guide/en/deployment.md#deploy-vagrant"><img src="docs/guide/badges/vagrant.svg" alt="Vagrant" height="28"></a>
+<a href="docs/guide/en/deployment.md#deploy-flux"><img src="docs/guide/badges/flux.svg" alt="Flux GitOps" height="28"></a>
+</p>
 
 <p align="center"><img src="docs/guide/figures/infrastructure.svg" alt="OpenTofu, Helm and Terraform" width="624"></p>
 
@@ -208,13 +248,16 @@ The sample chart renders **63 Kubernetes objects** without test hooks. Open the 
 
 ### Verify a release from GitHub and GHCR
 
+<p>
+<a href="docs/releases.md"><img src="docs/guide/badges/ghcr.svg" alt="GHCR" height="28"></a>
+<a href=".github/workflows/release.yml"><img src="docs/guide/badges/signatures.svg" alt="Signatures" height="28"></a>
+</p>
+
 Before rolling out Niroo, match the signed container images to the Helm chart and Git commit. The [release guide](docs/releases.md) lists the image paths, checksums and verification commands.
 
 [Follow the release, VM and GitOps instructions](docs/guide/en/deployment.md) · [Explore the interactive guide](docs/explore.html#infrastructure)
 
 ## Explore the guides
-
-[![Niroo home in dark mode](docs/images/resana-dark.png)](docs/guide/en/index.md)
 
 [![Niroo interactive manual in dark mode](docs/images/manual-dark.png)](docs/explore.html)
 
