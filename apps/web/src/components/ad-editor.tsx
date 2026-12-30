@@ -83,11 +83,7 @@ export function AdEditor({
           </Button>
         ) : null}
       </div>
-      <div
-        role="tablist"
-        aria-label={t("channels")}
-        className="scrollbar-none flex gap-1 overflow-x-auto px-4 pt-3"
-      >
+      <div role="tablist" aria-label={t("channels")} className="flex flex-wrap gap-1 px-4 pt-3">
         {keys.map((key) => (
           <button
             key={key}
@@ -95,7 +91,7 @@ export function AdEditor({
             type="button"
             aria-selected={key === active}
             onClick={() => setActive(key)}
-            className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+            className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition max-sm:min-h-11 ${
               key === active ? "bg-fg text-bg" : "text-muted hover:bg-fg/5"
             }`}
           >
@@ -106,10 +102,12 @@ export function AdEditor({
       {variant ? (
         <div role="tabpanel" className="flex flex-col gap-3 p-5">
           <div className="flex items-start justify-between gap-3">
-            <h2 className="text-lg font-bold">{variant.title}</h2>
+            <h2 className="min-w-0 text-lg font-bold [overflow-wrap:anywhere]">{variant.title}</h2>
             <CopyButton value={`${variant.title}\n\n${variant.body}`} />
           </div>
-          <p className="whitespace-pre-line rounded-control bg-bg p-4 leading-8">{variant.body}</p>
+          <p className="whitespace-pre-line rounded-control bg-bg p-4 leading-8 [overflow-wrap:anywhere]">
+            {variant.body}
+          </p>
           <p className="text-end text-xs text-muted tabular-nums">
             {t("chars", {
               count: formatNumber(variant.body.length, locale),
@@ -137,7 +135,7 @@ export function AdEditor({
                 type="button"
                 disabled={pending}
                 onClick={() => rewrite(t(`quick.${key}`))}
-                className="rounded-full border border-line bg-surface px-3 py-1 text-sm hover:border-violet"
+                className="rounded-full border border-line bg-surface px-3 py-1 text-sm hover:border-violet max-sm:min-h-11"
               >
                 {t(`quick.${key}`)}
               </button>

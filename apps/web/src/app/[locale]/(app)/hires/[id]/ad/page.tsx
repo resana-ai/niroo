@@ -70,8 +70,8 @@ export default async function AdPage({
     .map((key) => [key, Array.isArray(facts[key]) ? (facts[key] as string[]) : []] as const)
     .filter(([, items]) => items.length);
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-      <div className="flex flex-col gap-6">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col gap-6 [overflow-wrap:anywhere]">
         <AdEditor
           hireId={id}
           variants={ad.variants as Record<string, { title: string; body: string }>}
@@ -105,7 +105,7 @@ export default async function AdPage({
           </ol>
         </Section>
       </div>
-      <aside className="flex flex-col gap-6">
+      <aside className="flex min-w-0 flex-col gap-6 [overflow-wrap:anywhere]">
         <div className="rounded-card border border-line bg-surface p-5">
           <p className="mb-3 flex items-center gap-2 font-bold">
             <ListChecks className="size-4" aria-hidden />
