@@ -17,7 +17,16 @@ import {
   Users,
   CalendarCheck,
 } from "lucide-react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { useNearby } from "./nearby";
 import { chapters } from "./feature-chapters";
 import { navigateResources } from "./resource-keys";
 import styles from "./hiring-scene.module.css";
@@ -93,15 +102,15 @@ const single = (device: Device) => {
   const scene = deviceScene([device]);
   return { scene, markup: { __html: renderScene(scene) } };
 };
-const landingArt = stations.map(single);
-const chapterArt = guideDevices.map(single);
 
 export function Station({ index, guide = false }: { index: number; guide?: boolean }) {
   const svg = useRef<SVGSVGElement>(null);
-  const drawings = guide ? chapterArt : landingArt;
-  const drawing = drawings[index] ?? drawings[0]!;
+  const nearby = useNearby(svg);
+  const devices = guide ? guideDevices : stations;
+  const device = devices[index] ?? devices[0];
+  const drawing = useMemo(() => (nearby ? single(device) : null), [device, nearby]);
   useEffect(() => {
-    if (!svg.current) return;
+    if (!svg.current || !drawing) return;
     const mounted = mountScene(svg.current, drawing.scene);
     return () => mounted.destroy();
   }, [drawing]);
@@ -111,7 +120,7 @@ export function Station({ index, guide = false }: { index: number; guide?: boole
       aria-hidden
       className="iso-scene"
       viewBox={`0 0 ${VIEW[0]} ${VIEW[1]}`}
-      dangerouslySetInnerHTML={drawing.markup}
+      dangerouslySetInnerHTML={drawing?.markup}
     />
   );
 }

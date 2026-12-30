@@ -1,9 +1,11 @@
 "use client";
 
 import { productGuide } from "@resana/ui/iso/devices";
+import { VIEW } from "@resana/ui/iso/engine";
 import { IsoPicture } from "@resana/ui/iso/picture";
 import { ArrowUpRight } from "lucide-react";
-import { type KeyboardEvent, useState } from "react";
+import { type KeyboardEvent, useMemo, useRef, useState } from "react";
+import { useNearby } from "./nearby";
 import styles from "./guide-art.module.css";
 
 const stations = [
@@ -11,11 +13,13 @@ const stations = [
   ["workflows", "AI workflows", "کارهای دستیار"],
   ["api", "API reference", "مستندات API"],
 ] as const;
-const scene = productGuide("niroo");
 
 /** The ways into the handbook. A device in the picture opens the same page as its line in the list. */
 export default function GuideArt({ locale }: { locale: string }) {
   const fa = locale === "fa";
+  const section = useRef<HTMLElement>(null);
+  const nearby = useNearby(section);
+  const scene = useMemo(() => (nearby ? productGuide("niroo") : null), [nearby]);
   const [hover, setHover] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const active = hover ?? focused;
@@ -57,6 +61,7 @@ export default function GuideArt({ locale }: { locale: string }) {
 
   return (
     <section
+      ref={section}
       className={styles.hub}
       id="resource-map"
       tabIndex={-1}
@@ -77,31 +82,37 @@ export default function GuideArt({ locale }: { locale: string }) {
           ))}
         </ol>
       </div>
-      <IsoPicture
-        scene={scene}
-        active={active}
-        className={styles.scene}
-        onHover={(id) => setHover(stations.some(([name]) => name === id) ? id : null)}
-        onPress={(id) => {
-          if (stations.some(([name]) => name === id)) window.location.assign(route(id));
-        }}
-      >
-        {stations.map(([id, en, persian], i) => (
-          <a
-            key={id}
-            href={route(id)}
-            className="iso-pin"
-            data-pin={id}
-            data-near={active === id || undefined}
-            aria-label={fa ? persian : en}
-            title={fa ? persian : en}
-            onKeyDown={(event) => move(event, i)}
-            {...show(id)}
-          >
-            {(i + 1).toLocaleString(fa ? "fa" : "en")}
-          </a>
-        ))}
-      </IsoPicture>
+      {scene ? (
+        <IsoPicture
+          scene={scene}
+          active={active}
+          className={styles.scene}
+          onHover={(id) => setHover(stations.some(([name]) => name === id) ? id : null)}
+          onPress={(id) => {
+            if (stations.some(([name]) => name === id)) window.location.assign(route(id));
+          }}
+        >
+          {stations.map(([id, en, persian], i) => (
+            <a
+              key={id}
+              href={route(id)}
+              className="iso-pin"
+              data-pin={id}
+              data-near={active === id || undefined}
+              aria-label={(i + 1).toLocaleString(fa ? "fa" : "en") + " · " + (fa ? persian : en)}
+              title={fa ? persian : en}
+              onKeyDown={(event) => move(event, i)}
+              {...show(id)}
+            >
+              {(i + 1).toLocaleString(fa ? "fa" : "en")}
+            </a>
+          ))}
+        </IsoPicture>
+      ) : (
+        <div className={`iso-stage ${styles.scene}`} aria-hidden>
+          <svg className="iso-scene" viewBox={`0 0 ${VIEW[0]} ${VIEW[1]}`} />
+        </div>
+      )}
     </section>
   );
 }
