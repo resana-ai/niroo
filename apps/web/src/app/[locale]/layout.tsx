@@ -79,7 +79,8 @@ const sora = localFont({
   weight: "100 800",
   variable: "--font-sora",
   display: "swap",
-  preload: false,
+  // The heading and first paragraph use this subset, including Latin text in mixed pages.
+  preload: true,
   declarations: [
     {
       prop: "unicode-range",
@@ -174,6 +175,9 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
+        {locale === "fa" && (
+          <link rel="preload" as="font" type="font/woff2" href="/fonts/Estedad.woff2" crossOrigin="anonymous" />
+        )}
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript() }} />
       </head>
       <body className="min-h-dvh bg-bg font-sans text-fg antialiased">
