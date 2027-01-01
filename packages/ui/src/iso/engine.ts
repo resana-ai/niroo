@@ -181,8 +181,23 @@ function shape(solid: Solid, yaw: number): Shape {
   return { paths: paths.filter(([, data]) => data), centre: project([x + w / 2, y + d / 2, z + h / 2], yaw) };
 }
 
+type Bounds = readonly [left: number, right: number, top: number, bottom: number];
+
+function bounds(solid: Solid, yaw: number): Bounds {
+  let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+  const { at, size } = solid;
+  for (const dx of [0, 1]) for (const dy of [0, 1]) for (const dz of [0, 1]) {
+    const [x, y] = project([at[0] + dx * size[0], at[1] + dy * size[1], at[2] + dz * size[2]], yaw);
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
+  return [left, right, top, bottom];
+}
+
 /** Back to front. Pieces are axis-aligned, so for any two one axis tells which hides the other. */
-function order(solids: readonly Solid[]): number[] {
+function order(solids: readonly Solid[], boxes: readonly Bounds[]): number[] {
   const after = (a: Solid, b: Solid) => {
     const e = 0.01;
     if (a.at[2] >= b.at[2] + b.size[2] - e) return true;
@@ -194,18 +209,7 @@ function order(solids: readonly Solid[]): number[] {
   const done = new Set<number>();
   const busy = new Set<number>();
   const result: number[] = [];
-  const overlaps = (a: Solid, b: Solid) => {
-    const box = (s: Solid) => {
-      const xs: number[] = [];
-      const ys: number[] = [];
-      for (const dx of [0, 1]) for (const dy of [0, 1]) for (const dz of [0, 1]) {
-        const p = project([s.at[0] + dx * s.size[0], s.at[1] + dy * s.size[1], s.at[2] + dz * s.size[2]], HOME);
-        xs.push(p[0]);
-        ys.push(p[1]);
-      }
-      return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] as const;
-    };
-    const [p, q] = [box(a), box(b)];
+  const overlaps = (p: Bounds, q: Bounds) => {
     const pad = 24; // pieces also move and the scene turns
     return p[0] < q[1] + pad && q[0] < p[1] + pad && p[2] < q[3] + pad && q[2] < p[3] + pad;
   };
@@ -213,7 +217,7 @@ function order(solids: readonly Solid[]): number[] {
     if (done.has(i) || busy.has(i)) return;
     busy.add(i);
     solids.forEach((other, j) => {
-      if (i !== j && overlaps(solids[i]!, other) && after(solids[i]!, other)) visit(j);
+      if (i !== j && overlaps(boxes[i]!, boxes[j]!) && after(solids[i]!, other)) visit(j);
     });
     busy.delete(i);
     done.add(i);
@@ -230,17 +234,18 @@ interface Flat {
 
 function prepare(scene: Scene) {
   const flat: Flat[] = scene.parts.flatMap((part, index) => part.solids.map((solid) => ({ solid, part: index })));
-  const sorted = order(flat.map((item) => item.solid)).map((i) => flat[i]!);
+  // Stacking uses the same projection as the middle angle of the camera fit.
+  const boxes: Bounds[] = [];
   let [left, right, top, bottom] = [Infinity, -Infinity, Infinity, -Infinity];
   for (const yaw of [HOME - SWING, HOME, HOME + SWING]) for (const { solid } of flat) {
-    for (const dx of [0, 1]) for (const dy of [0, 1]) for (const dz of [0, 1]) {
-      const p = project([solid.at[0] + dx * solid.size[0], solid.at[1] + dy * solid.size[1], solid.at[2] + dz * solid.size[2]], yaw);
-      left = Math.min(left, p[0]);
-      right = Math.max(right, p[0]);
-      top = Math.min(top, p[1]);
-      bottom = Math.max(bottom, p[1]);
-    }
+    const box = bounds(solid, yaw);
+    if (yaw === HOME) boxes.push(box);
+    left = Math.min(left, box[0]);
+    right = Math.max(right, box[1]);
+    top = Math.min(top, box[2]);
+    bottom = Math.max(bottom, box[3]);
   }
+  const sorted = order(flat.map((item) => item.solid), boxes).map((i) => flat[i]!);
   const scale = Math.min((VIEW[0] - 16) / (right - left), (VIEW[1] - 40) / (bottom - top));
   const move: Pt = [VIEW[0] / 2 - ((left + right) / 2) * scale, VIEW[1] / 2 + 10 - ((top + bottom) / 2) * scale];
   return { sorted, scale, move };
@@ -302,7 +307,8 @@ export function mountScene(svg: SVGSVGElement, scene: Scene, options: MountOptio
   let clock = 0;
   let restAt = 0;
   let seen = true;
-  const centres = sorted.map(({ solid }) => shape(solid, HOME).centre);
+  // The initial redraw below fills these before the first pointer frame.
+  const centres: Pt[] = [];
   const lift = sorted.map((_, i) => (calm.matches ? 0 : 14 + (i % 5) * 5));
   const speed = sorted.map(() => 0);
   const dip = sorted.map(() => 0);
@@ -326,7 +332,7 @@ export function mountScene(svg: SVGSVGElement, scene: Scene, options: MountOptio
         g.append(path);
       }
       if (path.getAttribute("class") !== name) path.setAttribute("class", name);
-      path.setAttribute("d", data);
+      if (path.getAttribute("d") !== data) path.setAttribute("d", data);
     });
     while (g.children.length > paths.length) g.lastElementChild!.remove();
   };
@@ -336,11 +342,23 @@ export function mountScene(svg: SVGSVGElement, scene: Scene, options: MountOptio
       centres[i] = next.centre;
       if (pieces[i]) drawPaths(pieces[i], next.paths);
     });
-    for (const cube of cubes) drawPaths(cube.g, shape({ at: [MIDDLE[0] - 3.5, MIDDLE[1] - 3.5, 0], size: [7, 7, 7], tone: "accent" }, yaw).paths);
+    if (cubes.length) {
+      const cube = shape({ at: [MIDDLE[0] - 3.5, MIDDLE[1] - 3.5, 0], size: [7, 7, 7], tone: "accent" }, yaw);
+      for (const { g } of cubes) drawPaths(g, cube.paths);
+    }
   };
+  const placed: (HTMLElement | undefined)[] = [];
+  let pinYaw: number | undefined;
   const placePins = () => {
-    for (const part of scene.parts) {
-      const pin = options.pins?.get(part.id);
+    if (!options.pins) return;
+    // A render can replace a button in the same map while the camera is still.
+    const turned = pinYaw !== yaw;
+    pinYaw = yaw;
+    for (let i = 0; i < scene.parts.length; i++) {
+      const part = scene.parts[i]!;
+      const pin = options.pins.get(part.id);
+      if (!turned && placed[i] === pin) continue;
+      placed[i] = pin;
       if (!pin) continue;
       const first = part.solids[0]!;
       const p = project(part.pin ?? [first.at[0] + first.size[0] / 2, first.at[1] + first.size[1] / 2, first.at[2] + first.size[2]], yaw);
