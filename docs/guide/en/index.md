@@ -22,7 +22,7 @@ Treat a prepared post and a delivered post separately. Check the channel receipt
 
 ## Ask the assistant
 
-> List my active hiring projects in Niroo. Which projects have a deadline or budget decision coming up? Flag anything the records do not show.
+> List my active hiring projects in Niroo. Show the expiry date, pending approval count and suggested next step for each. Flag any missing dates.
 
 [Trace the workflow](agents.md) and compare the evidence with the original record. Use the account with the required authority to decide a pending request.
 

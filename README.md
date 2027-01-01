@@ -7,7 +7,7 @@
 Niroo helps a hiring manager turn a staffing request into a headcount plan. Compare monthly costs, check the assumptions with finance and use the approved brief to draft a job ad that explains the work.
 
 <p align="center">
-<a href="docs/guide/en/features.md"><img src="docs/guide/badges/features.svg" alt="15 Guides" height="28"></a>
+<a href="docs/guide/en/features.md"><img src="docs/guide/badges/features.svg" alt="16 Guides" height="28"></a>
 <a href="docs/guide/en/interfaces.md#http-operations"><img src="docs/guide/badges/interfaces.svg" alt="138 API" height="28"></a>
 <a href="docs/guide/en/agents.md#registered-workflows"><img src="docs/guide/badges/agents.svg" alt="3 Workflows" height="28"></a>
 <a href="docs/guide/en/interfaces.md#mcp-tools"><img src="docs/guide/badges/tools.svg" alt="58 MCP tools" height="28"></a>
@@ -22,7 +22,7 @@ Niroo helps a hiring manager turn a staffing request into a headcount plan. Comp
 </p>
 
 <p align="center">
-<a href="docs/guide/en/index.md">Start here</a> · <a href="docs/guide/en/features.md">Features</a> · <a href="docs/guide/en/agents.md">AI agents</a> · <a href="docs/guide/en/deployment.md#deploy-kubernetes">Kubernetes</a> · <a href="docs/guide/en/deployment.md#deploy-infrastructure">OpenTofu &amp; Terraform</a> · <a href="docs/guide/en/interfaces.md">API and MCP</a> · <a href="docs/explore.html">Interactive manual</a>
+<a href="docs/guide/en/index.md">Start here</a> · <a href="docs/guide/en/features.md">Features</a> · <a href="docs/guide/en/agents.md">AI agents</a> · <a href="docs/guide/en/deployment.md#deploy-kubernetes">Kubernetes</a> · <a href="docs/guide/en/deployment.md#deploy-infrastructure">OpenTofu &amp; Terraform</a> · <a href="docs/guide/en/interfaces.md">API and MCP</a> · <a href="docs/explore.html">Interactive manual (open from checkout)</a>
 </p>
 
 <p align="center">
@@ -48,7 +48,9 @@ Turn a staffing need into a hiring plan you can afford. Hiring for small busines
 
 A café needs a morning supervisor in three weeks. Enter the hours and headcount, compare the project budget with the available allowance, then review the advertisement before choosing a channel.
 
-![Niroo workspace in English](docs/images/workspace.png)
+**[Filter three active hiring projects that are still collecting candidates.](docs/guide/en/features.md#topic-hires-list)**
+
+![Filter three active hiring projects that are still collecting candidates.](docs/images/workspace.png)
 
 ### Follow the workflow
 
@@ -60,26 +62,26 @@ A café needs a morning supervisor in three weeks. Enter the hours and headcount
 | 2 | [Estimate monthly hiring costs](docs/guide/en/features.md#topic-vacancy-budget) | Compare the monthly estimate with the budget you plan to submit for review. |
 | 3 | [Rewrite and publish an ad](docs/guide/en/features.md#topic-ad-versions) | Review the new version, then check delivery separately for each channel. |
 
-**[Filter applicants by stage and match strength.](docs/guide/en/features.md)**
+**[Check the stage and match strength of applicants for the Barista role.](docs/guide/en/features.md#topic-candidate-decisions)**
 
-![Filter applicants by stage and match strength.](docs/images/workflow.png)
+![Check the stage and match strength of applicants for the Barista role.](docs/images/workflow.png)
 
 > [!TIP]
 > **The project shows the expected time and allowance.** Separate a new project from an extension. The extension adds time to the selected active project and preserves existing usage. Check the receipt before attempting another payment.
 
 Free covers one 30-day project. A 60-day project costs 14,900,000 IRR. A 30-day extension costs 7,450,000 IRR. Plus costs 34,900,000 IRR per 30-day term with up to three concurrent projects. A project purchase and a subscription have different receipts.
 
-**[Compare the four shortlisted applicants and plan the next interviews.](docs/guide/en/features.md)**
+**[Review the four-person shortlist and compare the top three before choosing whom to interview.](docs/guide/en/features.md#topic-shortlist)**
 
-![Compare the four shortlisted applicants and plan the next interviews.](docs/images/detail.png)
+![Review the four-person shortlist and compare the top three before choosing whom to interview.](docs/images/detail.png)
 
 ### Write one role for several channels
 
 Check the proposed wording against the hours and requirements agreed with the hiring manager. Switch channels to see which details fit in each version. Resolve missing facts before sharing the opening.
 
-**[Compare channel drafts with confirmed hours, location, benefits and requirements.](docs/guide/en/features.md)**
+**[Check the Resana ad draft against the confirmed hours, location, benefits and requirements.](docs/guide/en/features.md#topic-ad-versions)**
 
-![Compare channel drafts with confirmed hours, location, benefits and requirements.](docs/images/page.png)
+![Check the Resana ad draft against the confirmed hours, location, benefits and requirements.](docs/images/page.png)
 
 ## AI agents and human review
 
@@ -93,7 +95,7 @@ Open Copilot in the relevant account. Try this request against a record you can 
 <p align="center"><img src="docs/guide/figures/ai.svg" alt="Request, assistant and review in Niroo" width="624"></p>
 
 > [!NOTE]
-> List my active hiring projects in Niroo. Which projects have a deadline or budget decision coming up? Flag anything the records do not show.
+> List my active hiring projects in Niroo. Show the expiry date, pending approval count and suggested next step for each. Flag any missing dates.
 
 Choose **Review Niroo hires** in the workflow guide. The registered agent is `resana.hire_copilot`. This sequence uses registered tools. Treat a prepared post and a delivered post separately. Check the channel receipt. If no delivery is recorded, check authorization and the remaining project allowance before trying again.
 
@@ -122,9 +124,9 @@ sequenceDiagram
 > [!CAUTION]
 > An extension can spend more of the project budget. Match the new end date to the existing project and check the remaining allowance before confirming.
 
-**[Review a barista’s shift preferences and keep team notes private.](docs/guide/en/features.md)**
+**[Review a barista’s answers about shifts alongside a private team note.](docs/guide/en/features.md#topic-candidate-decisions)**
 
-![Review a barista’s shift preferences and keep team notes private.](docs/images/context.png)
+![Review a barista’s answers about shifts alongside a private team note.](docs/images/context.png)
 
 ## System design
 
@@ -154,7 +156,7 @@ flowchart LR
 
 </details>
 
-**138 documented HTTP operations** · **58 MCP tools** · **3 guided workflows** · **15 feature guides**
+**138 documented HTTP operations** · **58 MCP tools** · **3 guided workflows** · **16 feature guides**
 
 Use the [interface inventory](docs/guide/en/interfaces.md) to identify the operation and its product. The [interactive reference](apps/web/public/reference/index.html) includes the exported request and response definitions. A registered tool still needs the relevant user's access and an enabled product.
 

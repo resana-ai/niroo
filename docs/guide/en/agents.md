@@ -8,7 +8,7 @@ A café needs a morning supervisor in three weeks. Enter the hours and headcount
 
 ## Try this request
 
-> List my active hiring projects in Niroo. Which projects have a deadline or budget decision coming up? Flag anything the records do not show.
+> List my active hiring projects in Niroo. Show the expiry date, pending approval count and suggested next step for each. Flag any missing dates.
 
 Open Copilot and check the active account, product and workspace. Choose a record you can inspect yourself. If several records match, identify the intended one before continuing.
 

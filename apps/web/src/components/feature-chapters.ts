@@ -11,6 +11,11 @@ export const chapters = [
     "fa": "شروع پروژهٔ استخدام"
   },
   {
+    "id": "hires-list",
+    "en": "Find a hiring project",
+    "fa": "پیدا کردن یک پروژهٔ استخدام"
+  },
+  {
     "id": "work-plan",
     "en": "Plan today’s hiring work",
     "fa": "برنامهٔ پیگیری امروز"

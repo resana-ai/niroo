@@ -10,6 +10,7 @@ A café needs a morning supervisor in three weeks. Enter the hours and headcount
 | --- | --- |
 | [Review a project with Copilot](features.md#topic-project-review) | On Home, open Hire Copilot. Your business must be linked to a Resana organization. A project review also requires an active hire. |
 | [Describe a new hire](features.md#topic-new-hire) | Choose New hire after creating a business. The owner or a delegate with Start hires permission can begin. A hire credit may be required. |
+| [Find a hiring project](features.md#topic-hires-list) | Open Hires for your business to browse its hiring projects, including closed ones. Home shows today’s work plan. |
 | [Plan today’s hiring work](features.md#topic-work-plan) | Open Home with access to an active project. The work plan uses the projects currently loaded on the dashboard. |
 | [Estimate monthly hiring costs](features.md#topic-vacancy-budget) | On Home, open Hiring budget and choose a project. Search by role, city, manager or project ID. |
 | [Inspect shift coverage](features.md#topic-staffing) | Open Workforce planning as the business owner or a delegate with Project permission. You can use Ctrl+K or ⌘K to find it. |
@@ -101,6 +102,43 @@ Niroo saves a project you can reopen in Hires. When a credit is required, check 
 - [`niroo.get_hire`](../../../apps/web/public/reference/index.html?lang=en&product=niroo&section=tools&item=read+niroo.get_hire)
 
 [Interactive chapter](../../explore.html?lang=en#guide/new-hire) · [All features](features.md)
+
+<a id="topic-hires-list"></a>
+
+## Find a hiring project
+
+<p align="center"><img src="../figures/guide-hires-list.svg" alt="Find a hiring project" width="496"></p>
+
+Open Hires for your business to browse its hiring projects, including closed ones. Home shows today’s work plan.
+
+### Steps
+
+1. Choose Active, Closed or All.
+2. Search by role, place or manager, then narrow the list by city, hiring stage or capacity.
+3. Select Waiting for approval to see projects with a pending decision.
+
+### Worked example
+
+Juniper Coffee has three active projects. Roya sets City to Seattle to find the pastry chef opening. The cafe supervisor is also based in Seattle and the barista role is in Portland.
+
+The list should show two projects. Roya opens Pastry Chef and checks that the project heading shows Seattle before reviewing the ad.
+
+### Check the result
+
+Each card shows the project’s stage, candidate counts and next step. Check the location and open the card to continue with that project.
+
+> **Field note**
+>
+> Clear all resets the filters within the current view. If an earlier project is still missing from Active, switch to Closed or All.
+
+### Related API operations and tools
+
+- [`GET /v1/hires`](../../../apps/web/public/reference/index.html?lang=en&product=niroo&section=api&item=get+%2Fv1%2Fhires)
+- [`GET /v1/hires/{hire_id}`](../../../apps/web/public/reference/index.html?lang=en&product=niroo&section=api&item=get+%2Fv1%2Fhires%2F%7Bhire_id%7D)
+- [`niroo.list_hires`](../../../apps/web/public/reference/index.html?lang=en&product=niroo&section=tools&item=read+niroo.list_hires)
+- [`niroo.get_hire`](../../../apps/web/public/reference/index.html?lang=en&product=niroo&section=tools&item=read+niroo.get_hire)
+
+[Interactive chapter](../../explore.html?lang=en#guide/hires-list) · [All features](features.md)
 
 <a id="topic-work-plan"></a>
 
