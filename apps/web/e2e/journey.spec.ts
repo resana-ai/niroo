@@ -397,7 +397,22 @@ test("S5 — the owner records the hire and closes politely with everyone else",
   const owner = shared.owner as Page;
   await owner.goto(`/hires/${shared.hireId}/candidates`);
   await owner.getByRole("link", { name: /Sara/ }).first().click();
-  await owner.getByRole("button", { name: "Hire", exact: true }).click();
+  const hire = owner.getByRole("button", { name: "Hire", exact: true });
+  await hire.click();
+  const confirmation = owner.locator("dialog").filter({ hasText: "Yes, hire" });
+  const note = confirmation.getByRole("textbox");
+  const start = confirmation.getByRole("combobox");
+  await note.fill("Confirm availability");
+  await start.press("ArrowDown");
+  await confirmation.getByRole("button", { name: "Next month" }).press("Escape");
+  await expect(start).toHaveAttribute("aria-expanded", "false");
+  await expect(start).toBeFocused();
+  await expect(note).toHaveValue("Confirm availability");
+  await owner.keyboard.press("Escape");
+  await expect(confirmation).toHaveCount(0);
+  await expect(hire).toBeFocused();
+  await hire.click();
+  await expect(note).toHaveValue("");
   await owner.getByRole("button", { name: "Yes, hire" }).click();
   await expect(owner.getByText(/Congratulations! .* is hired/)).toBeVisible();
 

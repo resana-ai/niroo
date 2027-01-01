@@ -103,6 +103,7 @@ export function DateField({ value, onChange, min, ...wiring }: Control & { min?:
       ref={box}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || !open) return;
+        event.preventDefault();
         event.stopPropagation();
         toggle(false);
       }}

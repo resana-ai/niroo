@@ -43,7 +43,10 @@ function view(children: ReactNode, locale = "en") {
   );
 }
 
-function controls(overrides: Partial<ComponentProps<typeof CandidateDecision>> = {}) {
+function controls(
+  overrides: Partial<ComponentProps<typeof CandidateDecision>> = {},
+  locale = "en",
+) {
   return view(
     <CandidateDecision
       candidateId="cand_1"
@@ -55,8 +58,29 @@ function controls(overrides: Partial<ComponentProps<typeof CandidateDecision>> =
       booked={false}
       {...overrides}
     />,
+    locale,
   );
 }
+
+it.each(["en", "fa"])("Escape closes the calendar before the hire dialog in %s", (locale) => {
+  const messages = locale === "fa" ? fa : en;
+  render(controls({ status: "interviewed", decision: null }, locale));
+  fireEvent.click(screen.getByRole("button", { name: messages.candidate.decide.hire }));
+  const dialog = screen.getByRole("dialog");
+  const note = screen.getByRole("textbox");
+  fireEvent.change(note, { target: { value: "Confirm start date" } });
+  const date = screen.getByRole("combobox");
+  fireEvent.keyDown(date, { key: "ArrowDown" });
+  const next = screen.getByRole("button", { name: messages.dateTime.next });
+  next.focus();
+  expect(fireEvent.keyDown(next, { key: "Escape" })).toBe(false);
+  expect(screen.getByRole("dialog")).toBe(dialog);
+  expect(date).toHaveAttribute("aria-expanded", "false");
+  expect(date).toHaveFocus();
+  expect(note).toHaveValue("Confirm start date");
+  expect(fireEvent.keyDown(date, { key: "Escape" })).toBe(true);
+  expect(decide).not.toHaveBeenCalled();
+});
 
 it("offers the author's active shortlist undo and respects interview progress", async () => {
   vi.mocked(undoDecision).mockResolvedValue({ ok: true, data: undefined });
