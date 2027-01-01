@@ -1,3 +1,4 @@
+variable "NATIVE_BY_DIGEST" { default = "false" }
 variable "REGISTRY" {
   default = "ghcr.io/resana-ai/niroo"
 }
@@ -50,5 +51,5 @@ target "web" {
   context    = "."
   dockerfile = "deploy/docker/web.Dockerfile"
   platforms  = ["linux/amd64", "linux/arm64"]
-  tags       = ["${REGISTRY}/web:${VERSION}"]
+  tags       = NATIVE_BY_DIGEST == "true" ? [] : ["${REGISTRY}/web:${VERSION}"]
 }
