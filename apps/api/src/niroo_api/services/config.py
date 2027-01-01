@@ -20,7 +20,7 @@ from niroo_common.integrations.llm import prompt
 from niroo_common.platform import PlatformError, PlatformUnavailable
 from niroo_common.problems import Problem
 from niroo_domain import messages
-from niroo_domain.jalali import fa_weekday
+from niroo_domain.jalali import TEHRAN, fa_weekday
 from niroo_domain.timeparse import Availability as Avail
 from niroo_domain.timeparse import WeeklySlot, parse_availability
 
@@ -126,9 +126,10 @@ async def put_availability(ctx: Ctx, body: schemas.AvailabilityIn) -> schemas.Av
     ctx.require_power(None)
     parsed: Avail | None = None
     if body.text:
-        parsed = parse_availability(body.text, ctx.now.date())
+        today = ctx.now.astimezone(TEHRAN).date()
+        parsed = parse_availability(body.text, today)
         if parsed.empty:
-            parsed = await _ai_availability(ctx, body.text) or parsed
+            parsed = await _ai_availability(ctx, body.text, today) or parsed
         if parsed.empty:
             raise Problem(
                 422,
@@ -182,10 +183,9 @@ async def put_availability(ctx: Ctx, body: schemas.AvailabilityIn) -> schemas.Av
     return out
 
 
-async def _ai_availability(ctx: Ctx, text: str) -> Avail | None:
+async def _ai_availability(ctx: Ctx, text: str, today: date) -> Avail | None:
     if not ctx.rt.ai.available:
         return None
-    today = ctx.now.date()
     data = await ctx.rt.ai.json(
         prompt("availability"),
         json.dumps(
