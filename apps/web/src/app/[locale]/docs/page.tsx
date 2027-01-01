@@ -4,6 +4,7 @@ import { LocaleSwitch } from "@/components/locale-switch";
 import { ThemeToggle } from "@/components/theme-toggle";
 import GuideArt from "@/components/guide-art";
 import { ProductGuide } from "@/components/product-guide";
+import "@/styles/views.css";
 import styles from "@/components/hiring-scene.module.css";
 
 const content = {

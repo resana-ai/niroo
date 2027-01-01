@@ -20,6 +20,7 @@
     "./topics": "./src/topics.ts",
     "./refine": "./src/refine.tsx",
     "./refine.css": "./src/refine.css",
+    "./assistant.css": "./src/assistant.css",
     "./styles.css": "./src/styles.css",
     "./*": "./src/*.tsx"
   },

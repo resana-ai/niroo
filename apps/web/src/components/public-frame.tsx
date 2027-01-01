@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleSwitch } from "@/components/locale-switch";
+import "@/styles/views.css";
 
 export function PublicFrame({ children, report }: { children: ReactNode; report?: string }) {
   const t = useTranslations("public");

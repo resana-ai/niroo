@@ -1,68 +1,20 @@
-@import "tailwindcss" source("../");
+@import "tailwindcss" source(none);
+@import "./tokens.css";
 @import "@resana/ui/styles.css";
 @import "@resana/ui/iso.css";
 
-@source "../../../../packages/ui/src";
-@source not "../../../../packages/ui/src/__tests__";
-
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-@theme {
-  --color-copper: #ff9a4d;
-  --color-red-copper: #ff5c47;
-  --color-violet: #8b5cf6;
-  --color-sky: #38bdf8;
-  --color-success: #12a150;
-  --color-ink-950: #0b1020;
-  --color-ink-900: #151b36;
-  --color-ink-800: #1e2546;
-  --color-ink-700: #3a4166;
-  --color-ink-500: #5b6275;
-  --color-ink-400: #9aa3b8;
-  --color-ink-100: #f4f2ec;
-  --color-paper: #f6f4ef;
-  --color-sky-700: #0369a1;
-  --color-violet-700: #6d28d9;
-  --color-copper-700: #9a3412;
-  --color-success-700: #06612e;
-  --color-red-copper-700: #a8281a;
-
-  --font-sans:
-    var(--font-vazirmatn-arabic), var(--font-vazirmatn-latin), var(--font-vazirmatn-latin-1),
-    ui-sans-serif, system-ui, sans-serif;
-  --font-latin:
-    var(--font-sora-ext), var(--font-vazirmatn-arabic), var(--font-sora), var(--font-sora-1),
-    ui-sans-serif, sans-serif;
-
-  --radius-card: 0.75rem;
-  --radius-control: 0.625rem;
-  --shadow-glow: 0 0 0 1px rgb(11 16 32 / 0.05), 0 16px 48px -12px rgb(11 16 32 / 0.18);
-  --shadow-soft: 0 1px 0 rgb(11 16 32 / 0.02);
-  --ease-flow: cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  --animate-pop: pop 160ms ease-out both;
-  --animate-rise: rise 160ms ease-out both;
-  --animate-lift: lift 160ms ease-out both;
-  --animate-mark: mark 1.6s ease-in-out infinite;
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-raised: var(--raised);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-frame: var(--frame);
-  --color-chrome: var(--chrome-fg);
-  --color-chrome-muted: var(--chrome-muted);
-  --color-chrome-faint: var(--chrome-faint);
-  --color-chrome-accent: var(--chrome-accent);
-  --color-chrome-hover: var(--chrome-hover);
-  --color-chrome-active: var(--chrome-active);
-  --color-chrome-line: var(--chrome-line);
-}
+/* The landing page, shared chrome and error boundaries render before any route sheet.
+   Other screens load the full utility set from views.css. */
+@source "../app/*/*.tsx";
+@source "../components/landing*.tsx";
+@source "../components/brand.tsx";
+@source "../components/locale-switch.tsx";
+@source "../components/theme-toggle.tsx";
+@source "../components/guide-art.tsx";
+@source "../components/hiring-art.tsx";
+@source "../../../../packages/ui/src/button.tsx";
+@source "../../../../packages/ui/src/page-art.tsx";
+@source "../../../../packages/ui/src/toast.tsx";
 
 @layer base {
   :root {
@@ -166,48 +118,6 @@
     --accent: var(--chrome-accent);
     color: var(--chrome-fg);
   }
-}
-
-@utility eyebrow {
-  font-size: 0.6875rem;
-  line-height: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  &:lang(fa) {
-    font-size: 0.75rem;
-    letter-spacing: 0;
-  }
-}
-
-@utility bg-flow {
-  background-color: var(--accent-solid);
-}
-
-@utility text-flow {
-  color: var(--accent);
-}
-
-@utility ring-flow {
-  background-color: var(--surface);
-  border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--line));
-}
-
-@utility latin {
-  font-family: var(--font-latin);
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-@utility scrollbar-none {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-@utility safe-bottom {
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 @media (prefers-reduced-motion: reduce) {

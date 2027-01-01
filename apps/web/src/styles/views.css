@@ -1,0 +1,9 @@
+/* Reuse the root layer order and reset. Only emit the theme variables and
+   utilities used by the product views, including public forms and job ads. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./tokens.css";
+
+@source "../";
+@source "../../../../packages/ui/src";
+@source not "../../../../packages/ui/src/__tests__";
