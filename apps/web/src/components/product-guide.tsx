@@ -2,11 +2,14 @@
 
 import { ManualLinks } from "./manual-links";
 import { ArrowUpRight, BookOpen, ChevronDown, Compass, Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { guideTerms, useGuideSearch } from "./guide-search-keys";
+import { deviceScene } from "@resana/ui/iso/devices";
 import { IsoPicture } from "@resana/ui/iso/picture";
-import { chaptersPicture, staffingPicture, Station } from "./hiring-scene";
+import { guideDevices, Station } from "./hiring-art";
 import styles from "./hiring-scene.module.css";
+
+const staffingDevices = ["cardfile", "archive", "people", "calculator"] as const;
 
 type Props = {
   title: string;
@@ -23,6 +26,11 @@ export function ProductGuide({ title, intro, sections, prefix, fa }: Props) {
   const entries = sections.map(([label, detail, path], index) => ({ label, detail, path, index }));
   // Show the selected guide and its neighbours on four physical stations.
   const staffing = current >= 4;
+  const picture = useMemo(() => {
+    const devices = staffing ? staffingDevices : guideDevices;
+    const offset = staffing ? 2 : 0;
+    return deviceScene(devices.map((device, index) => ({ id: String(index + offset), device })));
+  }, [staffing]);
   const pins = staffing ? entries.slice(2, 6) : entries.slice(0, 4);
   const results = entries.filter(({ label, detail }) =>
     guideTerms(label + " " + detail).includes(normalized),
@@ -111,7 +119,7 @@ export function ProductGuide({ title, intro, sections, prefix, fa }: Props) {
             </a>
           </div>
           <IsoPicture
-            scene={staffing ? staffingPicture : chaptersPicture}
+            scene={picture}
             active={String(current)}
             onPress={(id) => {
               if (pins.some((e) => String(e.index) === id))

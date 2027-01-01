@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { AppFrame } from "@/components/app-frame";
+import "@/styles/command.css";
 
 export default async function AppLayout({
   children,
