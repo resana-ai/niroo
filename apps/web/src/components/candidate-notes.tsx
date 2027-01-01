@@ -26,10 +26,10 @@ export function CandidateNotes({ candidateId, notes }: { candidateId: string; no
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (!body.trim()) return;
+    if (pending || !body.trim()) return;
     start(async () => {
       const result = await addNote(candidateId, body.trim());
-      if (result.ok) setBody("");
+      if (result.ok) setBody((current) => (current === body ? "" : current));
       else
         toast.show(result.problem.detail ?? result.problem.title ?? t("failed"), {
           tone: "danger",

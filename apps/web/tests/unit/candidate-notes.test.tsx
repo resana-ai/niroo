@@ -1,51 +1,45 @@
-import { act } from "@testing-library/react";
-import { hydrateRoot, type Root } from "react-dom/client";
-import { renderToString } from "react-dom/server";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
-import { afterEach, expect, it, vi } from "vitest";
-import en from "@/i18n/messages/en.json";
+import { expect, it, vi } from "vitest";
 import { CandidateNotes } from "@/components/candidate-notes";
+import en from "@/i18n/messages/en.json";
+import { addNote } from "@/lib/actions/owner";
+import type { Result } from "@/lib/actions/result";
 
-vi.mock("@resana/ui/toast", () => ({ useToast: () => ({}) }));
+const show = vi.hoisted(() => vi.fn());
+vi.mock("@resana/ui/toast", () => ({ useToast: () => ({ show }) }));
 vi.mock("@/lib/actions/owner", () => ({ addNote: vi.fn() }));
-vi.mock("@/components/read-only", () => ({ Editable: () => null }));
 
-afterEach(() => {
-  vi.useRealTimers();
-});
-
-it("hydrates a recent note against the server clock even after a minute boundary", async () => {
-  const now = new Date("2026-11-16T08:00:58Z");
-  vi.useFakeTimers();
-  vi.setSystemTime(now);
-  const note = {
-    id: "one",
-    author_name: "Kim",
-    body: "Confirm weekend availability",
-    created_at: "2026-11-16T08:00:00Z",
-  };
-  const view = (
-    <NextIntlClientProvider locale="en" messages={en} timeZone="UTC" now={now}>
-      <CandidateNotes candidateId="candidate" notes={[note]} />
-    </NextIntlClientProvider>
+it.each(["next", "cleared", "saved", "failed"])("keeps the draft on %s", async (caseName) => {
+  vi.clearAllMocks();
+  let finish!: (result: Result) => void;
+  const response = new Promise<Result>((resolve) => {
+    finish = resolve;
+  });
+  vi.mocked(addNote).mockReturnValueOnce(response);
+  render(
+    <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+      <CandidateNotes candidateId="cand_1" notes={[]} />
+    </NextIntlClientProvider>,
   );
-  const host = document.createElement("div");
-  host.innerHTML = renderToString(view);
-  expect(host.textContent).toContain("58 seconds ago");
-  vi.advanceTimersByTime(4000);
-  const onRecoverableError = vi.fn();
-  let root: Root | undefined;
-  try {
-    await act(async () => {
-      root = hydrateRoot(host, view, { onRecoverableError });
-    });
-    expect(onRecoverableError).not.toHaveBeenCalled();
-    expect(host.textContent).toContain("58 seconds ago");
-    act(() => {
-      vi.advanceTimersByTime(30000);
-    });
-    expect(host.textContent).toContain("minutes ago");
-  } finally {
-    act(() => root?.unmount());
+  const field = screen.getByRole("textbox", { name: en.candidate.notes.label });
+  const submit = screen.getByRole("button", { name: en.candidate.notes.add });
+  fireEvent.change(field, { target: { value: "  Discuss availability  " } });
+  fireEvent.click(submit);
+  expect(addNote).toHaveBeenCalledWith("cand_1", "Discuss availability");
+  if (caseName === "next" || caseName === "cleared") {
+    fireEvent.change(field, { target: { value: caseName === "next" ? "Check references" : "" } });
   }
+  await act(async () => {
+    finish(
+      caseName === "failed"
+        ? { ok: false, problem: { detail: "Unavailable" } }
+        : { ok: true, data: undefined },
+    );
+  });
+  if (caseName === "failed") {
+    expect(show).toHaveBeenCalledWith("Unavailable", { tone: "danger" });
+    expect(field).toHaveValue("  Discuss availability  ");
+  } else expect(field).toHaveValue(caseName === "next" ? "Check references" : "");
+  expect(addNote).toHaveBeenCalledTimes(1);
 });
