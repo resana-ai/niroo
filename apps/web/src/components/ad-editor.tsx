@@ -38,12 +38,12 @@ export function AdEditor({
   const readOnly = useReadOnly();
   const variant = variants[active];
 
-  function rewrite(text: string) {
-    if (!text.trim()) return;
+  function rewrite(text: string, custom = false) {
+    if (pending || !text.trim()) return;
     start(async () => {
       const result = await regenerateAd(hireId, text);
       if (result.ok) {
-        setInstruction("");
+        if (custom) setInstruction((current) => (current === text ? "" : current));
         toast.show(t("rewritten", { version: result.data.version }), { tone: "success" });
       } else {
         toast.show(result.problem.detail ?? result.problem.title ?? t("failed"), {
@@ -121,7 +121,7 @@ export function AdEditor({
           className="flex flex-col gap-3 border-t border-line bg-raised p-5"
           onSubmit={(event) => {
             event.preventDefault();
-            rewrite(instruction);
+            rewrite(instruction, true);
           }}
         >
           <label htmlFor="ad-instruction" className="flex items-center gap-2 text-sm font-bold">

@@ -1245,6 +1245,7 @@
       },
       "save": "Save",
       "saved": "Templates saved",
+      "editsPending": "The submitted templates were saved. Save again to include your latest edits.",
       "failed": "Couldn't save"
     },
     "channels": {

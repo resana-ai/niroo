@@ -5,7 +5,7 @@ import { Segmented } from "@resana/ui/segmented";
 import { Switch } from "@resana/ui/switch";
 import { useToast } from "@resana/ui/toast";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { Refine } from "@/components/refine";
 import { Panel } from "@/components/settings/panel";
 import { saveTemplates } from "@/lib/actions/settings";
@@ -26,20 +26,28 @@ export function TemplatesForm({ initial }: { initial: Templates }) {
   const [items, setItems] = useState<Item[]>(initial.items);
   const [problems, setProblems] = useState<Record<string, string[]>>({});
   const [pending, run] = useTransition();
+  const revision = useRef(0);
 
   function update(kind: string, patch: Partial<Item>) {
+    revision.current += 1;
     setItems((current) =>
       current.map((item) => (item.kind === kind ? { ...item, ...patch } : item)),
     );
   }
 
   function save() {
+    if (pending) return;
+    const submitted = revision.current;
     run(async () => {
       const result = await saveTemplates({ tone, items });
       if (result.ok) {
         setProblems({});
-        setItems(result.data.items);
-        toast.show(t("saved"), { tone: "success" });
+        if (revision.current === submitted) {
+          setItems(result.data.items);
+          toast.show(t("saved"), { tone: "success" });
+        } else {
+          toast.show(t("editsPending"));
+        }
       } else {
         setProblems((result.problem.problems as Record<string, string[]> | undefined) ?? {});
         toast.show(result.problem.detail ?? result.problem.title ?? t("failed"), {
@@ -68,10 +76,13 @@ export function TemplatesForm({ initial }: { initial: Templates }) {
     >
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <span className="text-sm font-medium">{start("fields.tone")}</span>
-        <Segmented
+        <Segmented<"friendly" | "formal">
           label={start("fields.tone")}
           value={tone}
-          onChange={setTone}
+          onChange={(value) => {
+            if (tone !== value) revision.current += 1;
+            setTone(value);
+          }}
           options={[
             { value: "friendly", label: start("tones.friendly") },
             { value: "formal", label: start("tones.formal") },
