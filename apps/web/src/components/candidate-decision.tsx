@@ -5,7 +5,7 @@ import { Dialog } from "@resana/ui/dialog";
 import { Field, Textarea } from "@resana/ui/field";
 import { useToast } from "@resana/ui/toast";
 import { ArrowUpRight, PartyPopper, Undo2, X } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useNow, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { DateField } from "@/components/date-time";
 import { Link } from "@/i18n/navigation";
@@ -21,16 +21,25 @@ export function CandidateDecision({
   status,
   decision,
   closed,
+  booked,
 }: {
   candidateId: string;
   hireId: string;
   name: string;
   status: string;
-  decision: { id: string; type: string; decided_by: string; decided_at: string } | null;
+  decision: {
+    id: string;
+    type: string;
+    decided_by: string;
+    decided_at: string;
+    undoable_until: string | null;
+  } | null;
   closed: boolean;
+  booked: boolean;
 }) {
   const t = useTranslations("candidate.decide");
   const locale = useLocale() as Locale;
+  const now = useNow({ updateInterval: 10_000 });
   const toast = useToast();
   const [kind, setKind] = useState<Kind | null>(null);
   const [note, setNote] = useState("");
@@ -38,13 +47,18 @@ export function CandidateDecision({
   const [next, setNext] = useState<{ kind: string; count: number } | null>(null);
   const [pending, start] = useTransition();
 
+  function dismiss() {
+    setKind(null);
+    setNote("");
+    setStartDate("");
+  }
+
   function submit() {
     if (!kind) return;
     start(async () => {
       const result = await decide(candidateId, kind, note, kind === "hire" ? startDate : undefined);
       if (result.ok) {
-        setKind(null);
-        setNote("");
+        dismiss();
         setNext(result.data.next);
         toast.show(t(`done.${kind}`, { name }), { tone: "success" });
       } else {
@@ -65,7 +79,12 @@ export function CandidateDecision({
     });
   }
 
-  if (closed && decision) {
+  if (
+    closed &&
+    decision &&
+    ((status === "hired" && decision.type === "hire") ||
+      (status === "rejected" && decision.type === "reject"))
+  ) {
     return (
       <div className="flex flex-wrap items-center gap-3 rounded-control bg-fg/4 px-4 py-2.5 text-sm">
         <span>
@@ -74,15 +93,6 @@ export function CandidateDecision({
             when: formatShortDate(decision.decided_at, locale),
           })}
         </span>
-        <button
-          type="button"
-          disabled={pending}
-          onClick={undo}
-          className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
-        >
-          <Undo2 className="size-4" aria-hidden />
-          {t("undo")}
-        </button>
         {next ? (
           <Link
             href={`/hires/${hireId}/shortlist`}
@@ -94,32 +104,49 @@ export function CandidateDecision({
       </div>
     );
   }
-  if (closed) return null;
+  if (closed || !["screened", "shortlisted", "interview_scheduled", "interviewed"].includes(status))
+    return null;
+
+  const canHire =
+    status === "interviewed" || (booked && ["shortlisted", "interview_scheduled"].includes(status));
+  const canUndo =
+    status === "shortlisted" &&
+    decision?.type === "advance" &&
+    decision.undoable_until &&
+    Date.parse(decision.undoable_until) > now.getTime();
 
   return (
     <>
-      <Button variant="primary" onClick={() => setKind("hire")}>
-        <PartyPopper className="size-4" aria-hidden />
-        {t("hire")}
-      </Button>
-      {status !== "shortlisted" && status !== "interview_scheduled" && status !== "interviewed" ? (
-        <Button variant="outline" onClick={() => setKind("advance")}>
+      {canHire ? (
+        <Button variant="primary" disabled={pending} onClick={() => setKind("hire")}>
+          <PartyPopper className="size-4" aria-hidden />
+          {t("hire")}
+        </Button>
+      ) : null}
+      {status === "screened" ? (
+        <Button variant="outline" disabled={pending} onClick={() => setKind("advance")}>
           <ArrowUpRight className="size-4" aria-hidden />
           {t("advance")}
         </Button>
       ) : null}
-      <Button variant="ghost" onClick={() => setKind("reject")}>
+      {canUndo ? (
+        <Button variant="outline" loading={pending} onClick={undo}>
+          <Undo2 className="size-4" aria-hidden />
+          {t("undo")}
+        </Button>
+      ) : null}
+      <Button variant="ghost" disabled={pending} onClick={() => setKind("reject")}>
         <X className="size-4" aria-hidden />
         {t("reject")}
       </Button>
       <Dialog
         open={kind !== null}
-        onClose={() => setKind(null)}
+        onClose={dismiss}
         title={kind ? t(`title.${kind}`, { name }) : ""}
         description={kind ? t(`body.${kind}`) : ""}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setKind(null)}>
+            <Button variant="ghost" onClick={dismiss}>
               <X aria-hidden />
               {t("cancel")}
             </Button>
@@ -133,7 +160,7 @@ export function CandidateDecision({
           </>
         }
       >
-        <div className="flex flex-col gap-4">
+        <fieldset className="flex flex-col gap-4" disabled={pending}>
           {kind === "hire" ? (
             <Field label={t("startDate")} hint={t("startDateHint")}>
               {(props) => (
@@ -146,12 +173,13 @@ export function CandidateDecision({
               <Textarea
                 {...props}
                 rows={3}
+                maxLength={1000}
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
               />
             )}
           </Field>
-        </div>
+        </fieldset>
       </Dialog>
     </>
   );

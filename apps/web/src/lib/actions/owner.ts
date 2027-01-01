@@ -410,9 +410,12 @@ export async function rescheduleInterview(
   });
 }
 
-export async function messageCandidate(candidateId: string, text: string): Promise<Result> {
+export async function messageCandidate(
+  candidateId: string,
+  text: string,
+): Promise<Result<{ status: string }>> {
   return attempt(async () => {
-    unwrap(
+    const out = unwrap(
       await (
         await api()
       ).POST("/v1/candidates/{candidate_id}/messages", {
@@ -421,7 +424,7 @@ export async function messageCandidate(candidateId: string, text: string): Promi
       }),
     );
     refresh(`/candidates/${candidateId}`);
-    return undefined;
+    return { status: out.status };
   });
 }
 

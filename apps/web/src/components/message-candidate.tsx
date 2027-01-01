@@ -28,10 +28,12 @@ export function MessageCandidate({
   function send() {
     start(async () => {
       const result = await messageCandidate(candidateId, text.trim());
-      if (result.ok) {
+      if (result.ok && result.data.status === "queued") {
         setOpen(false);
         setText("");
         toast.show(t("sent"), { tone: "success" });
+      } else if (result.ok) {
+        toast.show(t("failed"), { tone: "danger" });
       } else {
         toast.show(result.problem.detail ?? result.problem.title ?? t("failed"), {
           tone: "danger",
@@ -44,7 +46,7 @@ export function MessageCandidate({
     <>
       <Button
         variant="ghost"
-        disabled={disabled}
+        disabled={disabled || pending}
         onClick={() => setOpen(true)}
         title={disabled ? t("noConsent") : undefined}
       >
@@ -62,31 +64,38 @@ export function MessageCandidate({
               <X aria-hidden />
               {t("cancel")}
             </Button>
-            <Button variant="primary" loading={pending} disabled={!text.trim()} onClick={send}>
+            <Button
+              variant="primary"
+              loading={pending}
+              disabled={disabled || !text.trim()}
+              onClick={send}
+            >
               {t("send")}
             </Button>
           </>
         }
       >
-        <Field label={t("label")}>
-          {(props) => (
-            <Textarea
-              {...props}
-              rows={4}
-              maxLength={MESSAGE_LIMIT}
-              value={text}
-              onChange={(event) => setText(event.target.value)}
-            />
-          )}
-        </Field>
-        <Refine
-          surface="message"
-          field="Message from an employer to one applicant"
-          actions={["clearer", "shorten", "friendly", "fix"]}
-          value={text}
-          maxLength={MESSAGE_LIMIT}
-          onChange={setText}
-        />
+        <fieldset disabled={pending}>
+          <Field label={t("label")}>
+            {(props) => (
+              <Textarea
+                {...props}
+                rows={4}
+                maxLength={MESSAGE_LIMIT}
+                value={text}
+                onChange={(event) => setText(event.target.value)}
+              />
+            )}
+          </Field>
+          <Refine
+            surface="message"
+            field="Message from an employer to one applicant"
+            actions={["clearer", "shorten", "friendly", "fix"]}
+            value={text}
+            maxLength={MESSAGE_LIMIT}
+            onChange={setText}
+          />
+        </fieldset>
       </Dialog>
     </>
   );

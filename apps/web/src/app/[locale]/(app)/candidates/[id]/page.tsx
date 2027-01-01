@@ -46,6 +46,7 @@ export default async function CandidatePage({
     type: string;
     decided_by: string;
     decided_at: string;
+    undoable_until: string | null;
   } | null;
   const handoffs = candidate.handoffs as {
     id: string;
@@ -54,7 +55,9 @@ export default async function CandidatePage({
     status: string;
     created_at: string;
   }[];
-  const closed = ["hired", "rejected", "withdrawn"].includes(candidate.status);
+  const closed =
+    ["hired", "rejected", "withdrawn"].includes(candidate.status) ||
+    ["completed", "cancelled"].includes(hire.state);
 
   return (
     <div className="flex flex-col gap-8">
@@ -97,16 +100,21 @@ export default async function CandidatePage({
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Editable>
             <CandidateDecision
+              key={candidate.id}
               candidateId={candidate.id}
               hireId={candidate.hire_id}
               name={candidate.display_name}
               status={candidate.status}
               decision={decision}
               closed={closed}
+              booked={candidate.interviews.some((interview) =>
+                ["scheduled", "confirmed"].includes(interview.status),
+              )}
             />
           </Editable>
           <Editable>
             <MessageCandidate
+              key={candidate.id}
               candidateId={candidate.id}
               disabled={!candidate.consent_at || candidate.status === "withdrawn"}
             />

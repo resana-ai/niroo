@@ -1016,8 +1016,8 @@
       },
       "body": {
         "hire": "The candidate gets a congratulation and start details.",
-        "advance": "They join the shortlist so you can invite them to interview.",
-        "reject": "They get a kind message with no private reasons. You can undo for a few days."
+        "advance": "You can undo this move for 10 minutes while the candidate remains on the shortlist.",
+        "reject": "This decision is final. The message to the candidate leaves out your private notes."
       },
       "confirm": {
         "hire": "Yes, hire",
@@ -1051,7 +1051,7 @@
       "label": "Message",
       "send": "Send",
       "cancel": "Cancel",
-      "sent": "Message sent",
+      "sent": "Message queued for delivery",
       "failed": "Couldn't send",
       "noConsent": "The candidate hasn't agreed to messages yet"
     },
