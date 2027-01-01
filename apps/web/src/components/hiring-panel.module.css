@@ -1,0 +1,233 @@
+.mini svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.band {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-block: 0 19px;
+  border-bottom: 1px solid var(--line);
+  margin-block-end: 24px;
+}
+.band .mini {
+  order: -1;
+}
+.actions {
+  min-width: 0;
+  flex: 1;
+}
+.actions > * {
+  margin-block: 0;
+}
+@media (max-width: 1100px) {
+  .band {
+    padding-block: 0 16px;
+  }
+}
+
+.zoom :global(.iso-pin) {
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.zoom svg:not([data-live]) ~ :global(.iso-pin) {
+  visibility: hidden;
+}
+@media (max-width: 780px) {
+  .choices button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.mini {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(248px, 19.8vw, 314px);
+  max-width: 100%;
+}
+.enlarge {
+  display: block;
+  width: 100%;
+  background: transparent;
+  cursor: zoom-in;
+}
+.enlarge > svg:last-child {
+  position: absolute;
+  inset-inline-end: 2px;
+  bottom: 5%;
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+.enlarge:hover > svg:last-child {
+  color: var(--fg);
+}
+.zoom {
+  margin: auto;
+  background: var(--bg);
+  color: var(--fg);
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--line);
+  width: min(737px, 94vw);
+  max-height: 90dvh;
+  border-radius: 14px;
+  overflow: auto;
+}
+.zoom::backdrop {
+  background: #000b;
+  backdrop-filter: blur(8px);
+}
+.zoom header,
+.choices {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.zoom header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.zoom header button svg {
+  width: 20px;
+}
+.zoom > :global(.iso-stage) {
+  /* Keep the 480 × 372 SVG and its hit targets clear of the step buttons. */
+  width: min(100%, calc(53dvh * 480 / 372));
+  margin: 10px auto;
+}
+.choices {
+  border-block-end: 1px solid var(--line);
+}
+.choices button {
+  flex: 1;
+  min-height: 48px;
+  padding: 6px;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+.choices button[aria-pressed="true"] {
+  color: var(--fg);
+  border-color: currentColor;
+}
+@media (hover: hover) {
+  .choices button:hover {
+    color: var(--fg);
+  }
+}
+.zoom p {
+  margin-block-start: 16px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 15px;
+}
+@media (max-width: 1100px) {
+  .band .actions > * {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .mini {
+    width: min(198px, 63.8vw);
+  }
+  .band {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .band .mini {
+    align-self: center;
+  }
+  .choices button {
+    font-size: 12px;
+  }
+}
+
+/* Operational screens keep controls and tabs visible beside a smaller drawing. */
+.compact {
+  gap: 18px;
+  margin-block-end: 18px;
+  padding-block-end: 14px;
+}
+.compact .mini {
+  width: clamp(192px, 18vw, 264px);
+}
+.compact .actions > * {
+  flex-wrap: wrap;
+}
+.actions > .review {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  max-width: 100%;
+  margin-block-start: 10px;
+  padding-block: 6px;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+.review span + span {
+  color: var(--muted);
+  font-weight: 450;
+}
+.review:hover span + span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.review:focus-visible,
+.enlarge:focus-visible,
+.zoom button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.review:dir(rtl) svg:last-child {
+  transform: scaleX(-1);
+}
+@media (max-width: 760px) {
+  .compact {
+    gap: 6px;
+  }
+  .compact .mini {
+    width: min(192px, 56vw);
+  }
+  .actions > .review {
+    display: inline-grid;
+    grid-template-columns: auto 1fr auto;
+  }
+  .review span + span {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .review svg:last-child {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 760px) {
+  .compact {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .compact .mini {
+    width: min(139px, 35vw);
+    margin-inline-start: auto;
+  }
+}
+@media (max-width: 760px) {
+  .compact .actions header p {
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+}

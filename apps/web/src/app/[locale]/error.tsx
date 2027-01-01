@@ -1,7 +1,7 @@
 "use client";
 
-import { PageTitle } from "@resana/ui/page-art";
 import { Button } from "@resana/ui/button";
+import { DeviceArt } from "@resana/ui/iso/device-art";
 import { NirooMark } from "@resana/ui/product-icon";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -22,9 +22,10 @@ export default function ErrorPage({
     <main className="grid min-h-[70dvh] place-items-center px-4">
       <div className="flex max-w-sm flex-col items-center gap-4 text-center">
         <NirooMark size={56} />
-        <PageTitle className="text-2xl font-bold" device="tools" center>
-          {chrome.errorTitle}
-        </PageTitle>
+        <div className="page-title text-2xl font-bold" data-center>
+          <h1>{chrome.errorTitle}</h1>
+          <DeviceArt device="tools" className="device-art-title" />
+        </div>
         <p className="text-muted">{chrome.errorBody}</p>
         {error.digest ? <p className="latin text-xs text-muted">{error.digest}</p> : null}
         <div className="flex gap-2">

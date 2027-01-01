@@ -7,7 +7,7 @@ import { useLocale } from "next-intl";
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { compose, copy, isStep } from "./hiring-art";
 import { PanelReview, type ReviewKey } from "./panel-review";
-import styles from "./hiring-scene.module.css";
+import styles from "./hiring-panel.module.css";
 
 const panels: Record<ReviewKey, [Device, Device, Device]> = {
   niroo_hire: ["board", "cardfile", "interview"],

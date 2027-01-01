@@ -7,7 +7,7 @@ import { guideTerms, useGuideSearch } from "./guide-search-keys";
 import { deviceScene } from "@resana/ui/iso/devices";
 import { IsoPicture } from "@resana/ui/iso/picture";
 import { guideDevices, Station } from "./hiring-art";
-import styles from "./hiring-scene.module.css";
+import styles from "./product-guide.module.css";
 
 const staffingDevices = ["cardfile", "archive", "people", "calculator"] as const;
 

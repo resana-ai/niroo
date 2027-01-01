@@ -4,7 +4,7 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 import { useLocale } from "next-intl";
 import { createContext, useContext, type ReactNode } from "react";
 import { launchUrl, menuLinks } from "@/lib/copilot-launcher";
-import styles from "./hiring-scene.module.css";
+import styles from "./hiring-panel.module.css";
 
 const labels = {
   niroo_hire: ["Review this project’s progress", "بررسی پیشرفت این پروژه"],

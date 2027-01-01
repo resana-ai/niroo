@@ -6,7 +6,7 @@ import { IsoPicture } from "@resana/ui/iso/picture";
 import { ArrowUpRight } from "lucide-react";
 import { type KeyboardEvent, useMemo, useRef, useState } from "react";
 import { useNearby } from "./nearby";
-import styles from "./guide-art.module.css";
+import styles from "./hiring-scene.module.css";
 
 const stations = [
   ["handbook", "Feature guides", "راهنمای امکانات"],
