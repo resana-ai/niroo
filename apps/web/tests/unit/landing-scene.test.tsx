@@ -1,19 +1,46 @@
-import { deviceScene } from "@resana/ui/iso/devices";
-import { mountScene, renderScene } from "@resana/ui/iso/engine";
 import { act, fireEvent, render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { Station } from "@/components/hiring-art";
 import { HiringScene } from "@/components/landing-scene";
 
-vi.mock("@resana/ui/iso/devices", { spy: true });
-vi.mock("@resana/ui/iso/engine", { spy: true });
+// Composition and projection happen at module import, before either locale's test starts.
+// Count those calls across the lifetime of the module, and mounts per hydrated view.
+const calls = vi.hoisted(() => ({ compose: 0, project: 0, mount: 0 }));
+
+vi.mock(import("@resana/ui/iso/devices"), async (load) => {
+  const real = await load();
+  return {
+    ...real,
+    deviceScene(...args: Parameters<typeof real.deviceScene>) {
+      calls.compose++;
+      return real.deviceScene(...args);
+    },
+  };
+});
+
+vi.mock(import("@resana/ui/iso/engine"), async (load) => {
+  const real = await load();
+  return {
+    ...real,
+    renderScene(...args: Parameters<typeof real.renderScene>) {
+      calls.project++;
+      return real.renderScene(...args);
+    },
+    mountScene(...args: Parameters<typeof real.mountScene>) {
+      calls.mount++;
+      return real.mountScene(...args);
+    },
+  };
+});
 
 afterEach(() => {
+  calls.mount = 0;
   vi.unstubAllGlobals();
 });
 
 it.each(["en", "fa"])("hydrates the %s hero once and keeps its pins in sync", (locale) => {
+  expect(calls).toEqual({ compose: 1, project: 1, mount: 0 });
   vi.stubGlobal(
     "IntersectionObserver",
     class {
@@ -43,10 +70,8 @@ it.each(["en", "fa"])("hydrates the %s hero once and keeps its pins in sync", (l
   expect(pins).toHaveLength(3);
   expect(piece).toBeInTheDocument();
   expect(host.querySelector("#workflow .iso-piece")).toBeNull();
-  expect(deviceScene).toHaveBeenCalledTimes(1);
-  expect(renderScene).toHaveBeenCalledTimes(1);
+  expect(calls).toEqual({ compose: 1, project: 1, mount: 0 });
 
-  vi.mocked(mountScene).mockClear();
   render(view, { container: host, hydrate: true });
   expect(svg).toHaveAttribute("data-live");
   act(() => pins[0]!.focus());
@@ -58,6 +83,5 @@ it.each(["en", "fa"])("hydrates the %s hero once and keeps its pins in sync", (l
   fireEvent.keyDown(pins[1]!, { key: "Escape" });
   expect(pins[1]).toHaveAttribute("aria-pressed", "false");
   expect(host.querySelector("svg.iso-scene")).toBe(svg);
-  expect(mountScene).toHaveBeenCalledTimes(1);
-  expect(renderScene).toHaveBeenCalledTimes(1);
+  expect(calls).toEqual({ compose: 1, project: 1, mount: 1 });
 });
