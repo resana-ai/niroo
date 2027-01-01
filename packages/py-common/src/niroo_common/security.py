@@ -37,6 +37,7 @@ class Principal:
     orgs: tuple[str, ...] = ()
     product: str | None = None
     agent: str | None = None
+    phone_asserted: bool = False
 
     @property
     def human(self) -> bool:
@@ -131,15 +132,26 @@ def principal_from_claims(claims: dict[str, Any], org_id: str | None = None) -> 
     scope = claims.get("scope", "")
     scopes = frozenset(scope.split() if isinstance(scope, str) else scope)
     orgs = claims.get("orgs") or []
+    client_id = claims.get("azp") or claims.get("client_id")
+    verified = claims.get("phone_number_verified")
+    phone_asserted = (
+        actor is ActorType.USER
+        and client_id == "niroo-web"
+        and "phone" in scopes
+        and isinstance(verified, bool)
+    )
+    standalone = claims.get("resana:actor") == "user" and "resana_actor" not in claims
+    phone_verified = actor is ActorType.USER and verified is True and (standalone or phone_asserted)
     return Principal(
         sub=str(claims["sub"]),
         actor=actor,
         scopes=scopes,
-        client_id=claims.get("azp") or claims.get("client_id"),
+        client_id=client_id,
         org_id=org_id,
         name=claims.get("name"),
         phone=claims.get("phone_number"),
-        phone_verified=bool(claims.get("phone_number_verified", False)),
+        phone_verified=phone_verified,
+        phone_asserted=phone_asserted,
         orgs=tuple(
             str(o.get("id") if isinstance(o, dict) else o)
             for o in (orgs if isinstance(orgs, list) else [])

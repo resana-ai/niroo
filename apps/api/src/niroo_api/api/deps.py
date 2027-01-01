@@ -89,6 +89,20 @@ def business_ctx(scope: str) -> Callable[..., AsyncIterator[Ctx]]:
             )
             if write and business.status == "suspended":
                 raise Problem(403, "business-suspended")
+            if (
+                principal.human
+                and principal.phone_asserted
+                and member.role == MemberRole.OWNER
+                and business.owner_user_id == principal.sub
+                and business.verified_phone != principal.phone_verified
+            ):
+                await session.refresh(business, with_for_update=True)
+                if (
+                    business.owner_user_id == principal.sub
+                    and business.verified_phone != principal.phone_verified
+                ):
+                    business.verified_phone = principal.phone_verified
+                    business.version += 1
             yield ctx
 
     return dependency

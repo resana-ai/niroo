@@ -743,12 +743,7 @@ async def planned_channels(ctx: Ctx, hire: HireProject) -> list[str]:
 @approvals.executor("publish")
 async def execute_publish(ctx: Ctx, pa: PendingAction) -> None:
     hire = await load(ctx, pa.hire_id or "")
-    if not ctx.biz.verified_phone:
-        raise Problem(
-            409,
-            "phone-not-verified",
-            "The ad can't go live until the owner's mobile number is verified.",
-        )
+    approvals.require_verified_phone(ctx)
     ad = await get_or_404(ctx.session, JobAd, pa.payload["ad_id"], label="ad")
     edits = (pa.payload.get("edits") or {}).get("variants")
     if edits:

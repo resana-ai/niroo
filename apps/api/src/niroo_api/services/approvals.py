@@ -211,6 +211,15 @@ def can_decide(role: MemberRole, powers: list[str], pa: PendingAction) -> bool:
     return has_power(role, frozenset(Power(p) for p in powers), needed)
 
 
+def require_verified_phone(ctx: Ctx) -> None:
+    if not ctx.biz.verified_phone:
+        raise Problem(
+            409,
+            "phone-not-verified",
+            "The ad can't go live until the owner's mobile number is verified.",
+        )
+
+
 async def decide(
     ctx: Ctx,
     pa: PendingAction,
@@ -248,6 +257,8 @@ async def decide(
         raise Problem(
             409, "invalid-state-transition", "This card is out of date", current_status=pa.status
         )
+    if pa.action == "publish" and decision == "approve":
+        require_verified_phone(ctx)
     pa.status = target
     pa.decided_by = ctx.actor.id
     pa.decided_by_name = ctx.actor.name
