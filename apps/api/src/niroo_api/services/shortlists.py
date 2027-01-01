@@ -387,6 +387,8 @@ async def decide(ctx: Ctx, candidate: Candidate, body: schemas.DecisionIn) -> sc
     ctx.require_power(Power.DECIDE if body.type in {"hire", "reject"} else None)
     if hire.state in {HireState.COMPLETED, HireState.CANCELLED}:
         raise Problem(409, "hire-not-active", state=hire.state)
+    if body.type == "advance":
+        await ctx.session.refresh(candidate, with_for_update=True)
     from_status = candidate.status
     if body.type == "hire":
         await _hire(ctx, hire, candidate)
@@ -512,13 +514,7 @@ async def undo(ctx: Ctx, decision: Decision) -> Decision:
         raise Problem(409, "invalid-state-transition", "only advance can be undone")
     if decision.decided_by != ctx.actor.id:
         raise Problem(403, "forbidden", "only the decision maker can undo")
-    if decision.undone_at is not None or decision.decided_at + timedelta(minutes=10) < ctx.now:
-        raise Problem(409, "invalid-state-transition", "undo window passed")
-    candidate = await candidates.load(ctx, decision.candidate_id or "")
-    if candidate.status == CandidateStatus.SHORTLISTED:
-        candidate.status = decision.from_status
-        candidate.version += 1
-    decision.undone_at = ctx.now
+    candidate = await candidates.restore_advance(ctx, decision)
     await ctx.log(
         "decision_undone", f"Decision for {candidate.display_name} undone", hire_id=decision.hire_id
     )

@@ -62,6 +62,7 @@ from niroo_domain.text import (
 
 log = get_logger("niroo.api.candidates")
 FILE_DELETES = "cv-file-deletes"  # outbox rows: a CV file that could not be deleted yet
+ADVANCE_WINDOW = timedelta(minutes=10)
 COMPLETED = business_counter(
     "niroo_screenings_completed_total", "Candidate screening conversations completed"
 )
@@ -121,6 +122,13 @@ async def set_status(
         raise Problem(
             409, "invalid-state-transition", f"candidate {exc.current} -> {exc.target}"
         ) from exc
+    _record_status(ctx, candidate, target, actor_type)
+
+
+def _record_status(
+    ctx: Ctx, candidate: Candidate, target: CandidateStatus, actor_type: str | None
+) -> None:
+    current = CandidateStatus(candidate.status)
     candidate.status = target.value
     candidate.version += 1
     ctx.emit(
@@ -139,6 +147,28 @@ async def set_status(
             },
         },
     )
+
+
+def can_undo_advance(ctx: Ctx, candidate: Candidate, decision: Decision) -> bool:
+    return (
+        decision.type == "advance"
+        and decision.undone_at is None
+        and decision.decided_at + ADVANCE_WINDOW > ctx.now
+        and decision.from_status == CandidateStatus.SCREENED
+        and candidate.status == CandidateStatus.SHORTLISTED
+    )
+
+
+async def restore_advance(ctx: Ctx, decision: Decision) -> Candidate:
+    await ctx.session.refresh(decision, with_for_update=True)
+    candidate = await ctx.session.get(
+        Candidate, decision.candidate_id or "", with_for_update=True, populate_existing=True
+    )
+    if candidate is None or not can_undo_advance(ctx, candidate, decision):
+        raise Problem(409, "invalid-state-transition", "This advance can no longer be undone")
+    _record_status(ctx, candidate, CandidateStatus.SCREENED, None)
+    decision.undone_at = ctx.now
+    return candidate
 
 
 async def load(ctx: Ctx, candidate_id: str) -> Candidate:
@@ -339,6 +369,9 @@ async def detail(ctx: Ctx, candidate: Candidate) -> schemas.CandidateDetail:
             "type": decision.type,
             "decided_by": decision.decided_by_name,
             "decided_at": decision.decided_at,
+            "undoable_until": decision.decided_at + ADVANCE_WINDOW
+            if decision.decided_by == ctx.actor.id and can_undo_advance(ctx, candidate, decision)
+            else None,
         }
         if decision
         else None,

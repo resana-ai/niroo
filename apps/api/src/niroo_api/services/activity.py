@@ -9,7 +9,7 @@ from niroo_api.models import (
     PendingAction,
     ShortlistItem,
 )
-from niroo_api.services import approvals, views
+from niroo_api.services import approvals, candidates, views
 from niroo_api.services.context import Ctx, get_or_404
 from niroo_common.pagination import Page, decode_cursor, encode_cursor
 from niroo_common.problems import Problem
@@ -33,7 +33,32 @@ async def listing(
         )
     ).all()
     nxt = encode_cursor(rows[limit - 1].at, rows[limit - 1].id) if len(rows) > limit else None
-    return Page(items=[views.activity_out(r, ctx.now) for r in rows[:limit]], next_cursor=nxt)
+    items = [views.activity_out(r, ctx.now) for r in rows[:limit]]
+    advances = {
+        item.id: row.undo["decision_id"]
+        for row, item in zip(rows[:limit], items, strict=True)
+        if item.undoable and row.undo and row.undo.get("type") == "decision"
+    }
+    if advances:
+        eligible = set(
+            await ctx.session.scalars(
+                select(Decision.id)
+                .join(Candidate, Candidate.id == Decision.candidate_id)
+                .where(
+                    Decision.id.in_(list(advances.values())),
+                    Decision.tenant_id == ctx.tenant,
+                    Decision.type == "advance",
+                    Decision.undone_at.is_(None),
+                    Decision.decided_at > ctx.now - candidates.ADVANCE_WINDOW,
+                    Decision.from_status == "screened",
+                    Candidate.status == "shortlisted",
+                )
+            )
+        )
+        for item in items:
+            if item.id in advances and advances[item.id] not in eligible:
+                item.undoable = False
+    return Page(items=items, next_cursor=nxt)
 
 
 async def undo(ctx: Ctx, item_id: str) -> schemas.ActivityOut:
@@ -56,10 +81,7 @@ async def undo(ctx: Ctx, item_id: str) -> schemas.ActivityOut:
         decision = await get_or_404(
             ctx.session, Decision, item.undo["decision_id"], label="decision"
         )
-        candidate = await ctx.session.get(Candidate, decision.candidate_id or "")
-        if candidate is not None and candidate.status == "shortlisted":
-            candidate.status = decision.from_status
-        decision.undone_at = ctx.now
+        await candidates.restore_advance(ctx, decision)
     else:
         raise Problem(409, "invalid-state-transition", "unknown undo")
     item.undone_at = ctx.now
