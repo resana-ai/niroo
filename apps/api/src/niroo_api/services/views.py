@@ -151,6 +151,12 @@ def intake_out(
 INTAKE_VISIBLE = frozenset({"intake", "salary", "ad_draft", "awaiting_publish_approval"})
 
 
+def current_intake(hire: HireProject) -> IntakeState:
+    # Older partial edits updated the project facts but left the conversation snapshot behind.
+    data = {**hire.intake, "needs": hire.needs} if hire.needs else hire.intake
+    return IntakeState.from_dict(data)
+
+
 def question_text(state: IntakeState, salary_text: str | None = None) -> str:
     if not state.current:
         return ""
@@ -170,7 +176,7 @@ def hire_out(
     kind, text = NEXT_STEP_TEXT[hire.state]
     intake = None
     if with_intake and hire.intake and hire.state in INTAKE_VISIBLE:
-        state = IntakeState.from_dict(hire.intake)
+        state = current_intake(hire)
         intake = (
             intake_out(hire, state)
             if hire.state in {"intake", "salary"}

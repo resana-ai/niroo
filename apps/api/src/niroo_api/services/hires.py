@@ -280,7 +280,7 @@ async def create(ctx: Ctx, body: schemas.HireCreate) -> schemas.IntakeOut:
     if hire is None:
         raise Problem(404, "not-found", "hire not found")
     if hire.version != saved_version:
-        return views.intake_out(hire, IntakeState.from_dict(hire.intake))
+        return views.intake_out(hire, views.current_intake(hire))
     state, understanding = intake.start(
         body.text, business_city=ctx.biz.city, industry=ctx.biz.industry, extraction=extraction
     )
@@ -379,7 +379,7 @@ async def answer_intake(ctx: Ctx, hire: HireProject, answer: str) -> schemas.Int
         raise Problem(
             409, "invalid-state-transition", "intake is already complete", state=hire.state
         )
-    state = IntakeState.from_dict(hire.intake)
+    state = views.current_intake(hire)
     extraction = await read_need(ctx, answer, state)
     accepts = _accepts_suggestion(answer) or bool(
         extraction and extraction.get("accepts_suggestion")
@@ -1231,13 +1231,25 @@ async def patch(
         needs.city = body.city
     if body.hours:
         schedule = intake.parse_schedule(body.hours)
-        if schedule.days or schedule.start:
-            needs.schedule = schedule
+        if schedule.days:
+            needs.schedule.days = schedule.days
+        if schedule.start is not None:
+            needs.schedule.start = schedule.start
+            needs.schedule.end = schedule.end
+            needs.schedule.shift = schedule.shift
+        elif schedule.shift and not needs.schedule.start:
+            needs.schedule.shift = schedule.shift
+        if schedule.employment_type is not None:
+            needs.schedule.employment_type = schedule.employment_type
     if body.salary_min is not None:
         needs.salary.min_rial = body.salary_min
     if body.salary_max is not None:
         needs.salary.max_rial = body.salary_max
-    if (needs.salary.min_rial or 0) > (needs.salary.max_rial or needs.salary.min_rial or 0):
+    if (
+        needs.salary.min_rial is not None
+        and needs.salary.max_rial is not None
+        and needs.salary.min_rial > needs.salary.max_rial
+    ):
         raise Problem(422, "validation-error", "The lowest pay is more than the highest pay")
     if body.salary_negotiable is not None:
         needs.salary.negotiable = body.salary_negotiable
@@ -1274,6 +1286,8 @@ async def patch(
             hire_id=hire.id,
         )
     hire.needs = needs.to_dict()
+    if hire.intake:
+        hire.intake = {**hire.intake, "needs": hire.needs}
     hire.version += 1
     affects_ad = any(
         v is not None
