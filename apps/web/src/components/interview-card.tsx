@@ -37,12 +37,29 @@ const TONES: Record<string, Tone> = {
 
 const KIND_ICON = { in_person: MapPin, phone: Phone, video: Video } as const;
 
+const tehranClock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Tehran",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
 function localInput(value: string | null): string {
   if (!value) return "";
-  const date = new Date(value);
-  const tehran = new Date(date.toLocaleString("en-US", { timeZone: "Asia/Tehran" }));
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${tehran.getFullYear()}-${pad(tehran.getMonth() + 1)}-${pad(tehran.getDate())}T${pad(tehran.getHours())}:${pad(tehran.getMinutes())}`;
+  const parts = tehranClock.formatToParts(new Date(value));
+  const { year, month, day, hour, minute } = Object.fromEntries(
+    parts.map((p) => [p.type, p.value]),
+  );
+  return `${year}-${month}-${day}T${hour}:${minute}`;
+}
+
+interface Review {
+  action: "move" | "cancel";
+  id: string;
+  version: number;
 }
 
 export function InterviewCard({ interview, now }: { interview: Interview; now: number }) {
@@ -51,12 +68,19 @@ export function InterviewCard({ interview, now }: { interview: Interview; now: n
   const toast = useToast();
   const [pending, start] = useTransition();
   const readOnly = useReadOnly();
-  const [moving, setMoving] = useState(false);
-  const [when, setWhen] = useState(localInput(interview.starts_at));
-  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [review, setReview] = useState<Review | null>(null);
+  const [when, setWhen] = useState("");
+  const scheduled = localInput(interview.starts_at);
+  const stale = !!review && (review.id !== interview.id || review.version !== interview.version);
+  const canMove = !stale && when.length === 16 && when !== scheduled;
   const Icon = KIND_ICON[interview.kind as keyof typeof KIND_ICON] ?? MapPin;
   const started = interview.starts_at ? new Date(interview.starts_at).getTime() <= now : false;
   const open = ["proposed", "scheduled", "confirmed"].includes(interview.status);
+
+  function begin(action: Review["action"]) {
+    setWhen(scheduled);
+    setReview({ action, id: interview.id, version: interview.version });
+  }
 
   function report(
     result: { ok: boolean; problem?: { detail?: string | null; title?: string } },
@@ -80,29 +104,30 @@ export function InterviewCard({ interview, now }: { interview: Interview; now: n
   }
 
   function move() {
-    if (!when) return;
+    if (review?.action !== "move" || !canMove || pending) return;
     start(async () => {
       const result = await rescheduleInterview(
-        interview.id,
-        interview.version,
+        review.id,
+        review.version,
         { starts_at: `${when}:00+03:30` },
         interview.hire_id,
       );
       report(result, t("moved"));
-      if (result.ok) setMoving(false);
+      if (result.ok) setReview(null);
     });
   }
 
   function cancel() {
+    if (review?.action !== "cancel" || stale || pending) return;
     start(async () => {
       const result = await rescheduleInterview(
-        interview.id,
-        interview.version,
+        review.id,
+        review.version,
         { status: "cancelled" },
         interview.hire_id,
       );
       report(result, t("cancelled"));
-      setConfirmCancel(false);
+      setReview(null);
     });
   }
 
@@ -166,7 +191,7 @@ export function InterviewCard({ interview, now }: { interview: Interview; now: n
               </Button>
             </>
           ) : interview.starts_at ? (
-            <Button size="sm" variant="outline" disabled={pending} onClick={() => setMoving(true)}>
+            <Button size="sm" variant="outline" disabled={pending} onClick={() => begin("move")}>
               <CalendarClock aria-hidden />
               {t("move")}
             </Button>
@@ -186,7 +211,7 @@ export function InterviewCard({ interview, now }: { interview: Interview; now: n
               variant="ghost"
               className="ms-auto text-red-copper-700 dark:text-red-copper"
               disabled={pending}
-              onClick={() => setConfirmCancel(true)}
+              onClick={() => begin("cancel")}
             >
               <X aria-hidden />
               {t("cancel")}
@@ -195,30 +220,26 @@ export function InterviewCard({ interview, now }: { interview: Interview; now: n
         </div>
       ) : null}
       <Dialog
-        open={moving}
-        onClose={() => setMoving(false)}
+        open={review?.action === "move"}
+        onClose={() => setReview(null)}
         title={t("moveTitle", { name: interview.display_name })}
         description={t("moveBody")}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setMoving(false)}>
+            <Button variant="ghost" onClick={() => setReview(null)}>
               <Check aria-hidden />
               {t("keep")}
             </Button>
-            <Button
-              variant="primary"
-              loading={pending}
-              disabled={when.length !== 16}
-              onClick={move}
-            >
+            <Button variant="primary" loading={pending} disabled={!canMove} onClick={move}>
               {t("moveAction")}
             </Button>
           </>
         }
       >
+        {stale && review.action === "move" ? <p role="alert">{t("stale")}</p> : null}
         <Field label={t("newTime")} hint={t("tehranTime")}>
           {(props) => (
-            <div className="flex flex-col gap-3">
+            <fieldset className="flex min-w-0 flex-col gap-3" disabled={pending || stale}>
               <DateField
                 {...props}
                 value={when.slice(0, 10)}
@@ -229,27 +250,29 @@ export function InterviewCard({ interview, now }: { interview: Interview; now: n
                 value={when.slice(11)}
                 onChange={(time) => setWhen(`${when.slice(0, 10)}T${time}`)}
               />
-            </div>
+            </fieldset>
           )}
         </Field>
       </Dialog>
       <Dialog
-        open={confirmCancel}
-        onClose={() => setConfirmCancel(false)}
+        open={review?.action === "cancel"}
+        onClose={() => setReview(null)}
         title={t("cancelTitle")}
         description={t("cancelBody", { name: interview.display_name })}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setConfirmCancel(false)}>
+            <Button variant="ghost" onClick={() => setReview(null)}>
               <Check aria-hidden />
               {t("keep")}
             </Button>
-            <Button variant="danger" loading={pending} onClick={cancel}>
+            <Button variant="danger" loading={pending} disabled={stale} onClick={cancel}>
               {t("cancelAction")}
             </Button>
           </>
         }
-      />
+      >
+        {stale && review.action === "cancel" ? <p role="alert">{t("stale")}</p> : null}
+      </Dialog>
     </li>
   );
 }
