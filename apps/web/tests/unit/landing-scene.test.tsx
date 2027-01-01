@@ -85,3 +85,29 @@ it.each(["en", "fa"])("hydrates the %s hero once and keeps its pins in sync", (l
   expect(host.querySelector("svg.iso-scene")).toBe(svg);
   expect(calls).toEqual({ compose: 1, project: 1, mount: 1 });
 });
+
+it.each(["en", "fa"])(
+  "keeps the %s drawing visible without spending the first frame on motion",
+  (locale) => {
+    const idle = vi.fn(() => 22);
+    const cancel = vi.fn();
+    vi.stubGlobal("requestIdleCallback", idle);
+    vi.stubGlobal("cancelIdleCallback", cancel);
+    const { container, unmount } = render(
+      <HiringScene locale={locale} brand="Niroo" controls={null} cta={null} market={undefined}>
+        <section id="workflow" />
+      </HiringScene>,
+    );
+    const svg = container.querySelector("svg.iso-scene")!;
+    expect(svg.querySelector(".iso-piece path")).toBeInTheDocument();
+    expect(calls.mount).toBe(0);
+    expect(idle).toHaveBeenCalledOnce();
+    const pin = container.querySelector<HTMLButtonElement>("button[data-pin]")!;
+    act(() => pin.focus());
+    expect(calls.mount).toBe(1);
+    expect(pin).toHaveFocus();
+    expect(cancel).toHaveBeenCalledWith(22);
+    expect(svg).toHaveAttribute("data-live");
+    unmount();
+  },
+);

@@ -1,7 +1,6 @@
 @import "tailwindcss" source("../");
 @import "@resana/ui/styles.css";
 @import "@resana/ui/iso.css";
-@import "@resana/ui/refine.css";
 
 @source "../../../../packages/ui/src";
 @source not "../../../../packages/ui/src/__tests__";

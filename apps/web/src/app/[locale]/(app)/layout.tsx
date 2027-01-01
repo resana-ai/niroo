@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { AppFrame } from "@/components/app-frame";
+import "@resana/ui/refine.css";
 import "@/styles/workspace.css";
 import "@/styles/command.css";
 
